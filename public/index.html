@@ -104,10 +104,29 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 <label for="antec">Antecedentes documentados (necesarios si se alega reiteración)</label><textarea id="antec"></textarea>
 </details>
 
-<details class="bloque"><summary>Audiencia y circunstancias (arts. 40.9 y 41)</summary>
-<label for="oido">Audiencia al alumnado</label>
-<select id="oido"><option value="pend">Pendiente</option><option value="si">Oído: recoger su versión</option><option value="no">Se le ofreció y no quiso declarar</option></select>
-<label for="version">Versión del alumnado</label><textarea id="version"></textarea>
+<details class="bloque" id="sec-aud"><summary>Audiencia: redactar el acta (art. 40.9)</summary>
+<p class="nota" id="aud-nota"></p>
+<label for="oido">Resultado</label>
+<select id="oido"><option value="pend">Pendiente de celebrar</option><option value="si">Celebrada: se recogen manifestaciones</option><option value="no">Se ofreció y no se quiso declarar</option><option value="nocomp">Convocada, sin comparecencia</option></select>
+<label for="aud-quien">A quién se da audiencia</label>
+<select id="aud-quien"><option value="alu">Al alumnado</option><option value="rep">A sus representantes legales</option><option value="ambos">Al alumnado y a sus representantes legales</option></select>
+<label for="aud-fecha">Fecha de la audiencia</label><input type="date" id="aud-fecha">
+<label for="aud-hora">Hora</label><input type="time" id="aud-hora">
+<label for="aud-medio">Medio</label>
+<select id="aud-medio"><option value="">Sin indicar</option><option>presencial, en el centro</option><option>por videollamada</option><option>por teléfono</option><option>por escrito</option></select>
+<label for="aud-conv">Convocatoria: cuándo y por qué medio se avisó</label><input id="aud-conv">
+<label for="aud-asisten">Asisten (nombre y condición)</label><input id="aud-asisten">
+<label for="aud-practica">Quien practica la audiencia (nombre y cargo)</label><input id="aud-practica">
+<label for="aud-apoyo">Adaptaciones o apoyos (edad, desarrollo, idioma, NEAE)</label><input id="aud-apoyo" placeholder="No anote diagnósticos">
+<label for="aud-postura">Postura sobre los hechos, según se manifiesta</label>
+<select id="aud-postura"><option value="">Sin indicar</option><option>reconoce los hechos expuestos</option><option>reconoce una parte de los hechos expuestos</option><option>niega los hechos expuestos</option><option>no se pronuncia sobre los hechos expuestos</option></select>
+<label for="version">Manifestaciones, con sus palabras (distinga quién dice qué)</label><textarea id="version" rows="6"></textarea>
+<label for="aud-pruebas">Pruebas o testimonios que se proponen o aportan</label><textarea id="aud-pruebas"></textarea>
+<label for="aud-obs">Observaciones</label><textarea id="aud-obs"></textarea>
+<div class="botones"><button type="button" id="aud-ver">Ver el acta</button></div>
+</details>
+
+<details class="bloque"><summary>Circunstancias (art. 41) y ajustes</summary>
 <h2 style="margin-top:12px">Atenuantes</h2><div id="aten"></div>
 <h2 style="margin-top:12px">Agravantes</h2><div id="agra"></div>
 <label class="chk"><input type="checkbox" id="neae">Hay NEAE o situación de vulnerabilidad que exige ajustes (solo aparece en la guía interna)</label>
@@ -330,7 +349,7 @@ function docParte(){
  let h=cab('Parte de incidencia de convivencia')+`<p><b>Informa:</b> ${esc(v('docente')||'[nombre]')} (${esc(v('cargo').toLowerCase())}).</p><h4>1. Relato de los hechos</h4>${relato()}`;
  if(v('inmediata'))h+=`<h4>Actuación inmediata</h4><p>${nl(v('inmediata'))}</p>`;
  if(v('antec'))h+=`<h4>Antecedentes documentados</h4><p>${nl(v('antec'))}</p>`;
- h+=`<h4>2. Encuadre normativo provisional</h4>${encuadre()}<h4>3. Audiencia (art. 40.9)</h4><p>${v('oido')==='pend'?'Pendiente de realizar antes de adoptar medidas.':v('oido')==='no'?'Se ofreció audiencia y no se formuló declaración.':'Versión de '+art()+': '+nl(v('version')||'[recoger]')}</p>`;
+ h+=`<h4>2. Encuadre normativo provisional</h4>${encuadre()}<h4>3. Audiencia (art. 40.9)</h4>${audEnParte()}`;
  const at=marcados('aten'),ag=marcados('agra');
  if(at.length||ag.length)h+=`<h4>Circunstancias que se aprecian (art. 41)</h4>${at.length?'<p>Atenuantes: '+esc(at.join('; '))+'.</p>':''}${ag.length?'<p>Agravantes: '+esc(ag.join('; '))+'.</p>':''}`;
  h+=`<h4>4. ${propone?'Medidas que se proponen':'Medidas'}</h4>${listaMed()}`;
@@ -344,8 +363,28 @@ function docFamilia(){
  return h+`<p>Fecha: ${hoy()}.</p>`+firmas(esc(v('docente')||'Centro educativo'),'Recibí (la firma acredita la recepción, no la conformidad)');
 }
 const relatoPrivado=()=>relato(true);
+const MENOR=()=>v('edad')==='menor';
+const audQuien=()=>MENOR()?v('aud-quien'):'alu';
+const audA=()=>{const al=(v('genero')==='a'?'la alumna':'el alumno');return {alu:al,rep:'los representantes legales',ambos:al+' y los representantes legales'}[audQuien()]};
+const audCuando=()=>[v('aud-fecha')&&'el '+fES(v('aud-fecha')),v('aud-hora')&&'a las '+esc(v('aud-hora')),v('aud-medio')&&esc(v('aud-medio'))].filter(Boolean).join(', ');
+function audMarco(){const g=maxG();return g==='G'?`Trámite preceptivo antes de aplicar medidas, en un máximo de 3 días lectivos, ${MENOR()?'a los representantes legales por ser menor':'al alumnado'}, por un medio que garantice la comunicación (art. 45.2). El alumnado tiene además derecho a ser oído (art. 40.9).`:g==='M'?`Para las medidas previas al expediente, audiencia en un máximo de 3 días ${MENOR()?'al alumnado y a sus representantes legales':'al alumnado'} (art. 46.1). Esta acta no sustituye las notificaciones ni las audiencias del procedimiento disciplinario (art. 49).`:'Oiga al alumnado antes de adoptar medidas, de forma adaptada a su edad y desarrollo (art. 40.9).'}
+function audAvisos(){const g=maxG(),q=audQuien(),a=[];if(v('oido')!=='pend'){if(g==='G'&&MENOR()&&q==='alu')a.push('Falta la audiencia a los representantes legales (art. 45.2).');if(g==='M'&&MENOR()&&q!=='ambos')a.push('La audiencia debe alcanzar al alumnado y a sus representantes legales (art. 46.1). Compruebe que consta la de ambos.');if(MENOR()&&q==='rep'&&g!=='M')a.push('Compruebe que también se ha oído al alumnado (art. 40.9).')}
+ if(v('oido')==='nocomp')a.push('Sin comparecencia: no dé por cumplida la audiencia sin comprobar con la dirección que la convocatoria consta y fue adecuada.');
+ if(v('aud-fecha')&&v('fecha')&&v('aud-fecha')<v('fecha'))a.push('La fecha de la audiencia es anterior a la de los hechos.');return a}
+function audResultado(){const o=v('oido');
+ if(o==='no')return '<p>Se ofreció la posibilidad de ser oído y no se formuló declaración.</p>';
+ if(o==='nocomp')return '<p>Convocada la audiencia, no hubo comparecencia.</p>';
+ return (v('aud-postura')?`<p>Postura manifestada: ${esc(v('aud-postura'))}.</p>`:'')+`<p>${v('version')?nl(v('version')):o==='pend'?'<br><br>______________________________<br><br>______________________________<br><br>______________________________':'[Recoger las manifestaciones]'}</p>`}
+function audEnParte(){if(v('oido')==='pend')return '<p>Pendiente de realizar antes de adoptar medidas.</p>';const c=audCuando();return `<p>Audiencia ${v('oido')==='nocomp'?'convocada para '+audA():('ofrecida a '+audA()).replace(/\ba el /,'al ')}${c?' ('+c+')':''}.</p>`+audResultado()}
 function docAudiencia(){
- return cab('Acta de audiencia (art. 40.9)')+`<p><b>Fecha y hora de la audiencia:</b> ______________</p><p><b>Asisten:</b> ______________________________</p><h4>Hechos que se exponen</h4>${relatoPrivado()}<h4>Manifestaciones</h4><p>${v('version')?nl(v('version')):'<br><br>______________________________<br><br>______________________________<br><br>______________________________'}</p><h4>Pruebas o testimonios que se proponen</h4><p><br>______________________________</p>`+firmas(art()[0].toUpperCase()+art().slice(1)+(v('edad')==='menor'?' o representantes legales':''),'Quien practica la audiencia');
+ const raya='______________________________',o=v('oido'),campo=(t,x)=>`<p><b>${t}:</b> ${x?nl(x):raya}</p>`;
+ let h=cab('Acta de audiencia (art. 40.9)')+`<p><b>Fecha, hora y medio:</b> ${audCuando()||raya}</p><p><b>Audiencia a:</b> ${audA()}.</p>`+campo('Convocatoria',v('aud-conv'))+campo(o==='nocomp'?'Presentes':'Asisten',v('aud-asisten'))+campo('Practica la audiencia',v('aud-practica'));
+ if(v('aud-apoyo'))h+=campo('Adaptaciones o apoyos',v('aud-apoyo'));
+ h+=`<p>${audMarco()}</p><h4>${o==='nocomp'?'Hechos objeto de la audiencia':'Hechos que se exponen'}</h4>${relatoPrivado()}<h4>${o==='nocomp'||o==='no'?'Resultado':'Manifestaciones'}</h4>${audResultado()}`;
+ if(o!=='nocomp')h+=`<h4>Pruebas o testimonios que se proponen o aportan</h4><p>${v('aud-pruebas')?nl(v('aud-pruebas')):'<br>'+raya}</p>`;
+ if(v('aud-obs'))h+=`<h4>Observaciones</h4><p>${nl(v('aud-obs'))}</p>`;
+ if(o!=='nocomp')h+='<p>La firma acredita la participación en el acto; no supone conformidad con los hechos expuestos.</p>';
+ const q=audQuien();return h+firmas(o==='nocomp'?'Jefatura de estudios o dirección':audA().replace(/^./,c=>c.toUpperCase()),'Quien practica la audiencia');
 }
 function pasos(){
  const g=maxG(),k=v('conocido')||v('fecha'),p=[];
@@ -376,12 +415,14 @@ function alertas(){
  if(hechos.some(x=>x.g==='L'&&x.l==='d'))a.push(['','La letra 37.1.d no vale si el uso del móvil afectó a datos personales, intimidad o dignidad (valore el art. 39.1.n o p).']);
  if(g!=='L')a.push(['rojo','Conducta '+NOM[g]+': comuníquela hoy a la dirección. Revise la pestaña «Pasos y plazos».']);
  if(modo==='familia'||modo==='audiencia')a.push(['rojo','Antes de entregarlo, revise que el relato, las palabras textuales y las observaciones no identifiquen a otras personas (ni nombres ni iniciales).']);
+ if(modo==='parte'||modo==='audiencia')audAvisos().forEach(t=>a.push(['',t]));
  $('#alertas').innerHTML=a.map(x=>`<div class="aviso ${x[0]}">${esc(x[1])}</div>`).join('');
 }
 const SUBJ=/\b(maleducad\w*|siempre|nunca|como de costumbre|obviamente|claramente|a propósito|provocador\w*|chul\w+|pasota|vag[oa]|insoportable|violent[oa]|agresiv[oa]|acosador\w*|ladr[oó]n\w*|mentiros\w*|gamberr\w*|falta de respeto)(?![\wáéíóúñ])/gi;
 function lint(){const m=(v('detalle')+' '+v('inmediata')).match(SUBJ);$('#lint').innerHTML=m?`<div class="aviso">Posibles valoraciones: ${esc([...new Set(m)].join(', '))}. Cuente lo que vio u oyó, sin juicios ni calificaciones (art. 7 de la Ley 8/2026).</div>`:''}
 function render(){
  lint();alertas();
+ $('#aud-nota').textContent=audMarco();$('#aud-quien').hidden=!MENOR();document.querySelector('label[for=aud-quien]').hidden=!MENOR();
  $('#lista').innerHTML=hechos.map((h,i)=>`<div class="chip" style="--c:${COL[h.g]}"><span><b>Art. ${ART[h.g]}.1.${h.l}</b> ${esc(h.f||h.d)}</span><button type="button" data-q="${i}">Quitar</button></div>`).join('');
  $('#refbox').hidden=v('fuente')!=='ref';
  if(!editando)$('#doc').innerHTML=cabecera()+DOCS[modo][1]();
@@ -389,7 +430,8 @@ function render(){
 const di=t=>$('#estado').textContent=t;
 function fijaEdicion(on){editando=on;$('#doc').contentEditable=on;$('#editar').setAttribute('aria-pressed',on);$('#editar').textContent=on?'Descartar cambios y regenerar':'Editar texto';if(on)di('Mientras edita, el formulario no cambia el texto. Cambiar de documento descarta la edición.')}
 $('#tabs').innerHTML=Object.entries(DOCS).map(([k,d])=>`<button type="button" data-m="${k}" aria-pressed="${k===modo}">${d[0]}</button>`).join('');
-$('#tabs').onclick=e=>{const k=e.target.dataset.m;if(!k)return;modo=k;fijaEdicion(false);di('');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));render()};
+$('#tabs').onclick=e=>{const k=e.target.dataset.m;if(!k)return;modo=k;if(k==='audiencia')$('#sec-aud').open=true;fijaEdicion(false);di('');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));render()};
+$('#aud-ver').onclick=()=>{$('#tabs [data-m=audiencia]').click();$('#salida').scrollIntoView()};
 $('#add').onclick=()=>{const g=grado(),c=C[g][$('#cond').value],h={g,l:c[0],r:c[1],f:$('#frase').value,d:v('detalle'),c:v('cita')};if(!h.f&&!h.d){di('Describa el hecho en el campo de detalle.');$('#detalle').focus();return}hechos.push(h);$('#detalle').value=$('#cita').value='';pintaMedidas();render();di(editando?'Hecho añadido. Pulse «Descartar cambios y regenerar» para verlo.':'Hecho añadido al parte.')};
 $('#lista').onclick=e=>{const q=e.target.dataset.q;if(q!==undefined){hechos.splice(+q,1);pintaMedidas();render()}};
 $('#form').addEventListener('change',e=>{if(e.target.name==='g'){pintaCond();pintaMedidas()}if(e.target.id==='cond')pintaFrase();if(e.target.closest('#agra'))pintaMedidas();guarda();render()});
