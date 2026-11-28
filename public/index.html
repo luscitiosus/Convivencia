@@ -88,7 +88,7 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <figure class="decreto"><figcaption id="cita-art"></figcaption><blockquote id="literal"></blockquote></figure>
 <p class="explica"><strong>De qué se trata:</strong> <span id="explica" aria-live="polite"></span> <small>Explicación orientativa, no es el texto del Decreto.</small></p>
 <label for="frase">Hecho observado</label><select id="frase"></select>
-<label for="detalle">Detalle concreto (qué, cuánto, con qué, a quién)</label><textarea id="detalle" placeholder="Use iniciales para otras personas del alumnado"></textarea>
+<label for="detalle">Detalle concreto (qué, cuánto, con qué, a quién)</label><textarea id="detalle" placeholder="No escriba nombres de otras personas: ponga «otra persona del alumnado»"></textarea>
 <label for="cita">Palabras textuales, si las hubo</label><input id="cita">
 <div id="lint"></div>
 <div class="botones"><button class="p" id="add" type="button">Añadir este hecho al parte</button></div>
@@ -119,8 +119,8 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 </div>
 <label for="fuente">Cómo conoce los hechos</label>
 <select id="fuente"><option value="directo">Los presencié o comprobé personalmente</option><option value="ref">Me los comunicaron otras personas</option></select>
-<div id="refbox" hidden><label for="quien">Quién los comunicó (cargo o iniciales)</label><input id="quien"></div>
-<label for="testigos">Testigos (cargo o iniciales)</label><input id="testigos">
+<div id="refbox" hidden><label for="quien">Quién los comunicó (cargo o persona)</label><input id="quien"></div>
+<label for="testigos">Testigos (cargo, sin nombres si son alumnado)</label><input id="testigos">
 <label for="inmediata">Actuación inmediata realizada</label><textarea id="inmediata"></textarea>
 <label for="antec">Antecedentes documentados (necesarios si se alega reiteración)</label><textarea id="antec"></textarea>
 </details>
