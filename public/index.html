@@ -45,6 +45,7 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 .ir{display:none}@media(max-width:900px){.ir{display:block;position:fixed;right:12px;bottom:12px;background:var(--sello);color:#fff;padding:11px 15px;border-radius:24px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px #0005}footer{padding-bottom:80px}}
 @media print{.ir{display:none!important}body{background:#fff;font-size:11pt}header,footer,#form,.noimp{display:none!important}main{display:block;padding:0;max-width:none}#salida{position:static}#doc{border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}@page{margin:18mm}}
 .explica{margin:.4rem 0 .6rem;font-size:.9rem;line-height:1.45}.explica small{display:block;opacity:.75;margin-top:.2rem}
+.decreto{margin:.5rem 0}.decreto figcaption{font-size:.85rem;font-weight:600}.decreto blockquote{margin:.25rem 0 0;font-size:.95rem;line-height:1.5}
 </style>
 </head>
 <body>
@@ -63,7 +64,7 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 <label style="--c:var(--mg)"><input type="radio" name="g" value="M">Muy grave (art. 39)</label>
 </div>
 <label for="cond">Conducta del Decreto</label><select id="cond"></select>
-<p class="nota" id="literal"></p>
+<figure class="decreto"><figcaption id="cita-art"></figcaption><blockquote id="literal"></blockquote></figure>
 <p class="explica"><strong>De qué se trata:</strong> <span id="explica" aria-live="polite"></span> <small>Explicación orientativa, no es el texto del Decreto.</small></p>
 <label for="frase">Hecho observado</label><select id="frase"></select>
 <label for="detalle">Detalle concreto (qué, cuánto, con qué, a quién)</label><textarea id="detalle" placeholder="Use iniciales para otras personas del alumnado"></textarea>
@@ -141,7 +142,7 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 </div>
 </main>
 <a class="ir noimp" href="#salida">Ver documento</a>
-<footer>Hadrianus Muratellensis me fecit. Licencia CC BY-NC-SA 4.0. Los enunciados de conductas y medidas están resumidos: ante cualquier duda prevalecen el texto del BOC y el Plan de convivencia del centro. En centros concertados no se aplica la consideración de autoridad pública de los arts. 31.b y d (disposición adicional primera).</footer>
+<footer>Hadrianus Muratellensis me fecit. Licencia CC BY-NC-SA 4.0. El texto de cada conducta se transcribe de los arts. 37.1, 38.1 y 39.1; los títulos del desplegable y los enunciados de las medidas están resumidos: ante cualquier duda prevalecen el texto del BOC y el Plan de convivencia del centro. En centros concertados no se aplica la consideración de autoridad pública de los arts. 31.b y d (disposición adicional primera).</footer>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), v=id=>$('#'+id).value.trim();
@@ -236,6 +237,49 @@ const EXPLICA={"L":["Retraso o ausencia sin justificar, en clase u otra activida
 "Perturbar la convivencia generando alarma social, como pánico colectivo o información falsa que pueda alterar gravemente el centro.",
 "Animar a una o varias personas a cometer un acto muy grave, de forma individual o colectiva.",
 "Repetición de faltas graves. Documente los antecedentes; el artículo no fija cuántas: consulte el Plan de convivencia."]};
+/* Texto literal de los arts. 37.1, 38.1 y 39.1 (BOC n.º 223, 9/11/2026) */
+const TEXTO={"L":["La falta injustificada de puntualidad o de asistencia a clase, o a cualquier otra actividad programada por el centro educativo, cuando no sea reiterada.",
+"Las actitudes, los gestos o las palabras desconsideradas contra las personas que integran la comunidad educativa.",
+"Una conducta disruptiva aislada, siempre que no sea reiterativa.",
+"El uso puntual de dispositivos móviles, cuando no se respeten las restricciones establecidas por el centro educativo y siempre que este uso no afecte a la protección de datos personales, a la intimidad o a la dignidad de cualquier miembro de la comunidad educativa.",
+"Cualquier infracción de las normas de convivencia recogidas en el Plan de convivencia del centro educativo cuando, por su naturaleza o por las circunstancias en que se produce, no llegue a tener la consideración de conducta contraria a la convivencia grave o muy grave.",
+"El incumplimiento ocasional de las orientaciones del profesorado respecto a su aprendizaje y conducta, siempre que no suponga un desafío a su autoridad, tomando en consideración su contexto socioeducativo específico y estableciendo criterios claros que permitan diferenciar dicho incumplimiento de otras conductas graves o muy graves.",
+"La incitación a la realización de cualquier acto contrario a las normas de convivencia de carácter leve, ya sea colectivo o individual."],
+"G":["La falta injustificada de puntualidad o de asistencia a clase, o a cualquier otra actividad programada por el centro, cuando sea reiterada.",
+"La salida no autorizada del centro o de cualquier actividad programada en distintos entornos educativos.",
+"La desobediencia a los miembros del equipo directivo o al profesorado, así como al resto del personal del centro en el ejercicio de sus funciones.",
+"Una conducta disruptiva reiterada que impida el derecho al estudio de sus compañeros o compañeras, o el desempeño de la función docente.",
+"La alteración del orden en cualquier lugar del centro, en el transporte escolar, en el comedor o en la realización de actividades fuera del centro, cuando no constituyan conductas muy graves.",
+"La omisión del deber de comunicar al personal del centro cualquier situación de violencia, o que pueda poner en riesgo grave la integridad física o moral de otros miembros de la comunidad educativa que la presencie o de la que tenga conocimiento.",
+"El uso reiterado de dispositivos móviles, cuando no se respeten las restricciones establecidas por el centro.",
+"El incumplimiento de una medida correctora impuesta por haber cometido una falta leve.",
+"El incumplimiento de las medidas dirigidas a reparar los daños materiales a las instalaciones, recursos o pertenencias, o a asumir su coste.",
+"El incumplimiento de la realización de las tareas sustitutivas impuestas, según el artículo 45.2.g) de este Decreto.",
+"La realización de cualquier acto contrario a las normas de convivencia de carácter grave, ya sea colectivo o individual.",
+"La reiteración de faltas leves constituye una falta grave."],
+"M":["La desobediencia a los miembros del equipo directivo o al profesorado, así como al resto del personal del centro educativo en el ejercicio de sus funciones, cuando vaya acompañada de actitudes o expresiones insultantes, despectivas, desafiantes o amenazadoras.",
+"Las expresiones que sean consideradas gravemente ofensivas contra cualquier persona de la comunidad educativa, a través de cualquier medio, incluido el digital, en las condiciones establecidas en el artículo 40 del presente Decreto.",
+"Una conducta disruptiva continuada que impida el derecho al estudio de sus compañeros o compañeras, o el desempeño de la función docente.",
+"La discriminación por razón de nacimiento, edad, raza, sexo, estado civil, orientación sexual, aptitud física o psíquica, estado de salud, cultura, religión, creencia, ideología o cualquier otra condición de vulnerabilidad.",
+"Los insultos o las amenazas, así como los gestos o las actitudes contra el alumnado o contra cualquier otro miembro de la comunidad educativa, que puedan interpretarse inequívocamente como intentos o amenazas de agresión.",
+"El acoso o el ciberacoso escolares, conforme a lo previsto en el artículo 52 del presente Decreto.",
+"Las manifestaciones o actuaciones que impliquen violencia de género o la violencia sexual entre alumnado.",
+"La agresión física contra cualquier persona de la comunidad educativa o la instigación a dichas acciones, así como la grabación de estos hechos para su posterior difusión.",
+"Introducir o usar objetos o sustancias perjudiciales para la salud o peligrosas para la integridad personal de cualquier miembro de la comunidad educativa, así como incitar su uso o comerciar con ellos en el centro educativo.",
+"Incitar o provocar altercados o conductas agresivas violentas, así como involucrarse en ellos, y grabar estos hechos para su posterior difusión.",
+"Cometer intencionadamente actos que causen desperfectos en instalaciones o bienes pertenecientes al centro educativo, a cualquier miembro de la comunidad educativa o a terceras personas.",
+"Sustraer bienes pertenecientes al centro educativo, a cualquier miembro de la comunidad educativa o a terceras personas.",
+"La alteración del orden en cualquier lugar del centro educativo, en el transporte escolar, en el comedor o en la realización de actividades fuera del centro, que suponga una situación de riesgo para cualquier miembro de la comunidad educativa.",
+"La grabación o difusión no autorizada de imágenes de las personas que integran la comunidad educativa.",
+"La suplantación de la identidad.",
+"El uso indebido en el entorno escolar de sistemas de inteligencia artificial u otras tecnologías digitales para realizar acciones contrarias a la convivencia que dañen la integridad y la dignidad de cualquier miembro de la comunidad educativa, incluyendo la creación o difusión de contenido falso o manipulado.",
+"Dañar, modificar o falsificar un documento o registro escolar, así como ocultar o retirar sin autorización documentos académicos.",
+"El acceso indebido a documentos, ficheros y servidores del centro.",
+"El incumplimiento de una medida correctora de una conducta contraria a la convivencia grave impuesta por el equipo de gestión de la convivencia.",
+"Cualquier otra conducta que suponga incumplimiento alevoso de los propios deberes cuando atente, de manera manifiesta, al derecho a la salud y a la integridad física, y al derecho de no discriminación, al honor, a la intimidad y a la propia imagen de los demás miembros de la comunidad educativa o de otras personas.",
+"La alarma social ocasionada por conductas perturbadoras de la convivencia, especialmente cuando estas generen situaciones de pánico colectivo o difusión de información falsa que pueda alterar gravemente el normal funcionamiento del centro educativo.",
+"La incitación a la realización de cualquier acto contrario a las normas de convivencia, de carácter muy grave, ya sea colectivo o individual.",
+"La reiteración de faltas graves."]};
 const ART={L:37,G:38,M:39},NOM={L:'leve',G:'grave',M:'muy grave'},COL={L:'var(--leve)',G:'var(--grave)',M:'var(--mg)'};
 const ATEN=['a) Reconocimiento espontáneo','b) Reparación espontánea del daño','c) Petición de perdón estimada suficiente, nunca humillante','d) Falta de intencionalidad','e) Colaboración en la resolución pacífica','f) Cumplimiento de un acuerdo de mediación','g) Condiciones personales especiales (NEAE)'];
 const AGRA=['a) Premeditación','b) Reincidencia en un año, declarada por resolución firme','c) Incitación','d) Alentar daño u ofensa a alumnado vulnerable','e) Vejación o discriminación concurrente','f) Servirse de personas con discapacidad intelectual','g) Uso de medios digitales para ofender, agredir, excluir o acosar','h) Difusión digital de imágenes, audios o vídeos que vulneren derechos','i) Incumplimiento de un acuerdo de mediación'];
@@ -253,7 +297,7 @@ function chk(id,val,txt){return `<label class="chk"><input type="checkbox" value
 $('#aten').innerHTML=ATEN.map((t,i)=>chk('at'+i,t,t)).join('');
 $('#agra').innerHTML=AGRA.map((t,i)=>chk('ag'+i,t,t)).join('');
 function pintaCond(){const g=grado();$('#cond').innerHTML=C[g].map((c,i)=>`<option value="${i}">${c[0]}) ${esc(c[1])}</option>`).join('');pintaFrase()}
-function pintaFrase(){const c=C[grado()][$('#cond').value];$('#literal').textContent=`Art. ${ART[grado()]}.1.${c[0]}: ${c[1]}.`;$('#explica').textContent=EXPLICA[grado()][$('#cond').value];$('#frase').innerHTML=c[2].map(f=>`<option>${esc(f)}</option>`).join('')+'<option value="">Otro: lo describo en el detalle</option>'}
+function pintaFrase(){const c=C[grado()][$('#cond').value];$('#literal').textContent=TEXTO[grado()][$('#cond').value];$('#cita-art').textContent=`Art. ${ART[grado()]}.1.${c[0]} del Decreto 169/2026, texto literal:`;$('#explica').textContent=EXPLICA[grado()][$('#cond').value];$('#frase').innerHTML=c[2].map(f=>`<option>${esc(f)}</option>`).join('')+'<option value="">Otro: lo describo en el detalle</option>'}
 function pintaMedidas(){
  const g=maxG(),prev=marcados('medidas'),agr=marcados('agra').length>0,sinAlt=tiene(['e','f','g','h']);
  const intro={L:'Las aplica el profesorado que observa la conducta (art. 44.1).',G:'Las aplica la dirección o, por delegación, jefatura de estudios o el equipo de gestión de la convivencia. El profesorado las propone.',M:'Exigen procedimiento disciplinario. Las letras a) a c) son una vía previa de la dirección, con aceptación voluntaria y motivación (arts. 46.1 y 49.1).'}[g];
@@ -273,7 +317,7 @@ function relato(privado){
  if(v('testigos')&&!privado)h+=`<p>Testigos: ${esc(v('testigos'))}.</p>`;
  return h;
 }
-const encuadre=()=>hechos.length?'<ul>'+hechos.map(x=>`<li>Art. ${ART[x.g]}.1.${x.l} del Decreto 169/2026 (conducta ${NOM[x.g]}): ${esc(x.r)}.</li>`).join('')+'</ul>':'<p>[Sin hechos.]</p>';
+const encuadre=()=>hechos.length?'<ul>'+hechos.map(x=>`<li>Art. ${ART[x.g]}.1.${x.l} del Decreto 169/2026 (conducta ${NOM[x.g]}): «${esc(TEXTO[x.g][C[x.g].findIndex(c=>c[0]===x.l)])}»</li>`).join('')+'</ul>':'<p>[Sin hechos.]</p>';
 function listaMed(){const ids=marcados('medidas'),all=[...M.L,...M.G,...M.M];let h=ids.length?'<ul>'+ids.map(i=>{const m=all.find(x=>x[0]===i);return `<li>${esc(m[1][0].toUpperCase()+m[1].slice(1))} (art. ${i}${m[2]==='aut'?'; condicionada a la autorización o aceptación exigida':''}).</li>`}).join('')+'</ul>':'<p>Pendientes de determinar.</p>';if(v('obs'))h+=`<p>${nl(v('obs'))}</p>`;return h}
 const firmas=(a,b)=>`<div class="firmas"><div>${a}<br><br><br>Fdo.:</div><div>${b}<br><br><br>Fdo.:</div></div>`;
 const cab=t=>`<h3>${t}</h3><p><b>Centro:</b> ${esc(v('centro')||'[centro]')}</p><p><b>${v('genero')==='a'?'Alumna':'Alumno'}:</b> ${esc(nombre().replace(/\.$/,''))}. <b>Grupo:</b> ${esc(v('grupo')||'[grupo]')}.</p>`;
