@@ -2,7 +2,7 @@
 
 Herramienta **no oficial** para redactar partes de convivencia en centros públicos de Canarias (Decreto 169/2026, de 30 de octubre, BOC n.º 223; Ley 8/2026, de 30 de octubre, de autoridad del profesorado, BOC n.º 227).
 
-Genera el parte, la comunicación a la familia, el acta de audiencia, una guía de actuaciones y plazos y una hoja de comprobación para imprimir.
+Genera el parte, la comunicación a la familia, el acta de audiencia, una guía de actuaciones y plazos y una hoja de comprobación para imprimir. Al comienzo incluye instrucciones breves para docentes, tutoría y equipo directivo.
 
 La sección «Familias: redactar la comunicación» permite informar de la incidencia, citar a la familia o comunicar las medidas adoptadas, con destinatarios, cita, colaboración solicitada y recuadro de autorización cuando una medida lo exige. No incluye testigos, informantes ni las manifestaciones de la audiencia.
 

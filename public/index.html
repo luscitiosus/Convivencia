@@ -11,7 +11,7 @@
 :root{--mesa:#e6eaee;--papel:#fff;--tinta:#17263a;--suave:#53647a;--linea:#b9c4d0;--sello:#1f4e8c;--leve:#f2c14e;--grave:#d9731a;--mg:#a3202b;--aviso:#fff6d9}
 *{box-sizing:border-box}
 body{margin:0;background:var(--mesa);color:var(--tinta);font:16px/1.45 system-ui,sans-serif}
-header,main,footer{max-width:1240px;margin:auto;padding:14px}
+header,main,footer{max-width:1240px;margin:auto;padding:14px}#instr{max-width:1212px;width:calc(100% - 28px);box-sizing:border-box;margin:0 auto;padding:14px}#instr details{border:1px solid currentColor;border-radius:6px;padding:8px 12px;margin-top:8px}#instr summary{font-weight:700;cursor:pointer}#instr ul{padding-left:20px;margin:8px 0 2px}#instr li{margin-bottom:6px}
 h1{font:700 1.6rem/1.2 "Book Antiqua",Palatino,"Palatino Linotype",serif;margin:0}
 header p,.nota,footer{color:var(--suave);font-size:.87rem;margin:4px 0}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
@@ -55,6 +55,12 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <p>Centros públicos de Canarias. Decreto 169/2026, de 30 de octubre (BOC n.º 223, de 9 de noviembre), en vigor desde el 29 de noviembre de 2026. Ley 8/2026, de 30 de octubre, de reconocimiento de la autoridad y apoyo al profesorado (BOC n.º 227, de 12 de noviembre), en vigor desde el 13 de noviembre. Herramienta no oficial: revise cada texto antes de firmarlo.</p>
 <p>Los datos del parte no se guardan ni se envían a ningún servidor: se borran al cerrar o recargar la página.</p>
 </header>
+<section id="instr" class="noimp" aria-labelledby="instr-t">
+<h2 id="instr-t">Instrucciones según tu perfil</h2>
+<details><summary>Si eres docente</summary><ul><li>Oye al alumno o alumna antes de adoptar medidas (art. 40.9).</li><li>Elige gravedad y conducta, escribe solo hechos concretos, pulsa «Añadir este hecho al parte» y completa «Datos del parte». Indica si presenciaste los hechos o te los contaron.</li><li><strong>Leve:</strong> aplica la medida e informa a la tutoría y, si es menor, a la familia, antes o después (art. 44.1). Regístrala (art. 44.3). Algunas medidas exigen autorización o aceptación.</li><li><strong>Grave o muy grave:</strong> comunícalo a la dirección el mismo día, en horario lectivo (art. 40.3).</li><li>Revisa el texto antes de copiarlo, imprimirlo o firmarlo.</li></ul></details>
+<details><summary>Si eres tutor o tutora</summary><ul><li>Te deben informar de las faltas leves y de sus medidas (art. 44.1) y de las medidas en las graves (art. 45.1). En las muy graves, de las que se apliquen antes del expediente (art. 46.1).</li><li><strong>Leves:</strong> sigue la eficacia de las medidas e informa periódicamente a la familia si es menor (art. 44.3). Si no se corrige la conducta ni se repara el daño, la gestión pasa al equipo de gestión de la convivencia (art. 44.2).</li><li><strong>Seguimiento:</strong> si la medida no suspende la asistencia, o la suspende hasta 5 días lectivos, hazlo con comunicación con la familia y valoración periódica del progreso (art. 42.1). Si supera 5 días, se exige un plan con al menos una entrevista presencial semanal; la dirección nombra responsable, preferentemente a la tutoría (art. 42.2).</li><li>Usa «Familias: redactar la comunicación». Si presenciaste los hechos, sigue también las instrucciones para docentes.</li></ul></details>
+<details><summary>Si eres equipo directivo</summary><ul><li><strong>Grave:</strong> aplica las medidas la dirección o, por delegación, la jefatura de estudios o el equipo de gestión de la convivencia. Informa a la tutoría y, si es menor, a la familia (art. 45.1). Antes, audiencia en un máximo de 3 días lectivos; las medidas quedan por escrito y, si es menor, se notifican a la familia (art. 45.2).</li><li><strong>Muy grave:</strong> conlleva procedimiento disciplinario; antes de iniciarlo, la dirección puede aplicar medidas con las garantías del art. 46.1. Revisa límites y plazos de la incoación (art. 49).</li><li>Si puede haber infracción penal, la dirección lo comunica al Ministerio Fiscal (art. 40.4). Ante posible acoso o violencia de género o sexual, aplica los protocolos (arts. 52 y 53).</li><li>Apóyate en «Pasos y plazos» y «Hoja de comprobación». La app no redacta los documentos del expediente disciplinario.</li></ul></details>
+</section>
 <main>
 <div id="form">
 <section>
