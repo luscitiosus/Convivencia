@@ -52,7 +52,7 @@ button.p,button[aria-pressed=true]{background:#000;color:#fff}
 .citas{margin:2px 0 8px}.art{margin:3px 0}.citas details.art{border:0!important;padding:0!important}.art>summary{font-size:.85rem!important;font-weight:600!important;margin:0!important;color:var(--mg);cursor:pointer;padding:4px 0;text-decoration:underline}.art blockquote{margin:2px 0 4px;padding:8px 10px;background:#f4f5f7;border-left:4px solid var(--mg);color:#17263a;font-size:.92rem;font-weight:400;line-height:1.5;max-height:55vh;overflow:auto}.art blockquote p{margin:0 0 6px;font-weight:400}.art blockquote b{font-weight:700}.art .fuente{font-size:.78rem;margin:0;font-weight:400}#doc-citas{margin:10px 0}
 #estado{font-weight:600;min-height:1.4em}
 body:not(.dir) .solo-dir{display:none!important}#sec-logo{margin-top:36px}
-.listo,.queda{border:2px solid;border-radius:6px;padding:10px 12px;margin:10px 0;font-weight:600;color:#17263a}.listo{border-color:#1d6b38;background:#e7f4ea}.queda{border-color:#9a6200;background:#fff4d6}#final p,#final li{font-weight:400}#final b{font-weight:700}#final ul{padding-left:20px;margin:6px 0}#fin{width:100%;margin-top:14px}#add-ok:empty{margin:0}
+#final button:disabled{opacity:.45}#final ul{overflow-wrap:anywhere}.listo,.queda{border:2px solid;border-radius:6px;padding:10px 12px;margin:10px 0;font-weight:600;color:#17263a}.listo{border-color:#1d6b38;background:#e7f4ea}.queda{border-color:#9a6200;background:#fff4d6}#final p,#final li{font-weight:400}#final b{font-weight:700}#final ul{padding-left:20px;margin:6px 0}#fin{width:100%;margin-top:14px}#add-ok:empty{margin:0}
 .chip{display:flex;justify-content:space-between;gap:8px;align-items:start;border:1px solid var(--linea);border-left:6px solid var(--c);padding:8px;margin:6px 0;font-size:.9rem}
 #barra{position:fixed;right:12px;bottom:12px;z-index:6;display:flex;gap:6px}#barra button{box-shadow:0 3px 10px #0004}#b-pasos,#barra .ir,#pie-paso{display:none}#barra:not(.arriba) #b-inicio{display:none}
 @media screen and (max-width:900px){#barra{left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linea);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}#barra button{flex:1;min-height:44px;padding:8px 4px;box-shadow:none}#b-pasos,#barra .ir{display:block}#barra:not(.arriba) #b-inicio{display:block}footer{padding-bottom:80px}body.guiado #pie-paso{display:flex;gap:8px}#pie-paso button{flex:1;min-height:48px}#p-sig{flex:2}#pie-paso button:disabled{display:none}body:has(textarea:focus,input:not([type=checkbox]):not([type=radio]):not([type=file]):focus) #barra{display:none}#salida,#form{scroll-margin-top:8px}}
@@ -87,7 +87,7 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <li><strong>Grave:</strong> aplica las medidas la dirección o, por delegación, la jefatura de estudios o el equipo de gestión de la convivencia (art. 45.1). Antes es obligatoria la audiencia, en un máximo de 3 días lectivos (art. 45.2).</li>
 <li><strong>Muy grave:</strong> conlleva procedimiento disciplinario. Antes de iniciarlo, la dirección puede aplicar determinadas medidas, con audiencia y con las demás garantías (art. 46.1). La vía alternativa tiene límites y exige aceptación voluntaria (art. 49.1). El acuerdo de inicio, si procede, se adopta en un máximo de 3 días lectivos desde que se conocen los hechos (art. 49.2).</li>
 </ul></li>
-<li><strong>Documentos.</strong> Use solo los apartados que correspondan: la comunicación a las familias, si va a hacerla; el expediente, solo en conductas muy graves; los plazos y días sin clase, que solo aparecen con el perfil de equipo directivo. Revise los nombres, lea el documento completo y atienda a los avisos. Después cópielo, imprímalo o descárguelo, fírmelo si procede y entréguelo por el cauce de su centro. Pulse «He terminado: comprobar».</li>
+<li><strong>Documentos.</strong> Use solo los apartados que correspondan: la comunicación a las familias, si va a hacerla; el expediente, solo en conductas muy graves; los plazos y días sin clase, que solo aparecen con el perfil de equipo directivo. Revise los nombres, lea el documento completo y atienda a los avisos. Después cópielo, imprímalo o descárguelo, fírmelo si procede y entréguelo por el cauce de su centro. Para descargar todos los documentos a la vez, pulse «Finalizar y descargar toda la documentación».</li>
 <li><strong>Otras opciones (voluntarias).</strong> Puede guardar el caso cifrado, añadir normas del Plan de convivencia o poner un logo. No hace falta para completar el parte.</li>
 </ol>
 <div class="botones"><button type="button" id="b-cerrar-como">Cerrar la explicación y empezar</button></div>
@@ -293,7 +293,7 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <div class="botones"><button id="mailaviso">Abrir aviso sin datos personales</button><button id="mailtodo">Copiar documento y abrir correo</button></div>
 <p class="nota">El correo sale desde su propio programa y usted decide si lo envía. Para comunicar con las familias, la Consejería recomienda Pincel Ekade y la App del Alumnado y Familias. El correo ordinario no acredita por sí solo una notificación que exija constancia de recepción.</p>
 </section>
-<div id="cierre"><button type="button" class="p" id="fin">He terminado: comprobar</button><div id="final" role="status"></div></div>
+<div id="cierre"><p class="nota">Genera y descarga en un solo archivo comprimido (ZIP), con un documento de Word por separado: parte, comunicación a la familia, acta de audiencia, pasos y plazos y hoja de comprobación. En conductas muy graves añade el borrador del expediente que tenga elegido.</p><button type="button" class="p" id="fin">Finalizar y descargar toda la documentación</button><div id="final" role="status"></div></div>
 </div>
 </div>
 <nav id="pie-paso" class="noimp" aria-label="Cambiar de paso"><button type="button" id="p-ant">Anterior</button><button type="button" id="p-sig" class="p">Siguiente</button></nav>
@@ -688,22 +688,67 @@ function ponLogo(l){logo=l;$('#quitalogo').hidden=!l;try{l?localStorage.setItem(
 $('#logofile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const falla=()=>di('No se pudo leer la imagen. Pruebe con un PNG o JPG.'),r=new FileReader();r.onerror=falla;r.onload=()=>{const i=new Image();i.onerror=falla;i.onload=()=>{const l=preparaLogo(i);if(!l)return falla();ponLogo(l);di('Logo añadido al documento.')};i.src=r.result};r.readAsDataURL(f)};
 $('#quitalogo').onclick=()=>{ponLogo(null);di('Logo quitado.')};
 try{const l=JSON.parse(localStorage.getItem('pc169logo'));if(logoOk(l)){logo=l;$('#quitalogo').hidden=false}}catch(e){}
-$('#descargar').onclick=()=>{if(!puedeSalir())return;let h='<html><head><meta charset="utf-8"><style>body,p,li,td,th,div{font-family:"Times New Roman",serif;font-size:12pt}h3,h4{font-family:"Times New Roman",serif;font-size:12pt}h3{text-align:center}.firmas div{margin-top:30pt}.hoja{border-collapse:collapse}.hoja th,.hoja td{border:1px solid #000;vertical-align:top;text-align:left}</style></head><body>'+$('#doc').innerHTML+'</body></html>';const b=new Blob([paraWord(h)],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`convivencia-${modo}-${v('fecha')||'sin-fecha'}.doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);anota('descargado para Word');di('Compruebe que el archivo está en Descargas y que se abre. Si no aparece, copie el texto.','queda')};
+const htmlWord=cuerpo=>'<html><head><meta charset="utf-8"><style>body,p,li,td,th,div{font-family:"Times New Roman",serif;font-size:12pt}h3,h4{font-family:"Times New Roman",serif;font-size:12pt}h3{text-align:center}.firmas div{margin-top:30pt}.hoja{border-collapse:collapse}.hoja th,.hoja td{border:1px solid #000;vertical-align:top;text-align:left}</style></head><body>'+cuerpo+'</body></html>';
+$('#descargar').onclick=()=>{if(!puedeSalir())return;let h=htmlWord($('#doc').innerHTML);const b=new Blob([paraWord(h)],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`convivencia-${modo}-${v('fecha')||'sin-fecha'}.doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);anota('descargado para Word');di('Compruebe que el archivo está en Descargas y que se abre. Si no aparece, copie el texto.','queda')};
 $('#editar').onclick=()=>{const on=!editando;fijaEdicion(on);if(!on){di('Texto regenerado.');render()}else $('#doc').focus()};
 $('#borrar').onclick=()=>{const b=$('#borrar');if(b.dataset.c){location.reload()}else{b.dataset.c=1;b.textContent='Pulse otra vez para borrar todo';setTimeout(()=>{delete b.dataset.c;b.textContent='Borrar parte'},4000)}};
 function correo(asunto,cuerpo){const a=document.createElement('a');a.href=`mailto:${encodeURIComponent(v('para')).replace(/%40/g,'@')}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;a.click()}
 $('#mailaviso').onclick=()=>{correo('Aviso de convivencia','Hay una comunicación de convivencia pendiente de revisar. Los datos se facilitarán por el cauce oficial del centro.\n\nUn saludo.');di('El aviso todavía no está enviado. Si se ha abierto su correo, revíselo y pulse Enviar.','queda')};
 $('#mailtodo').onclick=async()=>{if(['pasos','hoja','expediente'].includes(modo)){di('La guía interna no se envía desde aquí. Elija otro documento.');return}if(!/@gobiernodecanarias\.org$/i.test(v('para'))){di('Para enviar el documento completo, escriba una dirección corporativa de la Consejería.');return}if(!puedeSalir())return;if(await copia()){correo('Documento de convivencia (confidencial)','[Pegue aquí el documento copiado]');anota('copiado para enviarlo por correo');di('Documento copiado, pero todavía no está enviado. Péguelo en el correo, revise el destinatario y pulse Enviar.','queda')}else di(NOCOPIA,'queda')};
-/* ---- Comprobación final ---- */
-$('#fin').onclick=()=>{const c=$('#final');
- if(salidas.firma!==firmaDoc()){c.className='queda';c.innerHTML='<p><b>Todavía falta un paso.</b> No ha copiado, impreso ni descargado este documento tal como está ahora.</p>'}
- else{const g=new Set(hechos.map(x=>x.g)),t=[];
-  if(g.has('G')||g.has('M'))t.push('Comunicar la conducta grave o muy grave a la dirección el mismo día y en horario lectivo (art. 40.3).');
-  if(g.has('L'))t.push('Por la conducta leve: informar a la tutoría y, si es menor, a la familia (art. 44.1), y registrar las medidas (art. 44.3).');
-  t.push('Comprobar que el documento ha llegado a quien corresponde.');
-  c.className='listo';c.innerHTML=`<p><b>✓ Documento preparado.</b> Ha quedado: ${esc([...salidas.hechas].join('; '))}.</p><p>Esto no significa que esté enviado ni registrado. Si aún no lo ha hecho, según el caso:</p><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul><p>Antes de cerrar la página, asegúrese de que conserva el documento.</p>`}
- c.scrollIntoView({block:'nearest'})};
-new MutationObserver(()=>{$('#final').innerHTML='';$('#final').className=''}).observe($('#doc'),{childList:true,characterData:true,subtree:true});
+/* ---- Finalizar: toda la documentación en un ZIP ---- */
+const TODOS=[['parte','parte'],['familia','comunicacion-familia'],['audiencia','acta-audiencia'],['pasos','INTERNO-pasos-y-plazos'],['hoja','INTERNO-hoja-de-comprobacion'],['expediente','INTERNO-borrador-expediente']];
+/* Genera y revisa cada documento y deja la pantalla como estaba. El que se esté editando se toma con sus cambios */
+function reuneTodo(){
+ const d=$('#doc'),antes={modo,editando,generado,html:d.innerHTML,visto},sal=[];
+ try{for(const [k,nom] of TODOS){
+   if(k==='expediente'&&maxG()!=='M')continue;
+   modo=k;
+   if(antes.editando&&k===antes.modo){editando=true;generado=antes.generado;d.innerHTML=antes.html}
+   else{editando=false;d.innerHTML=cabecera()+DOCS[k][1]();generado=d.innerText}
+   const textos=textosRevisables(),h=hallazgos(textos);
+   const avisos=[...h.nombres.map(x=>`Posible persona identificada: «${x.n}» (${[...x.campos].join(', ')}).`),...h.datos.map(x=>'Dato delicado: '+x),...contenido(textos),...pendientes()];
+   sal.push({k,nom,titulo:DOCS[k][0],html:d.innerHTML,texto:d.innerText,avisos})}}
+ finally{modo=antes.modo;editando=antes.editando;generado=antes.generado;d.innerHTML=antes.html;visto=antes.visto;pintaRevision();obsFinal.takeRecords()}
+ return sal;
+}
+const CRC=Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+const crc32=u=>{let c=0xffffffff;for(const x of u)c=CRC[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0};
+/* ZIP sin compresión: no necesita bibliotecas */
+function creaZip(archivos){
+ const enc=new TextEncoder(),h=new Date(),hora=h.getHours()<<11|h.getMinutes()<<5|h.getSeconds()>>1,dia=(h.getFullYear()-1980)<<9|(h.getMonth()+1)<<5|h.getDate();
+ const bytes=campos=>{const o=[];for(const [x,n] of campos)for(let i=0;i<n;i++)o.push((x>>>(8*i))&255);return new Uint8Array(o)};
+ const trozos=[],indice=[];let pos=0;
+ for(const {nombre,texto} of archivos){const n=enc.encode(nombre),u=enc.encode(texto),comun=[[20,2],[0x800,2],[0,2],[hora,2],[dia,2],[crc32(u),4],[u.length,4],[u.length,4],[n.length,2],[0,2]];
+  const cab=bytes([[0x04034b50,4],...comun]);trozos.push(cab,n,u);
+  indice.push(bytes([[0x02014b50,4],[20,2],...comun,[0,2],[0,2],[0,2],[0,4],[pos,4]]),n);pos+=cab.length+n.length+u.length}
+ const tam=indice.reduce((t,x)=>t+x.length,0);
+ return new Blob([...trozos,...indice,bytes([[0x06054b50,4],[0,2],[0,2],[archivos.length,2],[archivos.length,2],[tam,4],[pos,4],[0,2]])],{type:'application/zip'});
+}
+let todoVisto='';
+/* Cada aviso una sola vez, con los documentos a los que afecta */
+function agrupa(docs){const m=new Map();for(const x of docs)for(const a of x.avisos)m.set(a,[...(m.get(a)||[]),x.titulo]);
+ if(v('fecha')&&v('fecha')<'2026-11-29')return [['Los hechos son anteriores al 29/11/2026: no use este modelo sin consultar la normativa anterior y la disposición transitoria primera.',docs.map(x=>x.titulo)],...m];return [...m]}
+function finaliza(confirmado){
+ const c=$('#final');
+ if(!hechos.length){c.className='queda';c.innerHTML='<p><b>No hay nada que descargar todavía.</b> Añada al menos un hecho en el paso 1.</p>';c.scrollIntoView({block:'nearest'});return}
+ const docs=reuneTodo(),firma=JSON.stringify(docs.map(x=>[x.k,x.texto])),conAvisos=docs.filter(x=>x.avisos.length);
+ if(confirmado)todoVisto=firma;
+ if((conAvisos.length||v('fecha')&&v('fecha')<'2026-11-29')&&todoVisto!==firma){c.className='queda';
+  c.innerHTML=`<p><b>Antes de descargar, revise estos avisos.</b> Para leer o corregir cada documento, use sus pestañas, arriba.</p><ul>${agrupa(docs).map(([a,en])=>`<li>${esc(a)} <i>(${esc(en.length===docs.length?'en todos':en.join(', '))})</i></li>`).join('')}</ul><p>La revisión es automática y puede fallar.</p><label class="chk"><input type="checkbox" id="todo-visto"><span>He leído todos los documentos y revisado los avisos. Quiero descargarlos así.</span></label><div class="botones"><button type="button" class="p" id="todo-bajar" disabled>Descargar así</button></div>`;
+  c.scrollIntoView({block:'start'});return}
+ try{const zip=creaZip(docs.map((x,i)=>({nombre:`${i+1}-${x.nom}.doc`,texto:paraWord(htmlWord(x.html))}))),a=document.createElement('a');a.href=URL.createObjectURL(zip);a.download=`convivencia-documentacion-${v('fecha')||'sin-fecha'}.zip`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+ catch(e){c.className='queda';c.innerHTML='<p><b>No se ha podido preparar la descarga.</b> Descargue o copie cada documento desde su pestaña.</p>';return}
+ const g=new Set(hechos.map(x=>x.g)),t=[];
+ if(g.has('G')||g.has('M'))t.push('Comunicar la conducta grave o muy grave a la dirección el mismo día y en horario lectivo (art. 40.3).');
+ if(g.has('L'))t.push('Por la conducta leve: informar a la tutoría y, si es menor, a la familia (art. 44.1), y registrar las medidas (art. 44.3).');
+ t.push('Firmar, si procede, y entregar cada documento por el cauce de su centro.');
+ c.className='listo';c.innerHTML=`<p><b>✓ Descarga solicitada: ${docs.length} documentos.</b> Compruebe que el archivo ZIP está en Descargas y que se abre.</p><ul>${docs.map((x,i)=>`<li>${i+1}-${x.nom}.doc</li>`).join('')}</ul><p><b>No envíe el ZIP completo a la familia.</b> Los archivos marcados como INTERNO son de uso del centro.</p><p>Esto no significa que esté enviado ni registrado. Según el caso, falta:</p><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul><p>El ZIP contiene datos del alumnado y no está cifrado: guárdelo solo donde lo autorice su centro y bórrelo de Descargas cuando ya no lo necesite.</p>`;
+ c.scrollIntoView({block:'start'});
+}
+$('#fin').onclick=()=>finaliza(false);
+$('#final').addEventListener('change',e=>{if(e.target.id==='todo-visto')$('#todo-bajar').disabled=!e.target.checked});
+$('#final').addEventListener('click',e=>{if(e.target.id==='todo-bajar'&&$('#todo-visto').checked)finaliza(true)});
+const obsFinal=new MutationObserver(()=>{$('#final').innerHTML='';$('#final').className=''});obsFinal.observe($('#doc'),{childList:true,characterData:true,subtree:true});
 /* ---- Plan de convivencia del centro ---- */
 const BASE={C:{L:C.L.length,G:C.G.length,M:C.M.length},M:{L:M.L.length,G:M.G.length,M:M.M.length}};
 let plan=[];
