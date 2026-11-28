@@ -47,6 +47,7 @@ button.p,button[aria-pressed=true]{background:var(--mg);color:#fff}
 #doc h3{text-align:center;font-size:12pt;margin:0 0 14px}#doc h4{margin:15px 0 5px;font-size:12pt}#doc p{margin:5px 0}#doc ul{margin:4px 0;padding-left:20px}
 .firmas{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}.firmas div{min-height:70px}.hoja{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12pt;overflow-wrap:break-word;hyphens:auto}.hoja th,.hoja td{border:1px solid #000;padding:4px;text-align:left;vertical-align:top}.hoja thead{display:table-header-group}.hoja tr{break-inside:avoid}.hoja:not(.plz) tr>:nth-child(2){white-space:nowrap;hyphens:manual}
 #estado{font-weight:600;min-height:1.4em}
+body:not(.dir) .solo-dir{display:none!important}#sec-logo{margin-top:36px}
 .listo,.queda{border:2px solid;border-radius:6px;padding:10px 12px;margin:10px 0;font-weight:600;color:#17263a}.listo{border-color:#1d6b38;background:#e7f4ea}.queda{border-color:#9a6200;background:#fff4d6}#final p,#final li{font-weight:400}#final b{font-weight:700}#final ul{padding-left:20px;margin:6px 0}#fin{width:100%;margin-top:14px}#add-ok:empty{margin:0}
 .chip{display:flex;justify-content:space-between;gap:8px;align-items:start;border:1px solid var(--linea);border-left:6px solid var(--c);padding:8px;margin:6px 0;font-size:.9rem}
 .ir{display:none}@media(max-width:900px){.ir{display:block;position:fixed;right:12px;bottom:12px;background:var(--mg);color:#fff;padding:11px 15px;border-radius:24px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px #0005}footer{padding-bottom:80px}}
@@ -196,7 +197,7 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <div class="botones"><button type="button" id="exp-ver">Ver el borrador</button></div>
 </details>
 
-<details class="bloque" id="sec-fechas"><summary>Fechas para calcular plazos</summary>
+<details class="bloque solo-dir" id="sec-fechas"><summary>Plazos y días sin clase (equipo directivo)</summary>
 <p class="nota">Rellene las que ya conozca. El resultado aparece al final de «Pasos y plazos».</p>
 <label for="pl-adop">Adopción de las medidas</label><input type="date" id="pl-adop">
 <label for="pl-incoa">Acuerdo de incoación (muy grave)</label><input type="date" id="pl-incoa">
@@ -204,6 +205,10 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <label for="pl-instr">Recepción del nombramiento por quien instruye</label><input type="date" id="pl-instr">
 <label for="pl-notprop">Notificación de la propuesta de resolución</label><input type="date" id="pl-notprop">
 <label for="pl-notres">Notificación de la resolución</label><input type="date" id="pl-notres">
+<h2 style="margin-top:12px">Días sin clase</h2>
+<label for="festivos">Fechas sin clase, separadas por comas (año-mes-día)</label><input id="festivos" data-k placeholder="Ejemplo: 2026-12-07, 2026-12-08">
+<p class="nota">El calendario de «Pasos y plazos» calcula fechas límite en días lectivos. Ya descuenta sábados y domingos, pero no conoce festivos ni vacaciones: escriba cada día, uno por uno. Confirme el resultado con el calendario escolar de su centro.</p>
+<p class="nota">Estas fechas solo se recuerdan si marca «Recordar centro y docente en este dispositivo», en «Datos del parte».</p>
 </details>
 
 <details class="bloque" id="sec-rev"><summary>Revisión de nombres</summary>
@@ -233,10 +238,8 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <div class="botones"><button type="button" id="plan-exp">Guardar archivo del Plan</button></div>
 <label for="plan-imp">Cargar un archivo del Plan</label><input type="file" id="plan-imp" accept=".json,application/json">
 </details>
-
-<details class="bloque"><summary>Logo y ajustes</summary>
-<p class="nota">Dos opciones que no cambian los hechos del parte: el logo de los documentos y los días que se descuentan en un plazo. Ambas son voluntarias.</p>
-<h2 style="margin-top:12px">Logo de los documentos</h2>
+<details class="bloque" id="sec-logo"><summary>Logo de los documentos (opcional)</summary>
+<p class="nota"><strong>No hace falta ponerlo.</strong> Los documentos funcionan igual sin logo.</p>
 <p class="nota">La aplicación no incluye ningún logo. Para poner uno:</p>
 <ul class="nota"><li>Guarde la imagen en su dispositivo, en PNG o JPG, a ser posible el archivo oficial y sin adornos alrededor.</li><li>Selecciónela en el campo siguiente.</li><li>Compruébelo en la vista previa: sale arriba a la derecha en «Parte», «Familia», «Audiencia» y «Pasos y plazos».</li></ul>
 <label for="logofile">Elegir imagen del logo (PNG o JPG)</label><input type="file" id="logofile" accept="image/png,image/jpeg">
@@ -244,10 +247,6 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <p class="nota">Queda recordada en este navegador, aunque pulse «Borrar parte», salvo que el navegador no permita guardarla o se borren sus datos. En otro dispositivo o navegador hay que volver a elegirla. En un equipo compartido, use «Quitar logo» al terminar.</p>
 <p class="nota">Use solo un logo para el que tenga autorización y respete su manual de identidad. Al imprimir, descargar o pegar en un correo, compruebe que aparece. Si está en «Editar texto», cambiar el logo conserva lo que haya escrito.</p>
 <div class="botones"><button type="button" id="quitalogo" hidden>Quitar logo</button></div>
-<h2 style="margin-top:12px">Días no lectivos</h2>
-<label for="festivos">Fechas sin clase, separadas por comas (año-mes-día)</label><input id="festivos" data-k placeholder="Ejemplo: 2026-12-07, 2026-12-08">
-<p class="nota">El calendario de «Pasos y plazos» calcula fechas límite en días lectivos. Ya descuenta sábados y domingos, pero no conoce festivos ni vacaciones: escriba cada día, uno por uno. Confirme el resultado con el calendario escolar de su centro.</p>
-<p class="nota">Estas fechas solo se recuerdan si marca «Recordar centro y docente en este dispositivo», en «Datos del parte».</p>
 </details>
 </div>
 
@@ -434,11 +433,14 @@ const DEFINE={L:'Constituyen conductas contrarias a la convivencia de carácter 
 G:'Constituyen conductas contrarias a la convivencia de carácter grave las que por su alcance o trascendencia puedan calificarse como tales y que se manifiestan con los comportamientos siguientes:',
 M:'Constituyen conductas contrarias a la convivencia de carácter muy grave las que por su alcance o trascendencia puedan calificarse como tales y que se manifiestan con los comportamientos siguientes:'};
 function pintaFrase(){const gr=grado();$('#def-art').textContent=`Qué es una conducta ${NOM[gr]} (art. ${ART[gr]}.1 del Decreto 169/2026, texto literal):`;$('#definicion').textContent='«'+DEFINE[gr]+'»';const c=C[grado()][$('#cond').value];const pl=c[0]==='plan';$('#literal').textContent='«'+(pl?c[1]:TEXTO[grado()][$('#cond').value])+'»';$('#cita-art').textContent=pl?`Plan de convivencia del centro${c[3]?', '+c[3]:''} (texto añadido por el usuario):`:`Art. ${ART[grado()]}.1.${c[0]} del Decreto 169/2026, texto literal:`;$('#explica').parentElement.hidden=pl;$('#explica').textContent=pl?'':EXPLICA[grado()][$('#cond').value];$('#frase').innerHTML=c[2].map(f=>`<option>${esc(f)}</option>`).join('')+'<option value="">Otro: lo describo en el detalle</option>'}
-function pintaMedidas(){
- const g=maxG(),prev=marcados('medidas'),agr=marcados('agra').length>0,sinAlt=tiene(['e','f','g','h']);
+const soloDireccion=m=>/^(suspensión|inhabilitación)/i.test(m[1]);
+function pintaMedidas(guardadas=[]){
+ let ocultas=0;
+ const g=maxG(),prev=marcados('medidas').concat(guardadas),agr=marcados('agra').length>0,sinAlt=tiene(['e','f','g','h']);
  const intro={L:'Las aplica el profesorado que observa la conducta (art. 44.1).',G:'Las aplica la dirección o, por delegación, jefatura de estudios o el equipo de gestión de la convivencia. El profesorado las propone.',M:'Exigen procedimiento disciplinario. Las letras a) a c) son una vía previa de la dirección, con aceptación voluntaria y motivación (arts. 46.1 y 49.1).'}[g];
- $('#medidas').innerHTML=`<p class="nota">${intro}</p>`+M[g].map(m=>{const off=(m[2]==='agr'&&!agr)||(m[2]==='alt'&&sinAlt);const extra=m[2]==='agr'?' (requiere agravantes y oír al equipo de gestión)':m[2]==='aut'?' (si es menor, requiere autorización de sus representantes; si es mayor, su aceptación)':m[2]==='exp'?' (solo mediante procedimiento disciplinario)':m[2]==='alt'&&sinAlt?' (excluida: art. 39.1 e, f, g o h)':'';
+ $('#medidas').innerHTML=`<p class="nota">${intro}</p>`+M[g].map(m=>{if($('#perfil').value!=='dir'&&soloDireccion(m)&&!prev.includes(m[0])){ocultas++;return ''}const off=(m[2]==='agr'&&!agr)||(m[2]==='alt'&&sinAlt);const extra=m[2]==='agr'?' (requiere agravantes y oír al equipo de gestión)':m[2]==='aut'?' (si es menor, requiere autorización de sus representantes; si es mayor, su aceptación)':m[2]==='exp'?' (solo mediante procedimiento disciplinario)':m[2]==='alt'&&sinAlt?' (excluida: art. 39.1 e, f, g o h)':'';
  return `<label class="chk${off?' off':''}"><input type="checkbox" value="${esc(m[0])}" ${off?'disabled':prev.includes(m[0])?'checked':''}><span>${esc(m[1][0].toUpperCase()+m[1].slice(1))}. ${esc(may(refM(m)))}${extra}</span></label>`}).join('');
+ if(ocultas)$('#medidas').insertAdjacentHTML('beforeend','<p class="nota">Las medidas de suspensión e inhabilitación solo se muestran al equipo directivo. Para verlas, elija ese perfil al comienzo, en «Su perfil».</p>');
 }
 function fES(s){if(!s)return '[fecha]';const [a,m,d]=s.split('-');return `${d}/${m}/${a}`}
 function masLectivos(s,n){if(!s)return null;const fest=v('festivos').split(/[,; ]+/),d=new Date(s+'T12:00:00Z');let k=0,tope=0;while(k<n&&tope++<200){d.setUTCDate(d.getUTCDate()+1);const iso=d.toISOString().slice(0,10),w=d.getUTCDay();if(w&&w<6&&!fest.includes(iso))k++}return fES(d.toISOString().slice(0,10))}
@@ -556,7 +558,7 @@ function plazos(){
  fila('Aplicar las medidas, máximo 3 días lectivos (art. 43.1)',v('pl-adop'),x=>masLectivos(x,3),'la fecha de adopción de las medidas','Confirme el encaje con la firmeza (art. 49.9).');
  return f;
 }
-const tablaPlazos=()=>`<h4>Calendario de plazos (orientativo)</h4><table class="hoja plz" width="100%" border="1" cellspacing="0" cellpadding="4"><thead><tr><th width="62%">Actuación</th><th width="38%">Fecha límite y notas</th></tr></thead><tbody>${plazos().map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b>${r[2]?'<br>'+esc(r[2]):''}</td></tr>`).join('')}</tbody></table><p>Los días lectivos descuentan sábados, domingos y las fechas anotadas en «Días no lectivos»; sin ellas, el resultado puede ser erróneo. La prescripción no se calcula (art. 43).</p>`;
+const tablaPlazos=()=>`<h4>Calendario de plazos (orientativo)</h4><table class="hoja plz" width="100%" border="1" cellspacing="0" cellpadding="4"><thead><tr><th width="62%">Actuación</th><th width="38%">Fecha límite y notas</th></tr></thead><tbody>${plazos().map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b>${r[2]?'<br>'+esc(r[2]):''}</td></tr>`).join('')}</tbody></table><p>Los días lectivos descuentan sábados, domingos y las fechas que el equipo directivo anote en «Plazos y días sin clase»; sin ellas, el resultado puede ser erróneo. La prescripción no se calcula (art. 43).</p>`;
 const docPasos=()=>`<h3>Guía interna de actuaciones</h3><p>No entregar a las familias.</p><ul>${pasos().map(x=>`<li>☐ ${esc(x)}</li>`).join('')}</ul>`+tablaPlazos();
 function docHoja(){
  const raya='______________________________',g=maxG(),letras=esc(hechos.map(refH).join('; '));
@@ -810,7 +812,7 @@ function pendientes(){
  for(const [id,t] of [['centro','el centro'],['alumno','el nombre del alumno o alumna'],['grupo','el grupo'],['docente','quién informa']])if(!v(id))r.push('Falta '+t+'.');
  if(['parte','familia'].includes(modo)){if(v('oido')==='pend')r.push('La audiencia consta como pendiente.');if(!marcados('medidas').length)r.push('No hay medidas marcadas.')}
  if(modo==='expediente'){const req={inc:['exp-instructor','exp-director','exp-hechos','exp-caut'],notinc:['exp-instructor','exp-director','exp-hechos','pl-incoa'],alt:['exp-director','exp-hechos','exp-motivo'],prop:['exp-instructor','exp-hechos','exp-aleg','exp-valor'],res:['exp-instructor','exp-director','exp-probados','exp-motivo','exp-sentido','pl-incoa']}[v('exp-doc')];
-  const nom={'exp-instructor':'la persona instructora','exp-director':'la persona titular de la dirección','exp-hechos':'los hechos','exp-caut':'lo decidido sobre medidas provisionales','pl-incoa':'la fecha de incoación (en «Fechas para calcular plazos»)','exp-motivo':'la motivación','exp-aleg':'las alegaciones y testimonios','exp-valor':'la valoración','exp-probados':'los hechos probados','exp-sentido':'el sentido de la resolución'};
+  const nom={'exp-instructor':'la persona instructora','exp-director':'la persona titular de la dirección','exp-hechos':'los hechos','exp-caut':'lo decidido sobre medidas provisionales','pl-incoa':'la fecha de incoación (en «Plazos y días sin clase»)','exp-motivo':'la motivación','exp-aleg':'las alegaciones y testimonios','exp-valor':'la valoración','exp-probados':'los hechos probados','exp-sentido':'el sentido de la resolución'};
   req.forEach(id=>{if(!v(id))r.push((/^(los|las) /.test(nom[id])?'Faltan ':'Falta ')+nom[id]+'.')});if(['prop','res','alt'].includes(v('exp-doc'))&&v('exp-sentido')!=='sob'&&!med46().length)r.push('No hay medidas del art. 46 marcadas.')}
  return r;
 }
@@ -846,11 +848,11 @@ new MutationObserver(pintaRevision).observe($('#doc'),{childList:true});
 $('#doc').addEventListener('input',()=>pintaRevision());
 /* ---- Perfil ---- */
 const PERFIL={doc:['Profesorado',0,['parte','audiencia','familia','pasos']],tut:['Tutoría',1,['familia','pasos','hoja']],dir:['Equipo directivo',2,['audiencia','pasos','hoja','expediente']]};
-function ponPerfil(k,usuario){const c=PERFIL[k];$('#perfil').value=c?k:'';document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('rec',!!c&&c[2].includes(b.dataset.m)));
+function ponPerfil(k,usuario){const c=PERFIL[k];$('#perfil').value=c?k:'';document.body.classList.toggle('dir',k==='dir');pintaMedidas();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('rec',!!c&&c[2].includes(b.dataset.m)));
  if(usuario){document.querySelectorAll('#instr details').forEach((d,i)=>d.open=!!c&&i===c[1]);if(c){$('#cargo').value=c[0];render()}try{localStorage.setItem('pc169perfil',c?k:'')}catch(e){}}else if(c)$('#cargo').value=c[0]}
 $('#perfil').onchange=()=>ponPerfil($('#perfil').value,true);
 /* ---- Recorrido por pasos (pantallas estrechas) ---- */
-const PASOS=['Hechos','Datos del parte','Audiencia y circunstancias','Medidas','Documentos','Ajustes y archivo'];
+const PASOS=['Hechos','Datos del parte','Audiencia y circunstancias','Medidas','Documentos','Otras opciones (voluntarias)'];
 let pasoAct=1,guiado=true;
 (function(){const f=$('#form'),marca=(el,n)=>{if(el)el.dataset.paso=n};
  [...f.children].forEach(el=>{const sm=el.querySelector(':scope>summary'),t=sm?sm.textContent:'';
@@ -880,7 +882,7 @@ function restaura(d){
  for(const e of campos()){const x=d.campos[e.id];if(!cadena(x))continue;if(['cond','frase'].includes(e.id))continue;if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===x))continue;e.value=x}
  hechos=d.hechos.map(h=>({g:h.g,l:h.l,r:h.r,ref:h.ref||'',f:h.f,d:h.d,c:h.c}));
  const marca=i=>{const l=Array.isArray(d.grupos&&d.grupos[i])?d.grupos[i]:[];document.querySelectorAll('#'+i+' input').forEach(c=>c.checked=!c.disabled&&l.includes(c.value))};
- marca('agra');marca('aten');marca('fam-colab');document.querySelectorAll('#medidas input').forEach(c=>c.checked=false);pintaMedidas();marca('medidas');$('#neae').checked=d.neae===true;guarda();render()}
+ marca('agra');marca('aten');marca('fam-colab');document.querySelectorAll('#medidas input').forEach(c=>c.checked=false);pintaMedidas(Array.isArray(d.grupos&&d.grupos.medidas)?d.grupos.medidas:[]);marca('medidas');$('#neae').checked=d.neae===true;guarda();render()}
 const digo=t=>{$('#caso-estado').textContent=t};
 $('#caso-guardar').onclick=async()=>{const pw=$('#caso-pass').value;if(pw.length<12)return digo('La contraseña debe tener al menos 12 caracteres.');if(pw!==$('#caso-pass2').value)return digo('Las dos contraseñas no coinciden.');
  try{digo('Cifrando…');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await clave(pw,salt),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(estado()))));
