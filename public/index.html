@@ -17,7 +17,7 @@
 :root{--mesa:#e6eaee;--papel:#fff;--tinta:#17263a;--suave:#53647a;--linea:#b9c4d0;--sello:#1f4e8c;--leve:#f2c14e;--grave:#d9731a;--mg:#a3202b;--aviso:#fff6d9}
 *{box-sizing:border-box}
 body{margin:0;background:var(--mesa);color:var(--tinta);font:16px/1.45 "AtkinsonApp",system-ui,sans-serif}
-header,main,footer{max-width:1240px;margin:auto;padding:14px}#instr{max-width:1212px;width:calc(100% - 28px);box-sizing:border-box;margin:0 auto;padding:14px}#instr details{border:1px solid currentColor;border-radius:6px;padding:8px 12px;margin-top:8px}#instr summary{font-weight:700;cursor:pointer}#instr ul{padding-left:20px;margin:8px 0 2px}#instr li{margin-bottom:6px}
+header,main,footer{max-width:1240px;margin:auto;padding:14px}#instr{max-width:1212px;width:calc(100% - 28px);box-sizing:border-box;margin:0 auto;padding:14px}#instr details{border:1px solid currentColor;border-radius:6px;padding:8px 12px;margin-top:8px}#como li{margin-top:8px}#como ol,#como ul{padding-left:20px}#instr summary{font-weight:700;cursor:pointer}#instr ul{padding-left:20px;margin:8px 0 2px}#instr li{margin-bottom:6px}
 h1{font:700 1.6rem/1.2 "AtkinsonApp",system-ui,sans-serif;margin:0;color:var(--mg)}
 header p,.nota,footer{color:var(--suave);font-size:.87rem;margin:4px 0}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
@@ -67,12 +67,30 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <p>Los datos del parte no se envían a ningún servidor y se borran al cerrar o recargar la página. Solo se conservan en un archivo si usted lo descarga.</p>
 </header>
 <section id="instr" class="noimp" aria-labelledby="instr-t">
-<h2 id="instr-t">Instrucciones según su perfil</h2>
+<h2 id="instr-t">Instrucciones</h2>
+<p id="como-intro">Debe usted rellenar el parte siguiendo, por orden, los pasos 1 a 5. El paso 6 es voluntario. Este recorrido es la forma de trabajo de la aplicación: el Decreto 169/2026 no impone estos pasos.</p>
+<p><strong>Si la conducta es grave o muy grave, no espere a terminar:</strong> comuníquela a la dirección el mismo día, en horario lectivo (art. 40.3). Rellenar la aplicación no la comunica, no registra el parte ni activa ningún protocolo.</p>
+<details id="como"><summary>Cómo rellenar el parte, paso a paso</summary>
+<ol>
+<li><strong>Hechos.</strong> Elija la gravedad y la conducta, y compruebe su descripción. Complete el hecho observado y explique lo que pasó. Anote las palabras textuales si las hubo. Pulse «Añadir este hecho al parte». Repítalo con cada hecho. Si usted presenció los hechos, cuente solo lo que comprobó personalmente, sin opiniones, juicios de valor ni calificaciones jurídicas en el relato (Ley 8/2026, art. 7). La gravedad y la conducta se señalan aparte, con las listas.</li>
+<li><strong>Datos del parte.</strong> Identifique al alumno o alumna, indique su edad, quién informa, la fecha, la hora y el lugar. Señale si presenció los hechos o se los comunicaron y, en ese caso, quién. Añada los testigos y la actuación inmediata, si los hubo. Si alega reiteración, anote los antecedentes documentados.</li>
+<li><strong>Audiencia y circunstancias.</strong> El alumno o alumna tiene derecho a ser oído antes de que se adopten medidas (art. 40.9). Si todavía no se ha celebrado la audiencia, deje «Pendiente de celebrar». Marque solo las circunstancias atenuantes o agravantes que concurran (art. 41). Tenga en cuenta la edad, las circunstancias personales, familiares o sociales y los ajustes por NEAE o vulnerabilidad (art. 40.8.b).</li>
+<li><strong>Medidas.</strong> Marque una medida solo si le corresponde adoptarla o ya la ha adoptado quien puede hacerlo, y después de oír al alumno o alumna (art. 40.9). Si aún no hay decisión, no marque ninguna. Las medidas adoptadas se aplican en un máximo de 3 días lectivos (art. 43.1).
+<ul>
+<li><strong>Leve:</strong> corrige el profesorado, en particular quien observó la conducta o está implicado. Informe a la tutoría y, si es menor, a la familia, antes o después de aplicar la medida (art. 44.1). Algunas medidas exigen autorización o aceptación.</li>
+<li><strong>Grave:</strong> aplica las medidas la dirección o, por delegación, la jefatura de estudios o el equipo de gestión de la convivencia (art. 45.1). Antes es obligatoria la audiencia, en un máximo de 3 días lectivos (art. 45.2).</li>
+<li><strong>Muy grave:</strong> conlleva procedimiento disciplinario. Antes de iniciarlo, la dirección puede aplicar determinadas medidas, con audiencia y con las demás garantías (art. 46.1). La vía alternativa tiene límites y exige aceptación voluntaria (art. 49.1). El acuerdo de inicio, si procede, se adopta en un máximo de 3 días lectivos desde que se conocen los hechos (art. 49.2).</li>
+</ul></li>
+<li><strong>Documentos.</strong> Use solo los apartados que correspondan: la comunicación a las familias, si va a hacerla; el expediente, solo en conductas muy graves; los plazos y días sin clase, que solo aparecen con el perfil de equipo directivo. Revise los nombres, lea el documento completo y atienda a los avisos. Después cópielo, imprímalo o descárguelo, fírmelo si procede y entréguelo por el cauce de su centro. Pulse «He terminado: comprobar».</li>
+<li><strong>Otras opciones (voluntarias).</strong> Puede guardar el caso cifrado, añadir normas del Plan de convivencia o poner un logo. No hace falta para completar el parte.</li>
+</ol>
+<p><strong>No olvide el registro.</strong> Las medidas se registran con el seguimiento de su eficacia y sus resultados (art. 40.10). En las leves, quien impone la medida la registra y la comunica a la tutoría, que hace el seguimiento e informa periódicamente a la familia si es menor (art. 44.3). La aplicación no hace ese registro.</p>
+</details>
 <label for="perfil">Su perfil (abre sus instrucciones y destaca con ★ sus documentos)</label>
 <select id="perfil"><option value="">Sin elegir</option><option value="doc">Docente</option><option value="tut">Tutor o tutora</option><option value="dir">Equipo directivo</option></select>
-<details><summary>Si es usted docente</summary><ul><li>Oiga al alumno o alumna antes de adoptar medidas (art. 40.9).</li><li>Elija gravedad y conducta, escriba solo hechos concretos, pulse «Añadir este hecho al parte» y complete «Datos del parte». Indique si presenció los hechos o se los contaron.</li><li><strong>Leve:</strong> aplique la medida e informe a la tutoría y, si es menor, a la familia, antes o después (art. 44.1). Regístrela (art. 44.3). Algunas medidas exigen autorización o aceptación.</li><li><strong>Grave o muy grave:</strong> comuníquelo a la dirección el mismo día, en horario lectivo (art. 40.3).</li><li>Revise el texto antes de copiarlo, imprimirlo o firmarlo.</li></ul></details>
-<details><summary>Si es usted tutor o tutora</summary><ul><li>Deben informarle de las faltas leves y de sus medidas (art. 44.1) y de las medidas en las graves (art. 45.1). En las muy graves, de las que se apliquen antes del expediente (art. 46.1).</li><li><strong>Leves:</strong> siga la eficacia de las medidas e informe periódicamente a la familia si es menor (art. 44.3). Si no se corrige la conducta ni se repara el daño, la gestión pasa al equipo de gestión de la convivencia (art. 44.2).</li><li><strong>Seguimiento:</strong> si la medida no suspende la asistencia, o la suspende hasta 5 días lectivos, hágalo con comunicación con la familia y valoración periódica del progreso (art. 42.1). Si supera 5 días, se exige un plan con al menos una entrevista presencial semanal; la dirección nombra responsable, preferentemente a la tutoría (art. 42.2).</li><li>Use «Familias: redactar la comunicación». Si presenció los hechos, siga también las instrucciones para docentes.</li></ul></details>
-<details><summary>Si forma parte del equipo directivo</summary><ul><li><strong>Grave:</strong> aplica las medidas la dirección o, por delegación, la jefatura de estudios o el equipo de gestión de la convivencia. Se informa a la tutoría y, si es menor, a la familia (art. 45.1). Antes, audiencia en un máximo de 3 días lectivos; las medidas quedan por escrito y, si es menor, se notifican a la familia (art. 45.2).</li><li><strong>Muy grave:</strong> conlleva procedimiento disciplinario; antes de iniciarlo, la dirección puede aplicar medidas con las garantías del art. 46.1. Revise límites y plazos de la incoación (art. 49).</li><li>Si puede haber infracción penal, la dirección lo comunica al Ministerio Fiscal (art. 40.4). Ante posible acoso o violencia de género o sexual, aplique los protocolos (arts. 52 y 53).</li><li>Apóyese en «Pasos y plazos», «Hoja de comprobación» y «Expediente». Los documentos del expediente son borradores sin revisión jurídica.</li></ul></details>
+<details class="perf"><summary>Si es usted docente</summary><ul><li>Oiga al alumno o alumna antes de adoptar medidas (art. 40.9).</li><li>Elija gravedad y conducta, escriba solo hechos concretos, pulse «Añadir este hecho al parte» y complete «Datos del parte». Indique si presenció los hechos o se los contaron.</li><li><strong>Leve:</strong> aplique la medida e informe a la tutoría y, si es menor, a la familia, antes o después (art. 44.1). Regístrela (art. 44.3). Algunas medidas exigen autorización o aceptación.</li><li><strong>Grave o muy grave:</strong> comuníquelo a la dirección el mismo día, en horario lectivo (art. 40.3).</li><li>Revise el texto antes de copiarlo, imprimirlo o firmarlo.</li></ul></details>
+<details class="perf"><summary>Si es usted tutor o tutora</summary><ul><li>Deben informarle de las faltas leves y de sus medidas (art. 44.1) y de las medidas en las graves (art. 45.1). En las muy graves, de las que se apliquen antes del expediente (art. 46.1).</li><li><strong>Leves:</strong> siga la eficacia de las medidas e informe periódicamente a la familia si es menor (art. 44.3). Si no se corrige la conducta ni se repara el daño, la gestión pasa al equipo de gestión de la convivencia (art. 44.2).</li><li><strong>Seguimiento:</strong> si la medida no suspende la asistencia, o la suspende hasta 5 días lectivos, hágalo con comunicación con la familia y valoración periódica del progreso (art. 42.1). Si supera 5 días, se exige un plan con al menos una entrevista presencial semanal; la dirección nombra responsable, preferentemente a la tutoría (art. 42.2).</li><li>Use «Familias: redactar la comunicación». Si presenció los hechos, siga también las instrucciones para docentes.</li></ul></details>
+<details class="perf"><summary>Si forma parte del equipo directivo</summary><ul><li><strong>Grave:</strong> aplica las medidas la dirección o, por delegación, la jefatura de estudios o el equipo de gestión de la convivencia. Se informa a la tutoría y, si es menor, a la familia (art. 45.1). Antes, audiencia en un máximo de 3 días lectivos; las medidas quedan por escrito y, si es menor, se notifican a la familia (art. 45.2).</li><li><strong>Muy grave:</strong> conlleva procedimiento disciplinario; antes de iniciarlo, la dirección puede aplicar medidas con las garantías del art. 46.1. Revise límites y plazos de la incoación (art. 49).</li><li>Si puede haber infracción penal, la dirección lo comunica al Ministerio Fiscal (art. 40.4). Ante posible acoso o violencia de género o sexual, aplique los protocolos (arts. 52 y 53).</li><li>Apóyese en «Pasos y plazos», «Hoja de comprobación» y «Expediente». Los documentos del expediente son borradores sin revisión jurídica.</li></ul></details>
 </section>
 <main>
 <nav id="guia" class="noimp" aria-label="Recorrido por pasos">
@@ -851,7 +869,7 @@ $('#doc').addEventListener('input',()=>pintaRevision());
 /* ---- Perfil ---- */
 const PERFIL={doc:['Profesorado',0,['parte','audiencia','familia','pasos']],tut:['Tutoría',1,['familia','pasos','hoja']],dir:['Equipo directivo',2,['audiencia','pasos','hoja','expediente']]};
 function ponPerfil(k,usuario){const c=PERFIL[k];$('#perfil').value=c?k:'';document.body.classList.toggle('dir',k==='dir');pintaMedidas();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('rec',!!c&&c[2].includes(b.dataset.m)));
- if(usuario){document.querySelectorAll('#instr details').forEach((d,i)=>d.open=!!c&&i===c[1]);if(c){$('#cargo').value=c[0];render()}try{localStorage.setItem('pc169perfil',c?k:'')}catch(e){}}else if(c)$('#cargo').value=c[0]}
+ if(usuario){document.querySelectorAll('#instr>details.perf').forEach((d,i)=>d.open=!!c&&i===c[1]);if(c){$('#cargo').value=c[0];render()}try{localStorage.setItem('pc169perfil',c?k:'')}catch(e){}}else if(c)$('#cargo').value=c[0]}
 $('#perfil').onchange=()=>ponPerfil($('#perfil').value,true);
 /* ---- Recorrido por pasos (pantallas estrechas) ---- */
 const PASOS=['Hechos','Datos del parte','Audiencia y circunstancias','Medidas','Documentos','Otras opciones (voluntarias)'];
@@ -933,7 +951,7 @@ function desplegable({norma,ref}){
  return d;
 }
 const cajas=new WeakMap();
-function textoPropio(e){const c=e.cloneNode(true);c.querySelectorAll('.citas').forEach(x=>x.remove());return c.textContent}
+function textoPropio(e){const c=e.cloneNode(true);c.querySelectorAll('.citas,ul,ol').forEach(x=>x.remove());return c.textContent}
 function ponCitas(){
  document.querySelectorAll(':is(main,#instr) :is(p,li,label,summary,h2,div.aviso)').forEach(e=>{
   if(e.closest('#doc,.citas,.decreto,.grados,#doc-citas,#estado,#revision'))return;
@@ -943,7 +961,7 @@ function ponCitas(){
   if(v&&v.caja)v.caja.remove();
   if(!clave){cajas.delete(e);return}
   const caja=document.createElement('div');caja.className='citas noimp';caja.append(...lista.map(desplegable));
-  if(e.tagName==='LI')e.append(caja);else e.after(caja);
+  if(e.tagName==='LI')e.insertBefore(caja,e.querySelector(':scope>ul,:scope>ol'));else e.after(caja);
   cajas.set(e,{clave,caja})});
  const lista=citasDe($('#doc').innerHTML.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ')),clave=lista.map(c=>c.norma+c.ref).join(),z=$('#doc-citas');
  if(z.dataset.clave!==clave){z.dataset.clave=clave;z.hidden=!clave;const l=z.querySelector('div');l.className='citas';l.replaceChildren(...lista.map(desplegable))}
