@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="author" content="Hadrianus Muratellensis">
+<title>Parte de convivencia (Decreto 169/2026)</title>
+<!-- Hadrianus Muratellensis me fecit · Licencia CC BY-NC-SA 4.0 -->
+<style>
+:root{--mesa:#e6eaee;--papel:#fff;--tinta:#17263a;--suave:#53647a;--linea:#b9c4d0;--sello:#1f4e8c;--leve:#f2c14e;--grave:#d9731a;--mg:#a3202b;--aviso:#fff6d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mesa);color:var(--tinta);font:16px/1.45 system-ui,sans-serif}
+header,main,footer{max-width:1240px;margin:auto;padding:14px}
+h1{font:700 1.6rem/1.2 "Book Antiqua",Palatino,"Palatino Linotype",serif;margin:0}
+header p,.nota,footer{color:var(--suave);font-size:.87rem;margin:4px 0}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+section,details.bloque{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:14px;margin-bottom:12px}
+h2,summary{font-size:1.05rem;font-weight:700;margin:0 0 8px}summary{cursor:pointer;margin:0}details[open]>summary{margin-bottom:10px}
+label{display:block;font-size:.9rem;font-weight:600;margin:9px 0 3px}
+input,select,textarea,button{font:inherit;color:inherit}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;padding:9px;border:1px solid var(--linea);border-radius:4px;background:#fff}
+textarea{min-height:68px;resize:vertical}
+:focus-visible{outline:3px solid var(--sello);outline-offset:2px}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:7px 0}.chk input{margin-top:4px;flex:none;width:17px;height:17px}
+.chk.off{opacity:.45}
+.grados{display:grid;grid-template-columns:1fr 1fr 1fr}
+.grados label{margin:0;text-align:center;padding:12px 4px;border:1px solid var(--linea);border-bottom:8px solid var(--c);cursor:pointer}
+.grados input{position:absolute;opacity:0}
+.grados label:has(:checked){background:var(--c);color:#fff}.grados label.l:has(:checked){color:var(--tinta)}
+.grados label:has(:focus-visible){outline:3px solid var(--sello)}
+.aviso{background:var(--aviso);border-left:5px solid var(--grave);padding:8px 10px;margin:8px 0;font-size:.9rem}
+.aviso.rojo{background:#fbe9ea;border-color:var(--mg)}
+button{padding:9px 13px;border:1px solid var(--sello);border-radius:4px;background:#fff;color:var(--sello);font-weight:600;cursor:pointer}
+button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
+.botones{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+#salida{position:sticky;top:8px}@media(max-width:900px){#salida{position:static}}
+#doc{background:#fff;border:1px solid var(--linea);box-shadow:0 3px 14px #17263a22;padding:26px;font-family:"Book Antiqua",Palatino,"Palatino Linotype",serif;font-size:.97rem;color:#000;max-height:68vh;overflow:auto;overflow-wrap:anywhere}
+#doc h3{text-align:center;font-size:1.08rem;margin:0 0 14px}#doc h4{margin:15px 0 5px;font-size:1rem}#doc p{margin:5px 0}#doc ul{margin:4px 0;padding-left:20px}
+.firmas{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}.firmas div{min-height:70px}
+#estado{font-weight:600;min-height:1.4em}
+.chip{display:flex;justify-content:space-between;gap:8px;align-items:start;border:1px solid var(--linea);border-left:6px solid var(--c);padding:8px;margin:6px 0;font-size:.9rem}
+.ir{display:none}@media(max-width:900px){.ir{display:block;position:fixed;right:12px;bottom:12px;background:var(--sello);color:#fff;padding:11px 15px;border-radius:24px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px #0005}footer{padding-bottom:80px}}
+@media print{.ir{display:none!important}body{background:#fff;font-size:11pt}header,footer,#form,.noimp{display:none!important}main{display:block;padding:0;max-width:none}#salida{position:static}#doc{border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}@page{margin:18mm}}
+</style>
+</head>
+<body>
+<header>
+<h1>Parte de convivencia</h1>
+<p>Centros públicos de Canarias. Decreto 169/2026, de 30 de octubre (BOC n.º 223, de 9 de noviembre), en vigor desde el 29 de noviembre de 2026. Herramienta no oficial: revise cada texto antes de firmarlo.</p>
+<p>Los datos del parte no se guardan ni se envían a ningún servidor: se borran al cerrar o recargar la página.</p>
+</header>
+<main>
+<div id="form">
+<section>
+<h2>Gravedad y conducta</h2>
+<div class="grados">
+<label class="l" style="--c:var(--leve)"><input type="radio" name="g" value="L" checked>Leve (art. 37)</label>
+<label style="--c:var(--grave)"><input type="radio" name="g" value="G">Grave (art. 38)</label>
+<label style="--c:var(--mg)"><input type="radio" name="g" value="M">Muy grave (art. 39)</label>
+</div>
+<label for="cond">Conducta del Decreto</label><select id="cond"></select>
+<p class="nota" id="literal"></p>
+<label for="frase">Hecho observado</label><select id="frase"></select>
+<label for="detalle">Detalle concreto (qué, cuánto, con qué, a quién)</label><textarea id="detalle" placeholder="Use iniciales para otras personas del alumnado"></textarea>
+<label for="cita">Palabras textuales, si las hubo</label><input id="cita">
+<div id="lint"></div>
+<div class="botones"><button class="p" id="add" type="button">Añadir este hecho al parte</button></div>
+<div id="lista"></div>
+</section>
+
+<details class="bloque" open><summary>Datos del parte</summary>
+<div class="fila">
+<div><label for="centro">Centro</label><input id="centro" data-k></div>
+<div><label for="docente">Quien informa</label><input id="docente" data-k></div>
+<div><label for="cargo">En calidad de</label><select id="cargo"><option>Profesorado</option><option>Tutoría</option><option>Equipo directivo</option></select></div>
+</div>
+<label class="chk"><input type="checkbox" id="recordar">Recordar centro y docente en este dispositivo</label>
+<div class="fila">
+<div><label for="alumno">Alumno o alumna</label><input id="alumno" autocomplete="off"></div>
+<div><label for="genero">Redactar como</label><select id="genero"><option value="o">el alumno</option><option value="a">la alumna</option></select></div>
+<div><label for="grupo">Curso y grupo</label><input id="grupo"></div>
+<div><label for="edad">Edad</label><select id="edad"><option value="menor">Menor de edad</option><option value="mayor">Mayor de edad</option></select></div>
+</div>
+<div class="fila">
+<div><label for="fecha">Fecha de los hechos</label><input type="date" id="fecha"></div>
+<div><label for="hora">Hora</label><input type="time" id="hora"></div>
+<div><label for="conocido">Fecha en que se conocen</label><input type="date" id="conocido"></div>
+</div>
+<div class="fila">
+<div><label for="lugar">Lugar</label><select id="lugar"><option>en el aula</option><option>en un pasillo o escalera</option><option>en el patio</option><option>en los aseos</option><option>en la biblioteca</option><option>en el gimnasio o las canchas</option><option>en el comedor</option><option>en el transporte escolar</option><option>en el acceso al centro, a la entrada o salida</option><option>durante una actividad complementaria o extraescolar</option><option>en la empresa u organismo equiparado (FEOE)</option><option value="plat">en una plataforma educativa oficial</option><option value="dispc">mediante un dispositivo del centro</option><option value="red">en redes sociales o con un dispositivo personal</option></select></div>
+<div><label for="materia">Materia o actividad</label><input id="materia"></div>
+</div>
+<label for="fuente">Cómo conoce los hechos</label>
+<select id="fuente"><option value="directo">Los presencié o comprobé personalmente</option><option value="ref">Me los comunicaron otras personas</option></select>
+<div id="refbox" hidden><label for="quien">Quién los comunicó (cargo o iniciales)</label><input id="quien"></div>
+<label for="testigos">Testigos (cargo o iniciales)</label><input id="testigos">
+<label for="inmediata">Actuación inmediata realizada</label><textarea id="inmediata"></textarea>
+<label for="antec">Antecedentes documentados (necesarios si se alega reiteración)</label><textarea id="antec"></textarea>
+</details>
+
+<details class="bloque"><summary>Audiencia y circunstancias (arts. 40.9 y 41)</summary>
+<label for="oido">Audiencia al alumnado</label>
+<select id="oido"><option value="pend">Pendiente</option><option value="si">Oído: recoger su versión</option><option value="no">Se le ofreció y no quiso declarar</option></select>
+<label for="version">Versión del alumnado</label><textarea id="version"></textarea>
+<h2 style="margin-top:12px">Atenuantes</h2><div id="aten"></div>
+<h2 style="margin-top:12px">Agravantes</h2><div id="agra"></div>
+<label class="chk"><input type="checkbox" id="neae">Hay NEAE o situación de vulnerabilidad que exige ajustes (solo aparece en la guía interna)</label>
+</details>
+
+<details class="bloque" open><summary>Medidas (arts. 44 a 46)</summary><div id="medidas"></div>
+<label for="obs">Duración, condiciones u otras medidas del Plan de convivencia</label><textarea id="obs"></textarea></details>
+
+<details class="bloque"><summary>Ajustes</summary>
+<label for="festivos">Días no lectivos próximos (AAAA-MM-DD, separados por comas)</label><input id="festivos" data-k>
+<label for="leyref">Ley de autoridad del profesorado: número y fecha, y BOC en que se publique</label><input id="leyref" data-k placeholder="Dejar vacío hasta comprobar su publicación">
+<p class="nota">Aprobada por el Parlamento en octubre de 2026. Al preparar esta versión (28/11/2026) no se localizó su publicación en el BOC. Antes de rellenar, compruebe también que la presunción de veracidad sigue en su artículo 7.</p>
+</details>
+</div>
+
+<div id="salida">
+<div class="botones noimp" id="tabs"></div>
+<div id="alertas" class="noimp"></div>
+<article id="doc" aria-label="Vista previa del documento"></article>
+<div class="noimp">
+<div class="botones">
+<button class="p" id="copiar">Copiar texto</button><button id="imprimir">Imprimir o guardar PDF</button><button id="descargar">Descargar para Word</button><button id="editar" aria-pressed="false">Editar texto</button><button id="borrar">Borrar parte</button>
+</div>
+<div id="estado" role="status"></div>
+<section>
+<h2>Enviar por correo</h2>
+<label for="para">Destinatario (use el correo corporativo)</label><input id="para" type="email" placeholder="usuario@gobiernodecanarias.org">
+<div class="botones"><button id="mailaviso">Abrir aviso sin datos personales</button><button id="mailtodo">Copiar documento y abrir correo</button></div>
+<p class="nota">El correo sale desde su propio programa y usted decide si lo envía. Para comunicar con las familias, la Consejería recomienda Pincel Ekade y la App del Alumnado y Familias. El correo ordinario no acredita por sí solo una notificación que exija constancia de recepción.</p>
+</section>
+</div>
+</div>
+</main>
+<a class="ir noimp" href="#salida">Ver documento</a>
+<footer>Hadrianus Muratellensis me fecit. Licencia CC BY-NC-SA 4.0. Los enunciados de conductas y medidas están resumidos: ante cualquier duda prevalecen el texto del BOC y el Plan de convivencia del centro. En centros concertados no se aplica la consideración de autoridad pública de los arts. 31.b y d (disposición adicional primera).</footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), v=id=>$('#'+id).value.trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+/* [letra, resumen, [hechos descritos sin calificarlos]] */
+const C={
+L:[
+['a','Falta injustificada y no reiterada de puntualidad o asistencia',['llegó con retraso, sin aportar justificación','no asistió, sin que conste justificación']],
+['b','Actitudes, gestos o palabras desconsideradas',['dirigió unas palabras a una persona de la comunidad educativa','realizó un gesto dirigido a una persona de la comunidad educativa','mostró la siguiente actitud hacia una persona de la comunidad educativa']],
+['c','Conducta disruptiva aislada',['interrumpió el desarrollo de la actividad','se levantó o desplazó sin permiso e interrumpió la actividad','hizo ruidos que interrumpieron la explicación']],
+['d','Uso puntual de móvil contra las restricciones, sin afectar a datos, intimidad o dignidad',['utilizó un dispositivo móvil']],
+['e','Otra infracción del Plan de convivencia sin entidad grave',['realizó la siguiente acción, contraria a una norma del centro']],
+['f','Incumplimiento ocasional de orientaciones, sin desafío a la autoridad',['no siguió una indicación sobre su trabajo','no siguió una indicación sobre su conducta','acudió sin el material necesario, pese a las indicaciones recibidas']],
+['g','Incitación a un acto leve',['animó a otras personas a realizar la siguiente acción']]],
+G:[
+['a','Faltas injustificadas de puntualidad o asistencia reiteradas',['acumula los retrasos sin justificar que se detallan','acumula las ausencias sin justificar que se detallan']],
+['b','Salida no autorizada del centro o de una actividad',['salió del centro sin autorización','abandonó la actividad programada sin autorización']],
+['c','Desobediencia a profesorado, equipo directivo u otro personal',['no cumplió una indicación expresa dada por personal del centro en ejercicio de sus funciones']],
+['d','Conducta disruptiva reiterada que impide estudiar o enseñar',['interrumpió en repetidas ocasiones la clase, que no pudo desarrollarse con normalidad']],
+['e','Alteración del orden (no muy grave)',['alteró el orden con la siguiente acción']],
+['f','No comunicar una situación de violencia o riesgo grave conocida',['presenció o conoció la siguiente situación y no la comunicó al personal del centro']],
+['g','Uso reiterado de móvil contra las restricciones',['utilizó de nuevo un dispositivo móvil']],
+['h','Incumplimiento de una medida impuesta por falta leve',['no cumplió la medida correctora que se indica']],
+['i','Incumplimiento de la reparación de daños o de su coste',['no cumplió la reparación acordada']],
+['j','Incumplimiento de tareas sustitutivas (art. 45.2.g)',['no realizó las tareas sustitutivas impuestas']],
+['k','Otro acto grave contra las normas de convivencia',['realizó la siguiente acción']],
+['l','Reiteración de faltas leves',['ha vuelto a incurrir en una conducta leve, con los antecedentes que se detallan']]],
+M:[
+['a','Desobediencia con actitudes o expresiones insultantes, despectivas, desafiantes o amenazadoras',['no cumplió una indicación expresa del personal del centro y, al mismo tiempo, actuó o se expresó como se detalla']],
+['b','Expresiones gravemente ofensivas por cualquier medio',['dirigió a una persona de la comunidad educativa las expresiones que se transcriben']],
+['c','Conducta disruptiva continuada que impide estudiar o enseñar',['mantuvo de forma continuada la siguiente conducta, que impidió el desarrollo de la clase']],
+['d','Discriminación',['dirigió a otra persona las expresiones o acciones que se detallan, referidas a una condición personal o social']],
+['e','Insultos, amenazas, gestos o actitudes que sean inequívocamente intento o amenaza de agresión',['dirigió a otra persona las palabras o gestos que se detallan']],
+['f','Posible acoso o ciberacoso escolar (art. 52)',['según lo observado o comunicado, realizó las siguientes acciones respecto de la misma persona']],
+['g','Posible violencia de género o violencia sexual (art. 53)',['realizó los actos o manifestaciones que se detallan']],
+['h','Agresión física, instigación o grabación para difundirla',['golpeó o agredió físicamente a otra persona del modo que se detalla','animó a otra persona a agredir físicamente','grabó una agresión del modo que se detalla']],
+['i','Objetos o sustancias peligrosas o perjudiciales',['introdujo en el centro el objeto o sustancia que se indica','usó el objeto o sustancia que se indica','ofreció, comerció o incitó a usar el objeto o sustancia que se indica']],
+['j','Altercados o conductas violentas y su grabación',['provocó un altercado','participó en un altercado','grabó un altercado para difundirlo']],
+['k','Daños intencionados',['causó desperfectos en el bien que se indica']],
+['l','Sustracción de bienes',['tomó sin permiso el bien que se indica']],
+['m','Alteración del orden con situación de riesgo',['alteró el orden y creó la situación de riesgo que se detalla']],
+['n','Grabación o difusión no autorizada de imágenes',['grabó imágenes de otras personas sin autorización','difundió imágenes de otras personas sin autorización']],
+['o','Suplantación de identidad',['actuó haciéndose pasar por otra persona']],
+['p','Uso indebido de IA u otras tecnologías que daña la dignidad',['creó el contenido falso o manipulado que se describe','difundió el contenido falso o manipulado que se describe']],
+['q','Daño, falsificación u ocultación de documentos escolares',['alteró o dañó el documento que se indica','ocultó o retiró sin autorización el documento que se indica']],
+['r','Acceso indebido a documentos, ficheros o servidores',['accedió sin autorización a lo que se indica']],
+['s','Incumplimiento de medida grave impuesta por el equipo de gestión de la convivencia',['no cumplió la medida correctora que se indica']],
+['t','Incumplimiento alevoso de deberes que atente contra salud, integridad, no discriminación, honor, intimidad o imagen',['realizó la siguiente acción']],
+['u','Alarma social (pánico colectivo o información falsa)',['realizó la acción que se detalla, con los efectos que se describen']],
+['v','Incitación a un acto muy grave',['animó a otras personas a realizar la siguiente acción']],
+['w','Reiteración de faltas graves',['ha vuelto a incurrir en una conducta grave, con los antecedentes que se detallan']]]};
+const ART={L:37,G:38,M:39},NOM={L:'leve',G:'grave',M:'muy grave'},COL={L:'var(--leve)',G:'var(--grave)',M:'var(--mg)'};
+const ATEN=['a) Reconocimiento espontáneo','b) Reparación espontánea del daño','c) Petición de perdón estimada suficiente, nunca humillante','d) Falta de intencionalidad','e) Colaboración en la resolución pacífica','f) Cumplimiento de un acuerdo de mediación','g) Condiciones personales especiales (NEAE)'];
+const AGRA=['a) Premeditación','b) Reincidencia en un año, declarada por resolución firme','c) Incitación','d) Alentar daño u ofensa a alumnado vulnerable','e) Vejación o discriminación concurrente','f) Servirse de personas con discapacidad intelectual','g) Uso de medios digitales para ofender, agredir, excluir o acosar','h) Difusión digital de imágenes, audios o vídeos que vulneren derechos','i) Incumplimiento de un acuerdo de mediación'];
+/* [id, texto, tipo] */
+const M={
+L:[['44.1.a','participación en mediación formal u otro procedimiento de resolución pacífica'],['44.1.b','reconocimiento de la inadecuación de la conducta ante las personas perjudicadas'],['44.1.c','actividades de aprendizaje de pautas de conducta adecuadas'],['44.1.d','compromiso escrito de mejora del comportamiento'],['44.1.e','reflexión sobre la conducta y sus consecuencias'],['44.1.f','apercibimiento verbal, con comunicación a la tutoría o a jefatura de estudios'],['44.1.g','comunicación a la familia por los cauces del centro'],['44.1.h','trabajos o tareas de reparación del daño','aut'],['44.1.i','retirada y custodia del móvil hasta el final de la jornada, según la normativa vigente']],
+G:[['45.2.a','participación en mediación formal u otro procedimiento de resolución pacífica'],['45.2.b','cambio de grupo temporal o definitivo'],['45.2.c','suspensión de asistencia a clases de una o varias materias (máximo 3 días lectivos)'],['45.2.d','suspensión de comedor o transporte (máximo 3 días lectivos; solo si los hechos ocurrieron en esos servicios)'],['45.2.e','suspensión de actividades extraescolares (hasta fin de trimestre; si es en su último mes, hasta fin del siguiente)'],['45.2.f','suspensión de actividades complementarias (hasta fin de trimestre; si es en su último mes, hasta fin del siguiente)'],['45.2.g','trabajos educativos o servicios a la comunidad educativa para reparar el daño','aut'],['45.4.a','suspensión de asistencia a clases de una o varias materias de 3 a 10 días lectivos, sin pérdida de evaluación continua','agr'],['45.4.b','suspensión de asistencia al centro de 3 a 10 días lectivos, sin pérdida de evaluación continua','agr'],['45.4.c','suspensión de una medida de compensación, si los hechos ocurrieron al aplicarla','agr']],
+M:[['46.1.a','suspensión de asistencia al centro de 11 a 20 días lectivos, sin pérdida de evaluación continua y con trabajos bajo seguimiento','alt'],['46.1.b','suspensión de actividades extraescolares o complementarias, como máximo hasta fin de curso','alt'],['46.1.c','suspensión de transporte o comedor, como máximo hasta fin de curso, si los hechos ocurrieron en esos servicios','alt'],['46.1.d','inhabilitación para cursar estudios en el centro hasta fin de curso','exp'],['46.1.e','inhabilitación definitiva para cursar estudios en el centro','exp']]};
+let hechos=[],modo='parte',editando=false;
+const grado=()=>$('input[name=g]:checked').value;
+const maxG=()=>hechos.some(h=>h.g==='M')?'M':hechos.some(h=>h.g==='G')?'G':hechos.length?'L':grado();
+const tiene=ls=>hechos.some(h=>h.g==='M'&&ls.includes(h.l));
+const marcados=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>i.value);
+function chk(id,val,txt){return `<label class="chk"><input type="checkbox" value="${esc(val)}" id="${id}"><span>${esc(txt)}</span></label>`}
+$('#aten').innerHTML=ATEN.map((t,i)=>chk('at'+i,t,t)).join('');
+$('#agra').innerHTML=AGRA.map((t,i)=>chk('ag'+i,t,t)).join('');
+function pintaCond(){const g=grado();$('#cond').innerHTML=C[g].map((c,i)=>`<option value="${i}">${c[0]}) ${esc(c[1])}</option>`).join('');pintaFrase()}
+function pintaFrase(){const c=C[grado()][$('#cond').value];$('#literal').textContent=`Art. ${ART[grado()]}.1.${c[0]}: ${c[1]}.`;$('#frase').innerHTML=c[2].map(f=>`<option>${esc(f)}</option>`).join('')+'<option value="">Otro: lo describo en el detalle</option>'}
+function pintaMedidas(){
+ const g=maxG(),prev=marcados('medidas'),agr=marcados('agra').length>0,sinAlt=tiene(['e','f','g','h']);
+ const intro={L:'Las aplica el profesorado que observa la conducta (art. 44.1).',G:'Las aplica la dirección o, por delegación, jefatura de estudios o el equipo de gestión de la convivencia. El profesorado las propone.',M:'Exigen procedimiento disciplinario. Las letras a) a c) son una vía previa de la dirección, con aceptación voluntaria y motivación (arts. 46.1 y 49.1).'}[g];
+ $('#medidas').innerHTML=`<p class="nota">${intro}</p>`+M[g].map(m=>{const off=(m[2]==='agr'&&!agr)||(m[2]==='alt'&&sinAlt);const extra=m[2]==='agr'?' (requiere agravantes y oír al equipo de gestión)':m[2]==='aut'?' (si es menor, requiere autorización de sus representantes; si es mayor, su aceptación)':m[2]==='exp'?' (solo mediante procedimiento disciplinario)':m[2]==='alt'&&sinAlt?' (excluida: art. 39.1 e, f, g o h)':'';
+ return `<label class="chk${off?' off':''}"><input type="checkbox" value="${m[0]}" ${off?'disabled':prev.includes(m[0])?'checked':''}><span>${esc(m[1][0].toUpperCase()+m[1].slice(1))}. Art. ${m[0]}${extra}</span></label>`}).join('');
+}
+function fES(s){if(!s)return '[fecha]';const [a,m,d]=s.split('-');return `${d}/${m}/${a}`}
+function masLectivos(s,n){if(!s)return null;const fest=v('festivos').split(/[,; ]+/),d=new Date(s+'T12:00:00Z');let k=0,tope=0;while(k<n&&tope++<200){d.setUTCDate(d.getUTCDate()+1);const iso=d.toISOString().slice(0,10),w=d.getUTCDay();if(w&&w<6&&!fest.includes(iso))k++}return fES(d.toISOString().slice(0,10))}
+const art=()=>v('genero')==='a'?'la alumna':'el alumno';
+const nombre=()=>v('alumno')||'[nombre]';
+const frasePunto=s=>/[.!?…]$/.test(s)?s:s+'.';
+function relato(privado){
+ if(!hechos.length)return '<p>[Añada al menos un hecho.]</p>';
+ const lug=$('#lugar').selectedOptions[0].text;
+ let h=`<p>El día ${fES(v('fecha'))}${v('hora')?', a las '+v('hora')+' horas,':''} ${esc(lug)}${v('materia')?' ('+esc(v('materia'))+')':''}, ${v('fuente')==='directo'?'quien suscribe constató personalmente lo siguiente:':'se comunicó a quien suscribe, por '+(privado?'terceras personas':esc(v('quien')||'[persona informante]'))+', lo siguiente (hechos no presenciados por quien firma):'}</p><ul>`;
+ h+=hechos.map(x=>{let t=x.f?`${art()[0].toUpperCase()+art().slice(1)} ${x.f}`:'';if(x.d)t=t?`${t}: ${x.d}`:x.d;let r=esc(frasePunto(t));if(x.c)r+=` Palabras textuales: «${esc(x.c)}».`;return `<li>${r}</li>`}).join('')+'</ul>';
+ if(v('testigos')&&!privado)h+=`<p>Testigos: ${esc(v('testigos'))}.</p>`;
+ return h;
+}
+const encuadre=()=>hechos.length?'<ul>'+hechos.map(x=>`<li>Art. ${ART[x.g]}.1.${x.l} del Decreto 169/2026 (conducta ${NOM[x.g]}): ${esc(x.r)}.</li>`).join('')+'</ul>':'<p>[Sin hechos.]</p>';
+function listaMed(){const ids=marcados('medidas'),all=[...M.L,...M.G,...M.M];let h=ids.length?'<ul>'+ids.map(i=>{const m=all.find(x=>x[0]===i);return `<li>${esc(m[1][0].toUpperCase()+m[1].slice(1))} (art. ${i}${m[2]==='aut'?'; condicionada a la autorización o aceptación exigida':''}).</li>`}).join('')+'</ul>':'<p>Pendientes de determinar.</p>';if(v('obs'))h+=`<p>${nl(v('obs'))}</p>`;return h}
+const firmas=(a,b)=>`<div class="firmas"><div>${a}<br><br><br>Fdo.:</div><div>${b}<br><br><br>Fdo.:</div></div>`;
+const cab=t=>`<h3>${t}</h3><p><b>Centro:</b> ${esc(v('centro')||'[centro]')}</p><p><b>${v('genero')==='a'?'Alumna':'Alumno'}:</b> ${esc(nombre().replace(/\.$/,''))}. <b>Grupo:</b> ${esc(v('grupo')||'[grupo]')}.</p>`;
+const hoy=()=>new Date().toLocaleDateString('es-ES',{timeZone:'Atlantic/Canary'});
+function docParte(){
+ const g=maxG(),propone=g!=='L'&&v('cargo')!=='Equipo directivo';
+ let h=cab('Parte de incidencia de convivencia')+`<p><b>Informa:</b> ${esc(v('docente')||'[nombre]')} (${esc(v('cargo').toLowerCase())}).</p><h4>1. Relato de los hechos</h4>${relato()}`;
+ if(v('inmediata'))h+=`<h4>Actuación inmediata</h4><p>${nl(v('inmediata'))}</p>`;
+ if(v('antec'))h+=`<h4>Antecedentes documentados</h4><p>${nl(v('antec'))}</p>`;
+ h+=`<h4>2. Encuadre normativo provisional</h4>${encuadre()}<h4>3. Audiencia (art. 40.9)</h4><p>${v('oido')==='pend'?'Pendiente de realizar antes de adoptar medidas.':v('oido')==='no'?'Se ofreció audiencia y no se formuló declaración.':'Versión de '+art()+': '+nl(v('version')||'[recoger]')}</p>`;
+ const at=marcados('aten'),ag=marcados('agra');
+ if(at.length||ag.length)h+=`<h4>Circunstancias que se aprecian (art. 41)</h4>${at.length?'<p>Atenuantes: '+esc(at.join('; '))+'.</p>':''}${ag.length?'<p>Agravantes: '+esc(ag.join('; '))+'.</p>':''}`;
+ h+=`<h4>4. ${propone?'Medidas que se proponen':'Medidas'}</h4>${listaMed()}`;
+ if(v('fuente')==='directo'){h+=`<h4>Valor de los hechos constatados</h4><p>En los procedimientos de adopción de medidas correctoras, los hechos constatados por el profesorado y el equipo directivo tienen valor probatorio y presunción de veracidad «iuris tantum» o salvo prueba en contrario, sin perjuicio de las pruebas que pueda aportar el alumnado (art. 124.3 de la Ley Orgánica 2/2006 y art. 4.b del Decreto 169/2026${v('leyref')?'; art. 7 de la '+esc(v('leyref')):''}).</p>`}
+ return h+`<p>Fecha del documento: ${hoy()}.</p>`+firmas('Quien informa','Recibido: tutoría, jefatura de estudios o dirección');
+}
+function docFamilia(){
+ const menor=v('edad')==='menor',g=maxG();
+ let h=cab(menor?'Comunicación a la familia o representantes legales':'Comunicación al alumnado')+`<p>Se les informa de la incidencia de convivencia registrada con fecha ${fES(v('fecha'))}.</p>`.replace('Se les informa',menor?'Se les informa':'Se le informa')+`<h4>Hechos</h4>${relatoPrivado()}<h4>Encuadre provisional</h4><p>Conducta de carácter ${NOM[g]} (${hechos.map(x=>`art. ${ART[x.g]}.1.${x.l}`).join(', ')||'pendiente'} del Decreto 169/2026).</p><h4>${g==='L'?'Medidas':'Medidas propuestas o previstas, aún no notificadas como definitivas'}</h4>${listaMed()}`;
+ if(g!=='L')h+=`<h4>Audiencia</h4><p>Antes de aplicar medidas se dará trámite de audiencia, en un plazo no superior a ${g==='G'?'tres días lectivos':'tres días'}${g==='G'?(menor?' a los representantes legales':' al alumnado'):(menor?' al alumnado y a sus representantes legales':' al alumnado')} (art. ${g==='G'?'45.2':'46.1'}). La dirección o jefatura de estudios indicará día, hora y medio: ____________________.</p>`;
+ return h+`<p>Fecha: ${hoy()}.</p>`+firmas(esc(v('docente')||'Centro educativo'),'Recibí (la firma acredita la recepción, no la conformidad)');
+}
+const relatoPrivado=()=>relato(true);
+function docAudiencia(){
+ return cab('Acta de audiencia (art. 40.9)')+`<p><b>Fecha y hora de la audiencia:</b> ______________</p><p><b>Asisten:</b> ______________________________</p><h4>Hechos que se exponen</h4>${relatoPrivado()}<h4>Manifestaciones</h4><p>${v('version')?nl(v('version')):'<br><br>______________________________<br><br>______________________________<br><br>______________________________'}</p><h4>Pruebas o testimonios que se proponen</h4><p><br>______________________________</p>`+firmas(art()[0].toUpperCase()+art().slice(1)+(v('edad')==='menor'?' o representantes legales':''),'Quien practica la audiencia');
+}
+function pasos(){
+ const g=maxG(),k=v('conocido')||v('fecha'),p=[];
+ p.push('Oír al alumnado antes de adoptar cualquier medida, de forma adaptada a su edad (art. 40.9).');
+ if(g==='L'){p.push('Informar a la tutoría de los hechos y medidas, y a la familia si es menor, antes o después de aplicarlas (art. 44.1).','Registrar las medidas; la tutoría sigue su eficacia (arts. 40.10 y 44.3).','Si no se corrige la conducta ni se repara el daño, trasladar al equipo de gestión de la convivencia (art. 44.2).')}
+ else p.push(`Comunicar a la dirección el mismo día en que se presencian o conocen, en horario lectivo (art. 40.3): ${fES(k)}.`);
+ if(g==='G')p.push(`Audiencia previa y preceptiva ${v('edad')==='menor'?'a los representantes legales':'al alumnado'} en un máximo de 3 días lectivos. Constancia escrita y notificación de las medidas (art. 45.2).`,'La aceptación de la mediación formal paraliza las demás medidas hasta que finalice (art. 45.5).');
+ if(g==='M'){p.push(`La dirección acuerda la incoación en un máximo de 3 días lectivos desde que conoce los hechos (art. 49.2). Si los conoció el ${fES(k)}: hasta el ${masLectivos(k,3)||'[fecha]'}.`,tiene(['e','f','g','h'])?'No cabe la vía alternativa previa al expediente (art. 49.1, letras e a h del art. 39.1).':'Vía alternativa: solo medidas 46.1 a) a c), con audiencia, aceptación voluntaria, motivación y documento formal (arts. 46.1 y 49.1).','Si pudiera haber infracción penal, la dirección comunica a Fiscalía; si esta incoa expediente, se suspende el disciplinario, sin perjuicio de medidas cautelares (art. 40.4).','Expediente: 5 días lectivos para alegaciones a la incoación, 10 días lectivos de instrucción, 3 días lectivos de audiencia sobre la propuesta; resolución y notificación en un mes desde la incoación o caduca (art. 49).')}
+ p.push('Las medidas adoptadas se aplican en un plazo no superior a 3 días lectivos (art. 43.1). Compruebe cómo encaja con las garantías y la firmeza (art. 49.9).');
+ p.push(`Prescripción de la conducta: ${{L:'3',G:'6',M:'9'}[g]} meses, sin contar periodos no lectivos; vea el cómputo y las interrupciones en el art. 43.`);
+ if(tiene(['f']))p.push('POSIBLE ACOSO: avisar a la dirección o a la coordinación de bienestar, aplicar el protocolo vigente y notificar de inmediato a la Inspección (art. 52). El parte no da por probado el acoso: lo valora el protocolo.');
+ if(tiene(['g']))p.push('POSIBLE VIOLENCIA DE GÉNERO O SEXUAL: protocolo específico y notificación inmediata a la Inspección (art. 53).');
+ if(tiene(['d','f','g']))p.push('Revise el art. 124.2 LOE: prevé falta muy grave y expulsión temporal o definitiva para ciertas conductas de discriminación, acoso o contra la dignidad. Consulte con la dirección y la Inspección.');
+ if(tiene(['f','g','h','i']))p.push('Proteger primero a las personas afectadas. Comunicar situaciones de violencia o desprotección (art. 32.e). Si el profesorado es la víctima, pedir asistencia jurídica (art. 31.d).');
+ if(hechos.some(x=>x.g==='M'&&(x.l==='k'||x.l==='l'))||hechos.some(x=>x.l==='i'&&x.g==='G'))p.push('Daños o sustracción: reparación, restitución o coste, y responsabilidad civil de los representantes (art. 40.11).');
+ if($('#neae').checked)p.push('Aplicar ajustes razonables; si hay alteraciones de emociones y conducta, comprobar primero que se cumplió el PEP (arts. 40.8.b y 47.5).');
+ return p;
+}
+const docPasos=()=>`<h3>Guía interna de actuaciones</h3><p>No entregar a las familias.</p><ul>${pasos().map(x=>`<li>☐ ${esc(x)}</li>`).join('')}</ul>`;
+const DOCS={parte:['Parte',docParte],familia:['Familia',docFamilia],audiencia:['Audiencia',docAudiencia],pasos:['Pasos y plazos',docPasos]};
+function alertas(){
+ const a=[],g=maxG();
+ if(v('fecha')&&v('fecha')<'2026-11-29')a.push(['rojo','Los hechos son anteriores al 29/11/2026. No use este modelo sin consultar: revise el Decreto 114/2011, la disposición transitoria primera y la aplicación de la norma más favorable.']);
+ if($('#lugar').value==='red')a.push(['','Redes o dispositivos personales: el Decreto se aplica si ocurre en horario escolar o en actividades del centro (art. 40.2.c). Indíquelo en el detalle.']);
+ if(v('fuente')==='ref')a.push(['','Hechos no presenciados: el texto no invoca la presunción de veracidad. Identifique a quien los presenció y pida su relato por escrito.']);
+ if(hechos.some(x=>(x.g==='G'&&['a','d','g','l'].includes(x.l))||(x.g==='M'&&x.l==='w'))&&!v('antec'))a.push(['','Alega reiteración: detalle fechas y antecedentes en «Antecedentes documentados».']);
+ if(hechos.some(x=>x.g==='L'&&x.l==='d'))a.push(['','La letra 37.1.d no vale si el uso del móvil afectó a datos personales, intimidad o dignidad (valore el art. 39.1.n o p).']);
+ if(g!=='L')a.push(['rojo','Conducta '+NOM[g]+': comuníquela hoy a la dirección. Revise la pestaña «Pasos y plazos».']);
+ if(modo==='familia'||modo==='audiencia')a.push(['rojo','Antes de entregarlo, revise que el relato, las palabras textuales y las observaciones no identifiquen a otras personas (ni nombres ni iniciales).']);
+ $('#alertas').innerHTML=a.map(x=>`<div class="aviso ${x[0]}">${esc(x[1])}</div>`).join('');
+}
+const SUBJ=/\b(maleducad\w*|siempre|nunca|como de costumbre|obviamente|claramente|a propósito|provocador\w*|chul\w+|pasota|vag[oa]|insoportable|violent[oa]|agresiv[oa]|acosador\w*|ladr[oó]n\w*|mentiros\w*|gamberr\w*|falta de respeto)(?![\wáéíóúñ])/gi;
+function lint(){const m=(v('detalle')+' '+v('inmediata')).match(SUBJ);$('#lint').innerHTML=m?`<div class="aviso">Posibles valoraciones: ${esc([...new Set(m)].join(', '))}. Cuente lo que vio u oyó, sin juicios ni calificaciones.</div>`:''}
+function render(){
+ lint();alertas();
+ $('#lista').innerHTML=hechos.map((h,i)=>`<div class="chip" style="--c:${COL[h.g]}"><span><b>Art. ${ART[h.g]}.1.${h.l}</b> ${esc(h.f||h.d)}</span><button type="button" data-q="${i}">Quitar</button></div>`).join('');
+ $('#refbox').hidden=v('fuente')!=='ref';
+ if(!editando)$('#doc').innerHTML=DOCS[modo][1]();
+}
+const di=t=>$('#estado').textContent=t;
+function fijaEdicion(on){editando=on;$('#doc').contentEditable=on;$('#editar').setAttribute('aria-pressed',on);$('#editar').textContent=on?'Descartar cambios y regenerar':'Editar texto';if(on)di('Mientras edita, el formulario no cambia el texto. Cambiar de documento descarta la edición.')}
+$('#tabs').innerHTML=Object.entries(DOCS).map(([k,d])=>`<button type="button" data-m="${k}" aria-pressed="${k===modo}">${d[0]}</button>`).join('');
+$('#tabs').onclick=e=>{const k=e.target.dataset.m;if(!k)return;modo=k;fijaEdicion(false);di('');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));render()};
+$('#add').onclick=()=>{const g=grado(),c=C[g][$('#cond').value],h={g,l:c[0],r:c[1],f:$('#frase').value,d:v('detalle'),c:v('cita')};if(!h.f&&!h.d){di('Describa el hecho en el campo de detalle.');$('#detalle').focus();return}hechos.push(h);$('#detalle').value=$('#cita').value='';pintaMedidas();render();di(editando?'Hecho añadido. Pulse «Descartar cambios y regenerar» para verlo.':'Hecho añadido al parte.')};
+$('#lista').onclick=e=>{const q=e.target.dataset.q;if(q!==undefined){hechos.splice(+q,1);pintaMedidas();render()}};
+$('#form').addEventListener('change',e=>{if(e.target.name==='g'){pintaCond();pintaMedidas()}if(e.target.id==='cond')pintaFrase();if(e.target.closest('#agra'))pintaMedidas();guarda();render()});
+$('#form').addEventListener('input',e=>{if(e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea'))render()});
+function guarda(){try{if($('#recordar').checked)localStorage.setItem('pc169',JSON.stringify(Object.fromEntries([...document.querySelectorAll('[data-k]')].map(i=>[i.id,i.value]))));else localStorage.removeItem('pc169')}catch(e){}}
+const plano=()=>$('#doc').innerText.replace(/\n{3,}/g,'\n\n');
+async function copia(){try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([$('#doc').innerHTML],{type:'text/html'}),'text/plain':new Blob([plano()],{type:'text/plain'})})]);return true}catch(e){try{await navigator.clipboard.writeText(plano());return true}catch(_){const r=document.createRange();r.selectNodeContents($('#doc'));getSelection().removeAllRanges();getSelection().addRange(r);return false}}}
+const NOCOPIA='No se pudo copiar. El texto queda seleccionado: use Copiar del navegador.';
+$('#copiar').onclick=async()=>di(await copia()?'Texto copiado.':NOCOPIA);
+$('#imprimir').onclick=()=>{try{window.print();di('Si no se abre la impresión, use la copia alojada o el archivo de la app, o copie el texto.')}catch(e){di('Aquí no se puede imprimir. Copie el texto.')}};
+$('#descargar').onclick=()=>{const b=new Blob(['﻿<html><head><meta charset="utf-8"><style>body{font-family:"Book Antiqua",Palatino,serif;font-size:11pt}h3{text-align:center}.firmas div{margin-top:30pt}</style></head><body>'+$('#doc').innerHTML+'</body></html>'],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`convivencia-${modo}-${v('fecha')||'sin-fecha'}.doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);di('Descarga solicitada. Si no aparece el archivo, copie el texto.')};
+$('#editar').onclick=()=>{const on=!editando;fijaEdicion(on);if(!on){di('Texto regenerado.');render()}else $('#doc').focus()};
+$('#borrar').onclick=()=>{const b=$('#borrar');if(b.dataset.c){location.reload()}else{b.dataset.c=1;b.textContent='Pulse otra vez para borrar todo';setTimeout(()=>{delete b.dataset.c;b.textContent='Borrar parte'},4000)}};
+function correo(asunto,cuerpo){const a=document.createElement('a');a.href=`mailto:${encodeURIComponent(v('para')).replace(/%40/g,'@')}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;a.click()}
+$('#mailaviso').onclick=()=>{correo('Aviso de convivencia','Hay una comunicación de convivencia pendiente de revisar. Los datos se facilitarán por el cauce oficial del centro.\n\nUn saludo.');di('Revise y envíe el mensaje en su programa de correo, si se ha abierto.')};
+$('#mailtodo').onclick=async()=>{if(modo==='pasos'){di('La guía interna no se envía desde aquí. Elija otro documento.');return}if(!/@gobiernodecanarias\.org$/i.test(v('para'))){di('Para enviar el documento completo, escriba una dirección corporativa de la Consejería.');return}if(await copia()){correo('Documento de convivencia (confidencial)','[Pegue aquí el documento copiado]');di('Documento copiado. Péguelo en el mensaje y revise el destinatario.')}else di(NOCOPIA)};
+try{const s=JSON.parse(localStorage.getItem('pc169'));if(s){for(const k in s){const el=document.getElementById(k);if(el&&el.hasAttribute('data-k'))el.value=s[k]}$('#recordar').checked=true}}catch(e){}
+const iso=new Date().toLocaleDateString('en-CA',{timeZone:'Atlantic/Canary'});$('#fecha').value=$('#conocido').value=iso;
+pintaCond();pintaMedidas();render();
+</script>
+</body>
+</html>

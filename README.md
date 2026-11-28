@@ -1,1 +1,15 @@
-# Convivencia
+# Parte de convivencia
+
+Herramienta **no oficial** para redactar partes de convivencia en centros públicos de Canarias (Decreto 169/2026, de 30 de octubre, BOC n.º 223).
+
+Genera el parte, la comunicación a la familia, el acta de audiencia y una guía de actuaciones y plazos.
+
+- Es una sola página (`public/index.html`), sin servidor ni base de datos.
+- No guarda ni envía a ningún servidor los datos del alumnado. Si se marca la opción, recuerda en el navegador el centro, el docente y los ajustes del centro (días no lectivos y cita de la ley).
+- Los enunciados normativos están resumidos: prevalecen el BOC y el Plan de convivencia del centro. Revise cada texto antes de firmarlo.
+
+## Despliegue en Render
+En Render: **New → Blueprint** y elegir este repositorio (usa `render.yaml`).
+
+## Autoría y licencia
+Hadrianus Muratellensis me fecit. Licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es).
