@@ -51,7 +51,7 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 <body>
 <header>
 <h1>Parte de convivencia</h1>
-<p>Centros públicos de Canarias. Decreto 169/2026, de 30 de octubre (BOC n.º 223, de 9 de noviembre), en vigor desde el 29 de noviembre de 2026. Herramienta no oficial: revise cada texto antes de firmarlo.</p>
+<p>Centros públicos de Canarias. Decreto 169/2026, de 30 de octubre (BOC n.º 223, de 9 de noviembre), en vigor desde el 29 de noviembre de 2026. Ley 8/2026, de 30 de octubre, de reconocimiento de la autoridad y apoyo al profesorado (BOC n.º 227, de 12 de noviembre), en vigor desde el 13 de noviembre. Herramienta no oficial: revise cada texto antes de firmarlo.</p>
 <p>Los datos del parte no se guardan ni se envían a ningún servidor: se borran al cerrar o recargar la página.</p>
 </header>
 <main>
@@ -121,8 +121,6 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 <p class="nota">Se pasa a blanco y negro y aparece arriba a la derecha. La imagen no se envía a ningún servidor y se recuerda solo en este navegador. Úselo si está autorizado a usar ese logo y conforme a su manual de identidad.</p>
 <div class="botones"><button type="button" id="quitalogo" hidden>Quitar logo</button></div>
 <label for="festivos">Días no lectivos próximos (AAAA-MM-DD, separados por comas)</label><input id="festivos" data-k>
-<label for="leyref">Ley de autoridad del profesorado: número y fecha, y BOC en que se publique</label><input id="leyref" data-k placeholder="Dejar vacío hasta comprobar su publicación">
-<p class="nota">Aprobada por el Parlamento en octubre de 2026. Al preparar esta versión (28/11/2026) no se localizó su publicación en el BOC. Antes de rellenar, compruebe también que la presunción de veracidad sigue en su artículo 7.</p>
 </details>
 </div>
 
@@ -145,7 +143,7 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 </div>
 </main>
 <a class="ir noimp" href="#salida">Ver documento</a>
-<footer>Hadrianus Muratellensis me fecit. Licencia CC BY-NC-SA 4.0. El texto de cada conducta se transcribe de los arts. 37.1, 38.1 y 39.1; los títulos del desplegable y los enunciados de las medidas están resumidos: ante cualquier duda prevalecen el texto del BOC y el Plan de convivencia del centro. En centros concertados no se aplica la consideración de autoridad pública de los arts. 31.b y d (disposición adicional primera).</footer>
+<footer>Hadrianus Muratellensis me fecit. Licencia CC BY-NC-SA 4.0. El texto de cada conducta se transcribe de los arts. 37.1, 38.1 y 39.1; los títulos del desplegable y los enunciados de las medidas están resumidos: ante cualquier duda prevalecen el texto del BOC y el Plan de convivencia del centro. En centros concertados no se aplica la consideración de autoridad pública de los arts. 31.b y d (disposición adicional primera del Decreto). Para los concertados, vea además la disposición adicional segunda de la Ley 8/2026.</footer>
 <script>
 "use strict";
 const $=s=>document.querySelector(s), v=id=>$('#'+id).value.trim();
@@ -180,7 +178,7 @@ M:[
 ['c','Conducta disruptiva continuada que impide estudiar o enseñar',['mantuvo de forma continuada la siguiente conducta, que impidió el desarrollo de la clase']],
 ['d','Discriminación',['dirigió a otra persona las expresiones o acciones que se detallan, referidas a una condición personal o social']],
 ['e','Insultos, amenazas, gestos o actitudes que sean inequívocamente intento o amenaza de agresión',['dirigió a otra persona las palabras o gestos que se detallan']],
-['f','Posible acoso o ciberacoso escolar (art. 52)',['según lo observado o comunicado, realizó las siguientes acciones respecto de la misma persona']],
+['f','Posible acoso o ciberacoso escolar (art. 52)',['realizó las siguientes acciones respecto de la misma persona']],
 ['g','Posible violencia de género o violencia sexual (art. 53)',['realizó los actos o manifestaciones que se detallan']],
 ['h','Agresión física, instigación o grabación para difundirla',['golpeó o agredió físicamente a otra persona del modo que se detalla','animó a otra persona a agredir físicamente','grabó una agresión del modo que se detalla']],
 ['i','Objetos o sustancias peligrosas o perjudiciales',['introdujo en el centro el objeto o sustancia que se indica','usó el objeto o sustancia que se indica','ofreció, comerció o incitó a usar el objeto o sustancia que se indica']],
@@ -336,7 +334,7 @@ function docParte(){
  const at=marcados('aten'),ag=marcados('agra');
  if(at.length||ag.length)h+=`<h4>Circunstancias que se aprecian (art. 41)</h4>${at.length?'<p>Atenuantes: '+esc(at.join('; '))+'.</p>':''}${ag.length?'<p>Agravantes: '+esc(ag.join('; '))+'.</p>':''}`;
  h+=`<h4>4. ${propone?'Medidas que se proponen':'Medidas'}</h4>${listaMed()}`;
- if(v('fuente')==='directo'){h+=`<h4>Valor de los hechos constatados</h4><p>En los procedimientos de adopción de medidas correctoras, los hechos constatados por el profesorado y el equipo directivo tienen valor probatorio y presunción de veracidad «iuris tantum» o salvo prueba en contrario, sin perjuicio de las pruebas que pueda aportar el alumnado (art. 124.3 de la Ley Orgánica 2/2006 y art. 4.b del Decreto 169/2026${v('leyref')?'; art. 7 de la '+esc(v('leyref')):''}).</p>`}
+ if(v('fuente')==='directo'){const ley=v('fecha')>='2026-11-13';h+=`<h4>Valor de los hechos constatados</h4><p>En los procedimientos de adopción de medidas correctoras, los hechos constatados por docentes y miembros del equipo directivo tienen valor probatorio y presunción de veracidad «iuris tantum», sin perjuicio de las pruebas que, en defensa de sus derechos o intereses, pueda señalar o aportar el alumnado (${ley?'art. 7 de la Ley 8/2026, ':''}art. 124.3 de la Ley Orgánica 2/2006 y art. 4.b del Decreto 169/2026).</p>`+(ley?'<p>Como declaración de hechos a estos efectos se presenta solo el apartado 1, referido a lo comprobado mediante observación propia y directa. El encuadre normativo y los demás apartados no forman parte de ella (art. 7 de la Ley 8/2026).</p>':'')}
  return h+`<p>Fecha del documento: ${hoy()}.</p>`+firmas('Quien informa','Recibido: tutoría, jefatura de estudios o dirección');
 }
 function docFamilia(){
@@ -361,7 +359,8 @@ function pasos(){
  if(tiene(['f']))p.push('POSIBLE ACOSO: avisar a la dirección o a la coordinación de bienestar, aplicar el protocolo vigente y notificar de inmediato a la Inspección (art. 52). El parte no da por probado el acoso: lo valora el protocolo.');
  if(tiene(['g']))p.push('POSIBLE VIOLENCIA DE GÉNERO O SEXUAL: protocolo específico y notificación inmediata a la Inspección (art. 53).');
  if(tiene(['d','f','g']))p.push('Revise el art. 124.2 LOE: prevé falta muy grave y expulsión temporal o definitiva para ciertas conductas de discriminación, acoso o contra la dignidad. Consulte con la dirección y la Inspección.');
- if(tiene(['f','g','h','i']))p.push('Proteger primero a las personas afectadas. Comunicar situaciones de violencia o desprotección (art. 32.e). Si el profesorado es la víctima, pedir asistencia jurídica (art. 31.d).');
+ if(tiene(['f','g','h','i']))p.push('Proteger primero a las personas afectadas. Comunicar situaciones de violencia o desprotección (art. 32.e).');
+ if(tiene(['a','b','e','f','g','h','i','n','p']))p.push('Si el profesorado es la víctima: pedir asistencia jurídica y psicológica (art. 31.d del Decreto; art. 8 de la Ley 8/2026). El art. 8.2 la prevé gratuita, inmediata y especializada ante agresión, amenaza, coacción, acoso, ciberacoso o conflictividad. El art. 8 se aplica al profesorado de centros públicos nombrado por la Consejería (art. 2.1.c).');
  if(hechos.some(x=>x.g==='M'&&(x.l==='k'||x.l==='l'))||hechos.some(x=>x.l==='i'&&x.g==='G'))p.push('Daños o sustracción: reparación, restitución o coste, y responsabilidad civil de los representantes (art. 40.11).');
  if($('#neae').checked)p.push('Aplicar ajustes razonables; si hay alteraciones de emociones y conducta, comprobar primero que se cumplió el PEP (arts. 40.8.b y 47.5).');
  return p;
@@ -380,7 +379,7 @@ function alertas(){
  $('#alertas').innerHTML=a.map(x=>`<div class="aviso ${x[0]}">${esc(x[1])}</div>`).join('');
 }
 const SUBJ=/\b(maleducad\w*|siempre|nunca|como de costumbre|obviamente|claramente|a propósito|provocador\w*|chul\w+|pasota|vag[oa]|insoportable|violent[oa]|agresiv[oa]|acosador\w*|ladr[oó]n\w*|mentiros\w*|gamberr\w*|falta de respeto)(?![\wáéíóúñ])/gi;
-function lint(){const m=(v('detalle')+' '+v('inmediata')).match(SUBJ);$('#lint').innerHTML=m?`<div class="aviso">Posibles valoraciones: ${esc([...new Set(m)].join(', '))}. Cuente lo que vio u oyó, sin juicios ni calificaciones.</div>`:''}
+function lint(){const m=(v('detalle')+' '+v('inmediata')).match(SUBJ);$('#lint').innerHTML=m?`<div class="aviso">Posibles valoraciones: ${esc([...new Set(m)].join(', '))}. Cuente lo que vio u oyó, sin juicios ni calificaciones (art. 7 de la Ley 8/2026).</div>`:''}
 function render(){
  lint();alertas();
  $('#lista').innerHTML=hechos.map((h,i)=>`<div class="chip" style="--c:${COL[h.g]}"><span><b>Art. ${ART[h.g]}.1.${h.l}</b> ${esc(h.f||h.d)}</span><button type="button" data-q="${i}">Quitar</button></div>`).join('');
