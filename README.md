@@ -4,6 +4,8 @@ Herramienta **no oficial** para redactar partes de convivencia en centros públi
 
 Genera el parte, la comunicación a la familia, el acta de audiencia y una guía de actuaciones y plazos.
 
+La sección «Familias: redactar la comunicación» permite informar de la incidencia, citar a la familia o comunicar las medidas adoptadas, con destinatarios, cita, colaboración solicitada y recuadro de autorización cuando una medida lo exige. No incluye testigos, informantes ni las manifestaciones de la audiencia.
+
 - Es una sola página (`public/index.html`), sin servidor ni base de datos.
 - No guarda ni envía a ningún servidor los datos del alumnado. Si se marca la opción, recuerda en el navegador el centro, el docente y los ajustes del centro (días no lectivos) y, si se carga, el logo.
 - El texto de las conductas es literal; los títulos y las medidas están resumidos: prevalecen el BOC y el Plan de convivencia del centro. Revise cada texto antes de firmarlo.

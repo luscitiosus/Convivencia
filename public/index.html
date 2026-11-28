@@ -127,6 +127,26 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <div class="botones"><button type="button" id="aud-ver">Ver el acta</button></div>
 </details>
 
+<details class="bloque" id="sec-fam"><summary>Familias: redactar la comunicación</summary>
+<p class="nota" id="fam-nota"></p>
+<label for="fam-tipo">Finalidad</label>
+<select id="fam-tipo"><option value="info">Informar de la incidencia</option><option value="cita">Citar a audiencia o reunión</option><option value="med">Comunicar medidas adoptadas</option></select>
+<label for="fam-dest">Destinatarios (nombre)</label><input id="fam-dest">
+<div id="fam-medbox" hidden>
+<label for="fam-adopta">Quién adopta las medidas (nombre o cargo)</label><input id="fam-adopta">
+<label for="fam-aplica">Fecha o periodo de aplicación</label><input id="fam-aplica">
+<p class="nota">Las medidas se marcan en «Medidas». Anote allí también su duración y condiciones.</p>
+</div>
+<h2 style="margin-top:12px">Cita (si la hay)</h2>
+<label for="fam-fecha">Fecha</label><input type="date" id="fam-fecha">
+<label for="fam-hora">Hora</label><input type="time" id="fam-hora">
+<label for="fam-lugar">Lugar o medio</label><input id="fam-lugar">
+<h2 style="margin-top:12px">Colaboración que se pide</h2><div id="fam-colab"><label class="chk"><input type="checkbox" value="hablar en casa sobre lo ocurrido"><span>Hablar en casa sobre lo ocurrido</span></label><label class="chk"><input type="checkbox" value="asistir a la reunión a la que se convoque"><span>Asistir a la reunión a la que se convoque</span></label><label class="chk"><input type="checkbox" value="colaborar en el cumplimiento de las medidas"><span>Colaborar en el cumplimiento de las medidas</span></label><label class="chk"><input type="checkbox" value="facilitar al centro la información que ayude a atender la situación"><span>Facilitar al centro la información que ayude a atender la situación</span></label></div>
+<label for="fam-contacto">Cómo responder o pedir aclaraciones (persona, horario y vía)</label><input id="fam-contacto">
+<label for="fam-texto">Texto adicional para la familia</label><textarea id="fam-texto" rows="4" placeholder="Sin nombres ni iniciales de otras personas"></textarea>
+<div class="botones"><button type="button" id="fam-ver">Ver la comunicación</button></div>
+</details>
+
 <details class="bloque"><summary>Circunstancias (art. 41) y ajustes</summary>
 <h2 style="margin-top:12px">Atenuantes</h2><div id="aten"></div>
 <h2 style="margin-top:12px">Agravantes</h2><div id="agra"></div>
@@ -366,11 +386,28 @@ function docParte(){
  if(v('fuente')==='directo'){const ley=v('fecha')>='2026-11-13';h+=`<h4>Valor de los hechos constatados</h4><p>En los procedimientos de adopción de medidas correctoras, los hechos constatados por docentes y miembros del equipo directivo tienen valor probatorio y presunción de veracidad «iuris tantum», sin perjuicio de las pruebas que, en defensa de sus derechos o intereses, pueda señalar o aportar el alumnado (${ley?'art. 7 de la Ley 8/2026, ':''}art. 124.3 de la Ley Orgánica 2/2006 y art. 4.b del Decreto 169/2026).</p>`+(ley?'<p>Como declaración de hechos a estos efectos se presenta solo el apartado 1, referido a lo comprobado mediante observación propia y directa. El encuadre normativo y los demás apartados no forman parte de ella (art. 7 de la Ley 8/2026).</p>':'')}
  return h+`<p>Fecha del documento: ${hoy()}.</p>`+firmas('Quien informa','Recibido: tutoría, jefatura de estudios o dirección');
 }
+function famMarco(){const g=maxG(),n={L:'Conducta leve: se informa a la tutoría y, si es menor, a la familia, antes o después de aplicar las medidas (art. 44.1).',G:'Conducta grave: se informa a la familia si es menor (art. 45.1). De las medidas queda constancia escrita y se le notifican (art. 45.2).',M:'Conducta muy grave: se informa a la familia si es menor (art. 46.1). Este texto no sustituye las notificaciones del procedimiento disciplinario, que tienen requisitos propios (art. 49).'}[g];return n+(v('edad')==='menor'?' El profesorado tiene el deber de informar de los incumplimientos y de las medidas (art. 32.b).':' Con alumnado mayor de edad, la comunicación se dirige a él o ella.')}
+function famAvisos(){const g=maxG(),t=v('fam-tipo'),a=[];if(t==='med'){if(!marcados('medidas').length)a.push('No ha marcado ninguna medida en «Medidas».');if(g!=='L'&&v('oido')==='pend')a.push('La audiencia figura como pendiente: no comunique como adoptadas medidas que la requieren antes (arts. 40.9, 45.2 y 46.1).');if(g==='M')a.push('En conductas muy graves, confirme con la dirección la vía seguida. La notificación y la resolución de un expediente no se hacen con este modelo (art. 49).')}
+ if(t==='cita'&&!(v('fam-fecha')&&v('fam-hora')&&v('fam-lugar')))a.push('Complete fecha, hora y lugar o medio de la cita.');return a}
 function docFamilia(){
- const menor=v('edad')==='menor',g=maxG();
- let h=cab(menor?'Comunicación a la familia o representantes legales':'Comunicación al alumnado')+`<p>Se les informa de la incidencia de convivencia registrada con fecha ${fES(v('fecha'))}.</p>`.replace('Se les informa',menor?'Se les informa':'Se le informa')+`<h4>Hechos</h4>${relatoPrivado()}<h4>Encuadre provisional</h4><p>Conducta de carácter ${NOM[g]} (${hechos.map(x=>`art. ${ART[x.g]}.1.${x.l}`).join(', ')||'pendiente'} del Decreto 169/2026).</p><h4>${g==='L'?'Medidas':'Medidas propuestas o previstas, aún no notificadas como definitivas'}</h4>${listaMed()}`;
- if(g!=='L')h+=`<h4>Audiencia</h4><p>Antes de aplicar medidas se dará trámite de audiencia, en un plazo no superior a ${g==='G'?'tres días lectivos':'tres días'}${g==='G'?(menor?' a los representantes legales':' al alumnado'):(menor?' al alumnado y a sus representantes legales':' al alumnado')} (art. ${g==='G'?'45.2':'46.1'}). La dirección o jefatura de estudios indicará día, hora y medio: ____________________.</p>`;
- return h+`<p>Fecha: ${hoy()}.</p>`+firmas(esc(v('docente')||'Centro educativo'),'Recibí (la firma acredita la recepción, no la conformidad)');
+ const menor=v('edad')==='menor',g=maxG(),t=v('fam-tipo'),ella=v('genero')==='a',raya='______________________________';
+ const titulo={info:menor?'Comunicación a la familia o representantes legales':'Comunicación al alumnado',cita:menor?'Citación a la familia o representantes legales':'Citación al alumnado',med:'Comunicación de medidas adoptadas'}[t];
+ let h=cab(titulo);
+ if(v('fam-dest'))h+=`<p><b>A la atención de:</b> ${esc(v('fam-dest'))}</p>`;
+ h+=`<p>${menor?'Estimada familia:':ella?'Estimada alumna:':'Estimado alumno:'}</p><p>${menor?'Se les informa':'Se le informa'} de la incidencia de convivencia registrada con fecha ${fES(v('fecha'))}.</p><h4>Hechos</h4>${relatoPrivado()}<h4>Encuadre provisional</h4><p>Conducta de carácter ${NOM[g]} (${hechos.map(x=>`art. ${ART[x.g]}.1.${x.l}`).join(', ')||'pendiente'} del Decreto 169/2026).</p>`;
+ if(t==='med')h+=`<h4>Medidas adoptadas</h4>${listaMed()}<p><b>Las adopta:</b> ${esc(v('fam-adopta')||raya)}</p><p><b>Aplicación:</b> ${esc(v('fam-aplica')||raya)}</p>`;
+ else h+=`<h4>${g!=='L'?'Medidas propuestas o previstas, aún no notificadas como definitivas':t==='cita'?'Medidas previstas o aplicadas':'Medidas'}</h4>${listaMed()}`;
+ const oida=(v('oido')==='si'||v('oido')==='no')&&(!menor||v('aud-quien')!=='alu');
+ const cita=v('fam-fecha')||v('fam-hora')||v('fam-lugar')?`<p><b>Fecha:</b> ${v('fam-fecha')?fES(v('fam-fecha')):raya}. <b>Hora:</b> ${esc(v('fam-hora')||raya)}. <b>Lugar o medio:</b> ${esc((v('fam-lugar')||raya).replace(/\.$/,''))}.</p>`:'';
+ if(t!=='med'&&g!=='L'&&!oida)h+=`<h4>Audiencia</h4><p>Antes de aplicar medidas se dará trámite de audiencia, en un plazo no superior a ${g==='G'?'tres días lectivos':'tres días'}${g==='G'?(menor?' a los representantes legales':' al alumnado'):(menor?' al alumnado y a sus representantes legales':' al alumnado')} (art. ${g==='G'?'45.2':'46.1'}).</p>`+(cita||`<p>La dirección o jefatura de estudios indicará día, hora y medio: ${raya}.</p>`);
+ else if(cita||t==='cita')h+=`<h4>${t==='cita'?'Convocatoria':'Reunión'}</h4>`+(cita||`<p>Día, hora y medio: ${raya}.</p>`);
+ const col=marcados('fam-colab');
+ if(col.length)h+=`<h4>Colaboración que se solicita</h4><ul>${col.map(c=>`<li>${esc(c[0].toUpperCase()+c.slice(1))}.</li>`).join('')}</ul>`;
+ if(v('fam-texto'))h+=`<p>${nl(v('fam-texto'))}</p>`;
+ h+=`<p>${v('fam-contacto')?'Para responder o pedir aclaraciones: '+esc(v('fam-contacto').replace(/\.$/,''))+'.':(menor?'Pueden':'Puede')+' pedir aclaraciones a la tutoría o a la dirección del centro.'}</p><p>Atentamente.</p><p>Fecha: ${hoy()}.</p>`+firmas(esc(v('docente')||'Centro educativo'),'Recibí (la firma acredita la recepción, no la conformidad)');
+ const aut=marcados('medidas').filter(i=>[...M.L,...M.G,...M.M].some(m=>m[0]===i&&m[2]==='aut'));
+ if(menor&&aut.length)h+=`<h4>Autorización de los representantes legales</h4><p>Sobre ${aut.length>1?'las medidas':'la medida'} del art. ${aut.join(' y del art. ')}:</p><p>☐ Autorizo &nbsp; ☐ No autorizo</p><p>Nombre: ${raya}</p><p>Fecha y firma: ${raya}</p>`;
+ return h;
 }
 const relatoPrivado=()=>relato(true);
 const MENOR=()=>v('edad')==='menor';
@@ -426,12 +463,14 @@ function alertas(){
  if(g!=='L')a.push(['rojo','Conducta '+NOM[g]+': comuníquela hoy a la dirección. Revise la pestaña «Pasos y plazos».']);
  if(modo==='familia'||modo==='audiencia')a.push(['rojo','Antes de entregarlo, revise que el relato, las palabras textuales y las observaciones no identifiquen a otras personas (ni nombres ni iniciales).']);
  if(modo==='parte'||modo==='audiencia')audAvisos().forEach(t=>a.push(['',t]));
+ if(modo==='familia')famAvisos().forEach(t=>a.push(['',t]));
  $('#alertas').innerHTML=a.map(x=>`<div class="aviso ${x[0]}">${esc(x[1])}</div>`).join('');
 }
 const SUBJ=/\b(maleducad\w*|siempre|nunca|como de costumbre|obviamente|claramente|a propósito|provocador\w*|chul\w+|pasota|vag[oa]|insoportable|violent[oa]|agresiv[oa]|acosador\w*|ladr[oó]n\w*|mentiros\w*|gamberr\w*|falta de respeto)(?![\wáéíóúñ])/gi;
 function lint(){const m=(v('detalle')+' '+v('inmediata')).match(SUBJ);$('#lint').innerHTML=m?`<div class="aviso">Posibles valoraciones: ${esc([...new Set(m)].join(', '))}. Cuente lo que vio u oyó, sin juicios ni calificaciones (art. 7 de la Ley 8/2026).</div>`:''}
 function render(){
  lint();alertas();
+ $('#fam-nota').textContent=famMarco();$('#fam-medbox').hidden=v('fam-tipo')!=='med';
  $('#aud-nota').textContent=audMarco();$('#aud-quien').hidden=!MENOR();document.querySelector('label[for=aud-quien]').hidden=!MENOR();
  $('#lista').innerHTML=hechos.map((h,i)=>`<div class="chip" style="--c:${COL[h.g]}"><span><b>Art. ${ART[h.g]}.1.${h.l}</b> ${esc(h.f||h.d)}</span><button type="button" data-q="${i}">Quitar</button></div>`).join('');
  $('#refbox').hidden=v('fuente')!=='ref';
@@ -440,8 +479,9 @@ function render(){
 const di=t=>$('#estado').textContent=t;
 function fijaEdicion(on){editando=on;$('#doc').contentEditable=on;$('#editar').setAttribute('aria-pressed',on);$('#editar').textContent=on?'Descartar cambios y regenerar':'Editar texto';if(on)di('Mientras edita, el formulario no cambia el texto. Cambiar de documento descarta la edición.')}
 $('#tabs').innerHTML=Object.entries(DOCS).map(([k,d])=>`<button type="button" data-m="${k}" aria-pressed="${k===modo}">${d[0]}</button>`).join('');
-$('#tabs').onclick=e=>{const k=e.target.dataset.m;if(!k)return;modo=k;if(k==='audiencia')$('#sec-aud').open=true;fijaEdicion(false);di('');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));render()};
+$('#tabs').onclick=e=>{const k=e.target.dataset.m;if(!k)return;modo=k;if(k==='audiencia')$('#sec-aud').open=true;if(k==='familia')$('#sec-fam').open=true;fijaEdicion(false);di('');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));render()};
 $('#aud-ver').onclick=()=>{$('#tabs [data-m=audiencia]').click();$('#salida').scrollIntoView()};
+$('#fam-ver').onclick=()=>{$('#tabs [data-m=familia]').click();$('#salida').scrollIntoView()};
 $('#add').onclick=()=>{const g=grado(),c=C[g][$('#cond').value],h={g,l:c[0],r:c[1],f:$('#frase').value,d:v('detalle'),c:v('cita')};if(!h.f&&!h.d){di('Describa el hecho en el campo de detalle.');$('#detalle').focus();return}hechos.push(h);$('#detalle').value=$('#cita').value='';pintaMedidas();render();di(editando?'Hecho añadido. Pulse «Descartar cambios y regenerar» para verlo.':'Hecho añadido al parte.')};
 $('#lista').onclick=e=>{const q=e.target.dataset.q;if(q!==undefined){hechos.splice(+q,1);pintaMedidas();render()}};
 $('#form').addEventListener('change',e=>{if(e.target.name==='g'){pintaCond();pintaMedidas()}if(e.target.id==='cond')pintaFrase();if(e.target.closest('#agra'))pintaMedidas();guarda();render()});
