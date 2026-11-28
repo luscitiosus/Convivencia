@@ -42,8 +42,8 @@ textarea{min-height:68px;resize:vertical}
 button,input[type=file]::file-selector-button{padding:9px 13px;border:1px solid #000;border-radius:4px;background:#fff;color:#000;font-weight:600;cursor:pointer}input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:8px}
 button.p,button[aria-pressed=true]{background:#000;color:#fff}
 /* En negro, los botones de cada página; en rojo, los de navegación */
-:is(#guia,#barra,#pie-paso) button,button:is(#b-empezar,#b-cerrar-como){border-color:var(--mg);color:var(--mg)}
-:is(#guia,#barra,#pie-paso) button.p,button#b-empezar{background:var(--mg);color:#fff}
+:is(#guia,#barra,#pie-paso,.nav-op) button,button:is(#b-empezar,#b-cerrar-como){border-color:var(--mg);color:var(--mg)}
+:is(#guia,#barra,#pie-paso,.nav-op) button.p,button#b-empezar{background:var(--mg);color:#fff}
 .botones{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
 #salida{position:sticky;top:8px}@media(max-width:900px){#salida{position:static}}
 #doc{background:#fff;border:1px solid var(--linea);box-shadow:0 3px 14px #17263a22;padding:26px;font-family:"Times New Roman",Tinos,"Liberation Serif",Times,serif;font-size:12pt;color:#000;max-height:68vh;overflow:auto;overflow-wrap:anywhere}
@@ -52,8 +52,9 @@ button.p,button[aria-pressed=true]{background:#000;color:#fff}
 .citas{margin:2px 0 8px}.art{margin:3px 0}.citas details.art{border:0!important;padding:0!important}.art>summary{font-size:.85rem!important;font-weight:600!important;margin:0!important;color:var(--mg);cursor:pointer;padding:4px 0;text-decoration:underline}.art blockquote{margin:2px 0 4px;padding:8px 10px;background:#f4f5f7;border-left:4px solid var(--mg);color:#17263a;font-size:.92rem;font-weight:400;line-height:1.5;max-height:55vh;overflow:auto}.art blockquote p{margin:0 0 6px;font-weight:400}.art blockquote b{font-weight:700}.art .fuente{font-size:.78rem;margin:0;font-weight:400}#doc-citas{margin:10px 0}
 #estado{font-weight:600;min-height:1.4em}
 body:not(.dir) .solo-dir{display:none!important}#sec-logo{margin-top:36px}
-#final button:disabled{opacity:.45}#final ul{overflow-wrap:anywhere}.listo,.queda{border:2px solid;border-radius:6px;padding:10px 12px;margin:10px 0;font-weight:600;color:#17263a}.listo{border-color:#1d6b38;background:#e7f4ea}.queda{border-color:#9a6200;background:#fff4d6}#final p,#final li{font-weight:400}#final b{font-weight:700}#final ul{padding-left:20px;margin:6px 0}#fin{width:100%;margin-top:14px}#add-ok:empty{margin:0}
+#datos-zip p{margin:0 0 4px}#datos-zip ul{margin:0;padding-left:20px}#final button:disabled{opacity:.45}#final ul{overflow-wrap:anywhere}.listo,.queda{border:2px solid;border-radius:6px;padding:10px 12px;margin:10px 0;font-weight:600;color:#17263a}.listo{border-color:#1d6b38;background:#e7f4ea}.queda{border-color:#9a6200;background:#fff4d6}#final p,#final li{font-weight:400}#final b{font-weight:700}#final ul{padding-left:20px;margin:6px 0}#fin{width:100%;margin-top:14px}#add-ok:empty{margin:0}
 .chip{display:flex;justify-content:space-between;gap:8px;align-items:start;border:1px solid var(--linea);border-left:6px solid var(--c);padding:8px;margin:6px 0;font-size:.9rem}
+.nav-op{margin-top:14px;padding-top:12px;border-top:1px solid var(--linea)}.nav-op button{flex:1;min-height:44px}
 #barra{position:fixed;right:12px;bottom:12px;z-index:6;display:flex;gap:6px}#barra button{box-shadow:0 3px 10px #0004}#b-pasos,#barra .ir,#pie-paso{display:none}#barra:not(.arriba) #b-inicio{display:none}
 @media screen and (max-width:900px){#barra{left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linea);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}#barra button{flex:1;min-height:44px;padding:8px 4px;box-shadow:none}#b-pasos,#barra .ir{display:block}#barra:not(.arriba) #b-inicio{display:block}footer{padding-bottom:80px}body.guiado #pie-paso{display:flex;gap:8px}#pie-paso button{flex:1;min-height:48px}#p-sig{flex:2}#pie-paso button:disabled{display:none}body:has(textarea:focus,input:not([type=checkbox]):not([type=radio]):not([type=file]):focus) #barra{display:none}#salida,#form{scroll-margin-top:8px}}
 button:disabled{opacity:.45;cursor:default}
@@ -87,7 +88,7 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <li><strong>Grave:</strong> aplica las medidas la dirección o, por delegación, la jefatura de estudios o el equipo de gestión de la convivencia (art. 45.1). Antes es obligatoria la audiencia, en un máximo de 3 días lectivos (art. 45.2).</li>
 <li><strong>Muy grave:</strong> conlleva procedimiento disciplinario. Antes de iniciarlo, la dirección puede aplicar determinadas medidas, con audiencia y con las demás garantías (art. 46.1). La vía alternativa tiene límites y exige aceptación voluntaria (art. 49.1). El acuerdo de inicio, si procede, se adopta en un máximo de 3 días lectivos desde que se conocen los hechos (art. 49.2).</li>
 </ul></li>
-<li><strong>Documentos.</strong> Use solo los apartados que correspondan: la comunicación a las familias, si va a hacerla; el expediente, solo en conductas muy graves; los plazos y días sin clase, que solo aparecen con el perfil de equipo directivo. Revise los nombres, lea el documento completo y atienda a los avisos. Después cópielo, imprímalo o descárguelo, fírmelo si procede y entréguelo por el cauce de su centro. Para descargar todos los documentos a la vez, pulse «Finalizar y descargar toda la documentación».</li>
+<li><strong>Documentos.</strong> Use solo los apartados que correspondan: la comunicación a las familias, si va a hacerla; el expediente, solo en conductas muy graves; los plazos y días sin clase, que solo aparecen con el perfil de equipo directivo. Revise los nombres, lea el documento completo y atienda a los avisos. Después cópielo, imprímalo o descárguelo, fírmelo si procede y entréguelo por el cauce de su centro. Para descargar todos los documentos a la vez, pulse «Finalizar y descargar toda la documentación». Sobre los datos: no envíe el ZIP completo a la familia, porque incluye documentos internos. El ZIP contiene datos del alumnado y no está cifrado: guárdelo solo donde lo autorice su centro y bórrelo de Descargas cuando ya no lo necesite. La descarga no envía ni registra nada.</li>
 <li><strong>Otras opciones (voluntarias).</strong> Puede guardar el caso cifrado, añadir normas del Plan de convivencia o poner un logo. No hace falta para completar el parte.</li>
 </ol>
 <div class="botones"><button type="button" id="b-cerrar-como">Cerrar la explicación y empezar</button></div>
@@ -293,7 +294,7 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <div class="botones"><button id="mailaviso">Abrir aviso sin datos personales</button><button id="mailtodo">Copiar documento y abrir correo</button></div>
 <p class="nota">El correo sale desde su propio programa y usted decide si lo envía. Para comunicar con las familias, la Consejería recomienda Pincel Ekade y la App del Alumnado y Familias. El correo ordinario no acredita por sí solo una notificación que exija constancia de recepción.</p>
 </section>
-<div id="cierre"><p class="nota">Genera y descarga en un solo archivo comprimido (ZIP), con un documento de Word por separado: parte, comunicación a la familia, acta de audiencia, pasos y plazos y hoja de comprobación. En conductas muy graves añade el borrador del expediente que tenga elegido.</p><button type="button" class="p" id="fin">Finalizar y descargar toda la documentación</button><div id="final" role="status"></div></div>
+<div id="cierre"><p class="nota">Genera y descarga en un solo archivo comprimido (ZIP), con un documento de Word por separado: parte, comunicación a la familia, acta de audiencia, pasos y plazos y hoja de comprobación. En conductas muy graves añade el borrador del expediente que tenga elegido.</p><div class="aviso rojo" id="datos-zip"><p><b>Sobre los datos de la descarga</b></p><ul><li><b>No envíe el ZIP completo a la familia:</b> incluye documentos internos del centro.</li><li>El ZIP contiene datos del alumnado y <b>no está cifrado</b>.</li><li>Guárdelo solo donde lo autorice su centro y bórrelo de Descargas cuando ya no lo necesite.</li><li>La descarga no envía ni registra nada.</li></ul></div><button type="button" class="p" id="fin">Finalizar y descargar toda la documentación</button><div id="final" role="status"></div></div>
 </div>
 </div>
 <nav id="pie-paso" class="noimp" aria-label="Cambiar de paso"><button type="button" id="p-ant">Anterior</button><button type="button" id="p-sig" class="p">Siguiente</button></nav>
@@ -932,14 +933,17 @@ let pasoAct=1,guiado=true;
   marca(el,el.matches('section')&&!el.id?1:t.startsWith('Datos del parte')?2:el.id==='sec-aud'||t.startsWith('Circunstancias')?3:t.startsWith('Medidas')?4:['sec-fam','sec-exp','sec-fechas','sec-rev'].includes(el.id)?5:6)});
  marca($('#salida'),5);$('#g-paso').innerHTML=PASOS.map((t,i)=>`<option value="${i+1}">${i+1} de ${PASOS.length}: ${t}</option>`).join('')})();
 function irPaso(n,mueve){pasoAct=Math.max(1,Math.min(PASOS.length,n));$('#g-paso').value=pasoAct;$('#g-ant').disabled=pasoAct===1;$('#g-sig').disabled=pasoAct===PASOS.length;
- $('#p-ant').disabled=pasoAct===1;$('#p-sig').disabled=pasoAct===PASOS.length;$('#p-sig').textContent=pasoAct<PASOS.length?`Siguiente: ${PASOS[pasoAct]}`:'Siguiente';
+ $('#p-ant').disabled=pasoAct===1;$('#p-sig').textContent=pasoAct<PASOS.length?`Siguiente: ${PASOS[pasoAct]}`:`Volver al paso 1: ${PASOS[0]}`;
  document.querySelectorAll('[data-paso]').forEach(e=>{const on=+e.dataset.paso===pasoAct;e.classList.toggle('activo',on);if(on&&guiado&&e.tagName==='DETAILS'&&pasoAct<5)e.open=true});if(mueve)$('#guia').scrollIntoView()}
 function ponGuiado(x){guiado=x;document.body.classList.toggle('guiado',x);$('#g-modo').textContent=x?'Ver toda la página':'Usar el recorrido por pasos';try{localStorage.setItem('pc169guiado',x?'1':'0')}catch(e){}irPaso(pasoAct)}
 $('#g-ant').onclick=()=>irPaso(pasoAct-1,true);$('#g-sig').onclick=()=>irPaso(pasoAct+1,true);$('#g-paso').onchange=()=>irPaso(+$('#g-paso').value,true);$('#g-modo').onclick=()=>ponGuiado(!guiado);
 const verDoc=m=>{if(m)$(`#tabs [data-m=${m}]`).click();irPaso(5);$('#salida').scrollIntoView()};
 $('#aud-ver').onclick=()=>verDoc('audiencia');$('#fam-ver').onclick=()=>verDoc('familia');$('#exp-ver').onclick=()=>verDoc('expediente');
 $('.ir').onclick=()=>verDoc();
-$('#p-ant').onclick=()=>irPaso(pasoAct-1,true);$('#p-sig').onclick=()=>irPaso(pasoAct+1,true);
+$('#p-ant').onclick=()=>irPaso(pasoAct-1,true);$('#p-sig').onclick=()=>irPaso(pasoAct<PASOS.length?pasoAct+1:1,true);
+/* Cada opción voluntaria lleva sus propios botones de navegación */
+for(const d of document.querySelectorAll('#sec-caso,#sec-plan,#sec-logo')){d.insertAdjacentHTML('beforeend','<div class="botones nav-op noimp"><button type="button" data-ir="cerrar">Cerrar esta opción</button><button type="button" class="p" data-ir="docs">Volver a los documentos</button></div>');
+ d.querySelector('.nav-op').onclick=e=>{const k=e.target.dataset.ir;if(k==='cerrar'){d.open=false;d.scrollIntoView({block:'nearest'})}else if(k==='docs')verDoc()}}
 const aPasos=()=>(getComputedStyle($('#guia')).display==='none'?$('main'):$('#guia')).scrollIntoView();
 $('#b-inicio').onclick=()=>window.scrollTo(0,0);$('#b-pasos').onclick=aPasos;
 $('#b-empezar').onclick=()=>{irPaso(1);aPasos()};$('#b-cerrar-como').onclick=()=>{$('#como').open=false;irPaso(1);aPasos()};
