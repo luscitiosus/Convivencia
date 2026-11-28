@@ -39,8 +39,11 @@ textarea{min-height:68px;resize:vertical}
 .grados label:has(:focus-visible){outline:3px solid var(--sello)}
 .aviso{background:var(--aviso);border-left:5px solid var(--grave);padding:8px 10px;margin:8px 0;font-size:.9rem}
 .aviso.rojo{background:#fbe9ea;border-color:var(--mg)}
-button,input[type=file]::file-selector-button{padding:9px 13px;border:1px solid var(--mg);border-radius:4px;background:#fff;color:var(--mg);font-weight:600;cursor:pointer}input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:8px}
-button.p,button[aria-pressed=true]{background:var(--mg);color:#fff}
+button,input[type=file]::file-selector-button{padding:9px 13px;border:1px solid #000;border-radius:4px;background:#fff;color:#000;font-weight:600;cursor:pointer}input[type=file]::file-selector-button{font:inherit;font-weight:600;margin-right:8px}
+button.p,button[aria-pressed=true]{background:#000;color:#fff}
+/* En negro, los botones de cada página; en rojo, los de navegación */
+:is(#guia,#barra,#pie-paso) button,button:is(#b-empezar,#b-cerrar-como){border-color:var(--mg);color:var(--mg)}
+:is(#guia,#barra,#pie-paso) button.p,button#b-empezar{background:var(--mg);color:#fff}
 .botones{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
 #salida{position:sticky;top:8px}@media(max-width:900px){#salida{position:static}}
 #doc{background:#fff;border:1px solid var(--linea);box-shadow:0 3px 14px #17263a22;padding:26px;font-family:"Times New Roman",Tinos,"Liberation Serif",Times,serif;font-size:12pt;color:#000;max-height:68vh;overflow:auto;overflow-wrap:anywhere}
