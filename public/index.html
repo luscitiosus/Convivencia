@@ -39,11 +39,13 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 #salida{position:sticky;top:8px}@media(max-width:900px){#salida{position:static}}
 #doc{background:#fff;border:1px solid var(--linea);box-shadow:0 3px 14px #17263a22;padding:26px;font-family:"Times New Roman",Tinos,"Liberation Serif",Times,serif;font-size:12pt;color:#000;max-height:68vh;overflow:auto;overflow-wrap:anywhere}
 #doc h3{text-align:center;font-size:12pt;margin:0 0 14px}#doc h4{margin:15px 0 5px;font-size:12pt}#doc p{margin:5px 0}#doc ul{margin:4px 0;padding-left:20px}
-.firmas{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}.firmas div{min-height:70px}.hoja{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12pt;overflow-wrap:break-word;hyphens:auto}.hoja th,.hoja td{border:1px solid #000;padding:4px;text-align:left;vertical-align:top}.hoja thead{display:table-header-group}.hoja tr{break-inside:avoid}.hoja tr>:nth-child(2){white-space:nowrap;hyphens:manual}
+.firmas{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}.firmas div{min-height:70px}.hoja{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12pt;overflow-wrap:break-word;hyphens:auto}.hoja th,.hoja td{border:1px solid #000;padding:4px;text-align:left;vertical-align:top}.hoja thead{display:table-header-group}.hoja tr{break-inside:avoid}.hoja:not(.plz) tr>:nth-child(2){white-space:nowrap;hyphens:manual}
 #estado{font-weight:600;min-height:1.4em}
 .chip{display:flex;justify-content:space-between;gap:8px;align-items:start;border:1px solid var(--linea);border-left:6px solid var(--c);padding:8px;margin:6px 0;font-size:.9rem}
 .ir{display:none}@media(max-width:900px){.ir{display:block;position:fixed;right:12px;bottom:12px;background:var(--sello);color:#fff;padding:11px 15px;border-radius:24px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px #0005}footer{padding-bottom:80px}}
-@media print{.ir{display:none!important}body{background:#fff;font-size:11pt}header,footer,#form,.noimp{display:none!important}main{display:block;padding:0;max-width:none}#salida{position:static}#doc{border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}@page{margin:18mm}}
+@media print{.ir{display:none!important}#salida{display:block!important}body{background:#fff;font-size:11pt}header,footer,#form,.noimp{display:none!important}main{display:block;padding:0;max-width:none}#salida{position:static}#doc{border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}@page{margin:18mm}}
+#guia{display:none}.rec::after{content:" ★"}#revision{margin:10px 0}#revision ul{margin:4px 0;padding-left:20px}
+@media screen and (max-width:900px){#guia{display:block;position:sticky;top:0;z-index:5;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:8px;margin-bottom:10px}#guia-nav{display:flex;flex-wrap:wrap;gap:6px}#guia-nav select{order:-1;flex:1 0 100%;min-width:0}#guia-nav button{flex:1}#g-modo{margin-top:6px;width:100%}body:not(.guiado) #guia-nav{display:none}body.guiado [data-paso]:not(.activo){display:none!important}}
 .explica{margin:.4rem 0 .6rem;font-size:.9rem;line-height:1.45}.explica small{display:block;opacity:.75;margin-top:.2rem}
 .decreto{margin:.5rem 0}.decreto figcaption{font-size:.85rem;font-weight:600}.decreto blockquote{margin:.25rem 0 0;font-size:.95rem;line-height:1.5}
 ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
@@ -53,15 +55,21 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <header>
 <h1>Aplicación para gestión de la convivencia</h1>
 <p>Centros públicos de Canarias. Decreto 169/2026, de 30 de octubre (BOC n.º 223, de 9 de noviembre), en vigor desde el 29 de noviembre de 2026. Ley 8/2026, de 30 de octubre, de reconocimiento de la autoridad y apoyo al profesorado (BOC n.º 227, de 12 de noviembre), en vigor desde el 13 de noviembre. Herramienta no oficial: revise cada texto antes de firmarlo.</p>
-<p>Los datos del parte no se guardan ni se envían a ningún servidor: se borran al cerrar o recargar la página.</p>
+<p>Los datos del parte no se envían a ningún servidor y se borran al cerrar o recargar la página. Solo se conservan en un archivo si usted lo descarga.</p>
 </header>
 <section id="instr" class="noimp" aria-labelledby="instr-t">
 <h2 id="instr-t">Instrucciones según su perfil</h2>
+<label for="perfil">Su perfil (abre sus instrucciones y destaca con ★ sus documentos)</label>
+<select id="perfil"><option value="">Sin elegir</option><option value="doc">Docente</option><option value="tut">Tutor o tutora</option><option value="dir">Equipo directivo</option></select>
 <details><summary>Si es usted docente</summary><ul><li>Oiga al alumno o alumna antes de adoptar medidas (art. 40.9).</li><li>Elija gravedad y conducta, escriba solo hechos concretos, pulse «Añadir este hecho al parte» y complete «Datos del parte». Indique si presenció los hechos o se los contaron.</li><li><strong>Leve:</strong> aplique la medida e informe a la tutoría y, si es menor, a la familia, antes o después (art. 44.1). Regístrela (art. 44.3). Algunas medidas exigen autorización o aceptación.</li><li><strong>Grave o muy grave:</strong> comuníquelo a la dirección el mismo día, en horario lectivo (art. 40.3).</li><li>Revise el texto antes de copiarlo, imprimirlo o firmarlo.</li></ul></details>
 <details><summary>Si es usted tutor o tutora</summary><ul><li>Deben informarle de las faltas leves y de sus medidas (art. 44.1) y de las medidas en las graves (art. 45.1). En las muy graves, de las que se apliquen antes del expediente (art. 46.1).</li><li><strong>Leves:</strong> siga la eficacia de las medidas e informe periódicamente a la familia si es menor (art. 44.3). Si no se corrige la conducta ni se repara el daño, la gestión pasa al equipo de gestión de la convivencia (art. 44.2).</li><li><strong>Seguimiento:</strong> si la medida no suspende la asistencia, o la suspende hasta 5 días lectivos, hágalo con comunicación con la familia y valoración periódica del progreso (art. 42.1). Si supera 5 días, se exige un plan con al menos una entrevista presencial semanal; la dirección nombra responsable, preferentemente a la tutoría (art. 42.2).</li><li>Use «Familias: redactar la comunicación». Si presenció los hechos, siga también las instrucciones para docentes.</li></ul></details>
-<details><summary>Si forma parte del equipo directivo</summary><ul><li><strong>Grave:</strong> aplica las medidas la dirección o, por delegación, la jefatura de estudios o el equipo de gestión de la convivencia. Se informa a la tutoría y, si es menor, a la familia (art. 45.1). Antes, audiencia en un máximo de 3 días lectivos; las medidas quedan por escrito y, si es menor, se notifican a la familia (art. 45.2).</li><li><strong>Muy grave:</strong> conlleva procedimiento disciplinario; antes de iniciarlo, la dirección puede aplicar medidas con las garantías del art. 46.1. Revise límites y plazos de la incoación (art. 49).</li><li>Si puede haber infracción penal, la dirección lo comunica al Ministerio Fiscal (art. 40.4). Ante posible acoso o violencia de género o sexual, aplique los protocolos (arts. 52 y 53).</li><li>Apóyese en «Pasos y plazos» y «Hoja de comprobación». La app no redacta los documentos del expediente disciplinario.</li></ul></details>
+<details><summary>Si forma parte del equipo directivo</summary><ul><li><strong>Grave:</strong> aplica las medidas la dirección o, por delegación, la jefatura de estudios o el equipo de gestión de la convivencia. Se informa a la tutoría y, si es menor, a la familia (art. 45.1). Antes, audiencia en un máximo de 3 días lectivos; las medidas quedan por escrito y, si es menor, se notifican a la familia (art. 45.2).</li><li><strong>Muy grave:</strong> conlleva procedimiento disciplinario; antes de iniciarlo, la dirección puede aplicar medidas con las garantías del art. 46.1. Revise límites y plazos de la incoación (art. 49).</li><li>Si puede haber infracción penal, la dirección lo comunica al Ministerio Fiscal (art. 40.4). Ante posible acoso o violencia de género o sexual, aplique los protocolos (arts. 52 y 53).</li><li>Apóyese en «Pasos y plazos», «Hoja de comprobación» y «Expediente». Los documentos del expediente son borradores sin revisión jurídica.</li></ul></details>
 </section>
 <main>
+<nav id="guia" class="noimp" aria-label="Recorrido por pasos">
+<div id="guia-nav"><button type="button" id="g-ant">Anterior</button><select id="g-paso" aria-label="Paso del recorrido"></select><button type="button" id="g-sig" class="p">Siguiente</button></div>
+<button type="button" id="g-modo"></button>
+</nav>
 <div id="form">
 <section>
 <h2>Gravedad y conducta</h2>
@@ -162,6 +170,56 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <details class="bloque" open><summary>Medidas (arts. 44 a 46)</summary><div id="medidas"></div>
 <label for="obs">Duración, condiciones u otras medidas del Plan de convivencia</label><textarea id="obs"></textarea></details>
 
+<details class="bloque" id="sec-exp"><summary>Expediente disciplinario: borradores (arts. 49 a 51)</summary>
+<p class="aviso rojo">Para la dirección y la persona instructora, solo en conductas muy graves. Son borradores sin revisión jurídica: no los firme ni notifique sin revisarlos.</p>
+<label for="exp-doc">Documento</label>
+<select id="exp-doc"><option value="inc">Acuerdo de incoación</option><option value="notinc">Notificación de la incoación</option><option value="alt">Vía alternativa previa al expediente</option><option value="prop">Propuesta de resolución</option><option value="res">Resolución</option></select>
+<p class="nota">Indique los hechos con redacción propia. La versión recogida en la audiencia no se copia sola. Las medidas del art. 46 se marcan en «Medidas».</p>
+<div data-doc="inc notinc prop res"><label for="exp-instructor">Persona instructora</label><input id="exp-instructor"></div>
+<label for="exp-director">Titular de la dirección</label><input id="exp-director">
+<div data-doc="inc notinc alt prop"><label for="exp-hechos">Hechos (imputados o descritos)</label><textarea id="exp-hechos" rows="5"></textarea><div class="botones"><button type="button" id="exp-traer">Traer los hechos del parte</button></div></div>
+<div data-doc="inc"><label for="exp-caut">Medidas provisionales (arts. 49.3.e y 50): motivación, o indicación de que no se acuerdan</label><textarea id="exp-caut" rows="4" placeholder=""></textarea></div>
+<div data-doc="prop"><label for="exp-aleg">Alegaciones y testimonios</label><textarea id="exp-aleg" rows="4" placeholder=""></textarea></div>
+<div data-doc="prop"><label for="exp-valor">Valoración de la responsabilidad</label><textarea id="exp-valor" rows="4" placeholder=""></textarea></div>
+<div data-doc="res"><label for="exp-probados">Hechos probados</label><textarea id="exp-probados" rows="4" placeholder=""></textarea></div>
+<div data-doc="alt res"><label for="exp-motivo">Motivación</label><textarea id="exp-motivo" rows="4" placeholder="En la vía alternativa: por qué lo justifica el interés educativo"></textarea></div>
+<div data-doc="res"><label for="exp-sentido">Sentido de la resolución</label><select id="exp-sentido"><option value="">Sin decidir</option><option value="med">Aplicar medida</option><option value="sob">Sobreseimiento</option></select></div>
+<div class="botones"><button type="button" id="exp-ver">Ver el borrador</button></div>
+</details>
+
+<details class="bloque" id="sec-fechas"><summary>Fechas para calcular plazos</summary>
+<p class="nota">Rellene las que ya conozca. El resultado aparece al final de «Pasos y plazos».</p>
+<label for="pl-adop">Adopción de las medidas</label><input type="date" id="pl-adop">
+<label for="pl-incoa">Acuerdo de incoación (muy grave)</label><input type="date" id="pl-incoa">
+<label for="pl-notinc">Notificación de la incoación</label><input type="date" id="pl-notinc">
+<label for="pl-instr">Recepción del nombramiento por quien instruye</label><input type="date" id="pl-instr">
+<label for="pl-notprop">Notificación de la propuesta de resolución</label><input type="date" id="pl-notprop">
+<label for="pl-notres">Notificación de la resolución</label><input type="date" id="pl-notres">
+</details>
+
+<details class="bloque" id="sec-caso"><summary>Guardar o retomar un caso (archivo cifrado)</summary>
+<p class="nota">Guarda en un archivo, cifrado con su contraseña, lo escrito en el formulario, los hechos añadidos y el Plan de convivencia. El caso no se guarda en el navegador ni se envía a ningún servidor. No guarda los cambios hechos con «Editar texto» ni el destinatario del correo.</p>
+<p class="nota"><strong>Si olvida la contraseña, el caso no se puede recuperar.</strong> El archivo contiene datos del alumnado: consérvelo solo donde lo autorice su centro y bórrelo cuando ya no sea necesario. No envíe la contraseña junto con el archivo.</p>
+<label for="caso-pass">Contraseña (mínimo 12 caracteres)</label><input type="password" id="caso-pass" autocomplete="off">
+<label for="caso-pass2">Repítala (solo para guardar)</label><input type="password" id="caso-pass2" autocomplete="off">
+<div class="botones"><button type="button" id="caso-guardar">Guardar caso cifrado</button></div>
+<label for="caso-abrir">Abrir un caso guardado (escriba antes la contraseña). Sustituye lo que haya en pantalla.</label><input type="file" id="caso-abrir" accept=".convcaso,application/json">
+<p class="nota" id="caso-estado" role="status"></p>
+</details>
+
+<details class="bloque" id="sec-plan"><summary>Plan de convivencia del centro</summary>
+<p class="nota">Añada las conductas y medidas propias de su centro, copiadas de su Plan de convivencia. La app no las comprueba. No escriba datos de personas. Se recuerdan en este navegador, si este lo permite.</p>
+<div class="fila"><div><label for="plan-k">Qué añade</label><select id="plan-k"><option value="c">Una conducta</option><option value="m">Una medida</option></select></div><div><label for="plan-g">Gravedad</label><select id="plan-g"><option value="L">Leve</option><option value="G">Grave</option><option value="M">Muy grave</option></select></div></div>
+<label for="plan-t">Texto, tal como figura en el Plan</label><textarea id="plan-t" maxlength="1000"></textarea>
+<label for="plan-ref">Apartado del Plan</label><input id="plan-ref" maxlength="100" placeholder="Ejemplo: apartado 5.2">
+<label class="chk" id="plan-autbox" hidden><input type="checkbox" id="plan-aut">La medida requiere autorización o aceptación</label>
+<div class="botones"><button type="button" id="plan-add">Añadir al Plan</button></div>
+<div id="plan-lista"></div>
+<p class="nota">Para compartirlo con el claustro, guarde el Plan en un archivo y que cada persona lo cargue.</p>
+<div class="botones"><button type="button" id="plan-exp">Guardar archivo del Plan</button></div>
+<label for="plan-imp">Cargar un archivo del Plan</label><input type="file" id="plan-imp" accept=".json,application/json">
+</details>
+
 <details class="bloque"><summary>Logo y ajustes</summary>
 <p class="nota">Dos opciones que no cambian los hechos del parte: el logo de los documentos y los días que se descuentan en un plazo. Ambas son voluntarias.</p>
 <h2 style="margin-top:12px">Logo de los documentos</h2>
@@ -174,7 +232,7 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <div class="botones"><button type="button" id="quitalogo" hidden>Quitar logo</button></div>
 <h2 style="margin-top:12px">Días no lectivos</h2>
 <label for="festivos">Fechas sin clase, separadas por comas (año-mes-día)</label><input id="festivos" data-k placeholder="Ejemplo: 2026-12-07, 2026-12-08">
-<p class="nota">En «Pasos y plazos», con una conducta muy grave, la aplicación calcula la fecha límite de 3 días lectivos para acordar la incoación (art. 49.2). Ya descuenta sábados y domingos, pero no conoce festivos ni vacaciones: escriba cada día, uno por uno. No calcula los demás plazos. Confirme el resultado con el calendario escolar de su centro.</p>
+<p class="nota">El calendario de «Pasos y plazos» calcula fechas límite en días lectivos. Ya descuenta sábados y domingos, pero no conoce festivos ni vacaciones: escriba cada día, uno por uno. Confirme el resultado con el calendario escolar de su centro.</p>
 <p class="nota">Estas fechas solo se recuerdan si marca «Recordar centro y docente en este dispositivo», en «Datos del parte».</p>
 </details>
 </div>
@@ -184,6 +242,7 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <div id="alertas" class="noimp"></div>
 <article id="doc" aria-label="Vista previa del documento"></article>
 <div class="noimp">
+<div id="revision" class="noimp" aria-live="polite"></div>
 <div class="botones">
 <button class="p" id="copiar">Copiar texto</button><button id="imprimir">Imprimir o guardar PDF</button><button id="descargar">Descargar para Word</button><button id="editar" aria-pressed="false">Editar texto</button><button id="borrar">Borrar parte</button>
 </div>
@@ -354,13 +413,13 @@ const marcados=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i
 function chk(id,val,txt){return `<label class="chk"><input type="checkbox" value="${esc(val)}" id="${id}"><span>${esc(txt)}</span></label>`}
 $('#aten').innerHTML=ATEN.map((t,i)=>chk('at'+i,t,t)).join('');
 $('#agra').innerHTML=AGRA.map((t,i)=>chk('ag'+i,t,t)).join('');
-function pintaCond(){const g=grado();$('#cond').innerHTML=C[g].map((c,i)=>`<option value="${i}">${c[0]}) ${esc(c[1])}</option>`).join('');pintaFrase()}
-function pintaFrase(){const c=C[grado()][$('#cond').value];$('#literal').textContent=TEXTO[grado()][$('#cond').value];$('#cita-art').textContent=`Art. ${ART[grado()]}.1.${c[0]} del Decreto 169/2026, texto literal:`;$('#explica').textContent=EXPLICA[grado()][$('#cond').value];$('#frase').innerHTML=c[2].map(f=>`<option>${esc(f)}</option>`).join('')+'<option value="">Otro: lo describo en el detalle</option>'}
+function pintaCond(){const g=grado();$('#cond').innerHTML=C[g].map((c,i)=>`<option value="${i}">${c[0]==='plan'?'Plan:':c[0]+')'} ${esc(c[1])}</option>`).join('');pintaFrase()}
+function pintaFrase(){const c=C[grado()][$('#cond').value];const pl=c[0]==='plan';$('#literal').textContent=pl?c[1]:TEXTO[grado()][$('#cond').value];$('#cita-art').textContent=pl?`Plan de convivencia del centro${c[3]?', '+c[3]:''} (texto añadido por el usuario):`:`Art. ${ART[grado()]}.1.${c[0]} del Decreto 169/2026, texto literal:`;$('#explica').parentElement.hidden=pl;$('#explica').textContent=pl?'':EXPLICA[grado()][$('#cond').value];$('#frase').innerHTML=c[2].map(f=>`<option>${esc(f)}</option>`).join('')+'<option value="">Otro: lo describo en el detalle</option>'}
 function pintaMedidas(){
  const g=maxG(),prev=marcados('medidas'),agr=marcados('agra').length>0,sinAlt=tiene(['e','f','g','h']);
  const intro={L:'Las aplica el profesorado que observa la conducta (art. 44.1).',G:'Las aplica la dirección o, por delegación, jefatura de estudios o el equipo de gestión de la convivencia. El profesorado las propone.',M:'Exigen procedimiento disciplinario. Las letras a) a c) son una vía previa de la dirección, con aceptación voluntaria y motivación (arts. 46.1 y 49.1).'}[g];
  $('#medidas').innerHTML=`<p class="nota">${intro}</p>`+M[g].map(m=>{const off=(m[2]==='agr'&&!agr)||(m[2]==='alt'&&sinAlt);const extra=m[2]==='agr'?' (requiere agravantes y oír al equipo de gestión)':m[2]==='aut'?' (si es menor, requiere autorización de sus representantes; si es mayor, su aceptación)':m[2]==='exp'?' (solo mediante procedimiento disciplinario)':m[2]==='alt'&&sinAlt?' (excluida: art. 39.1 e, f, g o h)':'';
- return `<label class="chk${off?' off':''}"><input type="checkbox" value="${m[0]}" ${off?'disabled':prev.includes(m[0])?'checked':''}><span>${esc(m[1][0].toUpperCase()+m[1].slice(1))}. Art. ${m[0]}${extra}</span></label>`}).join('');
+ return `<label class="chk${off?' off':''}"><input type="checkbox" value="${esc(m[0])}" ${off?'disabled':prev.includes(m[0])?'checked':''}><span>${esc(m[1][0].toUpperCase()+m[1].slice(1))}. ${esc(may(refM(m)))}${extra}</span></label>`}).join('');
 }
 function fES(s){if(!s)return '[fecha]';const [a,m,d]=s.split('-');return `${d}/${m}/${a}`}
 function masLectivos(s,n){if(!s)return null;const fest=v('festivos').split(/[,; ]+/),d=new Date(s+'T12:00:00Z');let k=0,tope=0;while(k<n&&tope++<200){d.setUTCDate(d.getUTCDate()+1);const iso=d.toISOString().slice(0,10),w=d.getUTCDay();if(w&&w<6&&!fest.includes(iso))k++}return fES(d.toISOString().slice(0,10))}
@@ -375,8 +434,12 @@ function relato(privado){
  if(v('testigos')&&!privado)h+=`<p>Testigos: ${esc(v('testigos'))}.</p>`;
  return h;
 }
-const encuadre=()=>hechos.length?'<ul>'+hechos.map(x=>`<li>Art. ${ART[x.g]}.1.${x.l} del Decreto 169/2026 (conducta ${NOM[x.g]}): «${esc(TEXTO[x.g][C[x.g].findIndex(c=>c[0]===x.l)])}»</li>`).join('')+'</ul>':'<p>[Sin hechos.]</p>';
-function listaMed(){const ids=marcados('medidas'),all=[...M.L,...M.G,...M.M];let h=ids.length?'<ul>'+ids.map(i=>{const m=all.find(x=>x[0]===i);return `<li>${esc(m[1][0].toUpperCase()+m[1].slice(1))} (art. ${i}${m[2]==='aut'?'; condicionada a la autorización o aceptación exigida':''}).</li>`}).join('')+'</ul>':'<p>Pendientes de determinar.</p>';if(v('obs'))h+=`<p>${nl(v('obs'))}</p>`;return h}
+const refH=x=>x.l==='plan'?`art. ${ART[x.g]}.2 y Plan de convivencia${x.ref?', '+x.ref:''}`:`art. ${ART[x.g]}.1.${x.l}`;
+const may=t=>t[0].toUpperCase()+t.slice(1);
+const refM=m=>m[0].startsWith('plan')?`Plan de convivencia${m[3]?', '+m[3]:''}`:`art. ${m[0]}`;
+const todasM=()=>[...M.L,...M.G,...M.M];
+const encuadre=()=>hechos.length?'<ul>'+hechos.map(x=>`<li>${esc(may(refH(x)))} del Decreto 169/2026 (conducta ${NOM[x.g]}): «${esc(x.l==='plan'?x.r:TEXTO[x.g][C[x.g].findIndex(c=>c[0]===x.l)])}»</li>`).join('').replace(/Plan de convivencia([^«<]*?) del Decreto 169\/2026/g,'Plan de convivencia$1, en relación con el Decreto 169/2026')+'</ul>':'<p>[Sin hechos.]</p>';
+function listaMed(){const ids=marcados('medidas'),all=todasM();let h=ids.length?'<ul>'+ids.map(i=>{const m=all.find(x=>x[0]===i);return `<li>${esc(may(m[1]))} (${esc(refM(m))}${m[2]==='aut'?'; condicionada a la autorización o aceptación exigida':''}).</li>`}).join('')+'</ul>':'<p>Pendientes de determinar.</p>';if(v('obs'))h+=`<p>${nl(v('obs'))}</p>`;return h}
 const firmas=(a,b)=>`<div class="firmas"><div>${a}<br><br><br>Fdo.:</div><div>${b}<br><br><br>Fdo.:</div></div>`;
 const cab=t=>`<h3>${t}</h3><p><b>Centro:</b> ${esc(v('centro')||'[centro]')}</p><p><b>${v('genero')==='a'?'Alumna':'Alumno'}:</b> ${esc(nombre().replace(/\.$/,''))}. <b>Grupo:</b> ${esc(v('grupo')||'[grupo]')}.</p>`;
 const hoy=()=>new Date().toLocaleDateString('es-ES',{timeZone:'Atlantic/Canary'});
@@ -400,7 +463,7 @@ function docFamilia(){
  const titulo={info:menor?'Comunicación a la familia o representantes legales':'Comunicación al alumnado',cita:menor?'Citación a la familia o representantes legales':'Citación al alumnado',med:'Comunicación de medidas adoptadas'}[t];
  let h=cab(titulo);
  if(v('fam-dest'))h+=`<p><b>A la atención de:</b> ${esc(v('fam-dest'))}</p>`;
- h+=`<p>${menor?'Estimada familia:':ella?'Estimada alumna:':'Estimado alumno:'}</p><p>${menor?'Se les informa':'Se le informa'} de la incidencia de convivencia registrada con fecha ${fES(v('fecha'))}.</p><h4>Hechos</h4>${relatoPrivado()}<h4>Encuadre provisional</h4><p>Conducta de carácter ${NOM[g]} (${hechos.map(x=>`art. ${ART[x.g]}.1.${x.l}`).join(', ')||'pendiente'} del Decreto 169/2026).</p>`;
+ h+=`<p>${menor?'Estimada familia:':ella?'Estimada alumna:':'Estimado alumno:'}</p><p>${menor?'Se les informa':'Se le informa'} de la incidencia de convivencia registrada con fecha ${fES(v('fecha'))}.</p><h4>Hechos</h4>${relatoPrivado()}<h4>Encuadre provisional</h4><p>Conducta de carácter ${NOM[g]} (${esc(hechos.map(refH).join('; '))||'pendiente'}; Decreto 169/2026).</p>`;
  if(t==='med')h+=`<h4>Medidas adoptadas</h4>${listaMed()}<p><b>Las adopta:</b> ${esc(v('fam-adopta')||raya)}</p><p><b>Aplicación:</b> ${esc(v('fam-aplica')||raya)}</p>`;
  else h+=`<h4>${g!=='L'?'Medidas propuestas o previstas, aún no notificadas como definitivas':t==='cita'?'Medidas previstas o aplicadas':'Medidas'}</h4>${listaMed()}`;
  const oida=(v('oido')==='si'||v('oido')==='no')&&(!menor||v('aud-quien')!=='alu');
@@ -411,8 +474,8 @@ function docFamilia(){
  if(col.length)h+=`<h4>Colaboración que se solicita</h4><ul>${col.map(c=>`<li>${esc(c[0].toUpperCase()+c.slice(1))}.</li>`).join('')}</ul>`;
  if(v('fam-texto'))h+=`<p>${nl(v('fam-texto'))}</p>`;
  h+=`<p>${v('fam-contacto')?'Para responder o pedir aclaraciones: '+esc(v('fam-contacto').replace(/\.$/,''))+'.':(menor?'Pueden':'Puede')+' pedir aclaraciones a la tutoría o a la dirección del centro.'}</p><p>Atentamente.</p><p>Fecha: ${hoy()}.</p>`+firmas(esc(v('docente')||'Centro educativo'),'Recibí (la firma acredita la recepción, no la conformidad)');
- const aut=marcados('medidas').filter(i=>[...M.L,...M.G,...M.M].some(m=>m[0]===i&&m[2]==='aut'));
- if(menor&&aut.length)h+=`<h4>Autorización de los representantes legales</h4><p>Sobre ${aut.length>1?'las medidas':'la medida'} del art. ${aut.join(' y del art. ')}:</p><p>☐ Autorizo &nbsp; ☐ No autorizo</p><p>Nombre: ${raya}</p><p>Fecha y firma: ${raya}</p>`;
+ const aut=marcados('medidas').map(i=>todasM().find(m=>m[0]===i)).filter(m=>m&&m[2]==='aut');
+ if(menor&&aut.length)h+=`<h4>Autorización de los representantes legales</h4><p>Sobre ${aut.length>1?'las medidas':'la medida'} (${esc(aut.map(refM).join(' y '))}):</p><p>☐ Autorizo &nbsp; ☐ No autorizo</p><p>Nombre: ${raya}</p><p>Fecha y firma: ${raya}</p>`;
  return h;
 }
 const relatoPrivado=()=>relato(true);
@@ -457,12 +520,68 @@ function pasos(){
  if($('#neae').checked)p.push('Aplicar ajustes razonables; si hay alteraciones de emociones y conducta, comprobar primero que se cumplió el PEP (arts. 40.8.b y 47.5).');
  return p;
 }
-const docPasos=()=>`<h3>Guía interna de actuaciones</h3><p>No entregar a las familias.</p><ul>${pasos().map(x=>`<li>☐ ${esc(x)}</li>`).join('')}</ul>`;
+function masMes(s){if(!s)return null;const [a,m,d]=s.split('-').map(Number),ult=new Date(Date.UTC(a,m+1,0)).getUTCDate();return new Date(Date.UTC(a,m,Math.min(d,ult))).toISOString().slice(0,10)}
+function plazos(){
+ const g=maxG(),k=v('conocido')||v('fecha'),f=[];
+ const fila=(t,base,calc,falta,nota='')=>f.push([t,base?calc(base):'Indique '+falta+'.',nota]);
+ if(g!=='L')fila('Comunicar a la dirección (art. 40.3)',k,fES,'la fecha en que se conocen','El mismo día, en horario lectivo.');
+ if(g==='G')fila('Audiencia previa, máximo 3 días lectivos (art. 45.2)',k,x=>masLectivos(x,3),'la fecha en que se conocen','El Decreto no precisa desde cuándo se cuenta. Fecha prudente, contada desde el conocimiento: confírmela.');
+ if(g==='M'){
+  fila('Acordar la incoación, máximo 3 días lectivos (art. 49.2)',k,x=>masLectivos(x,3),'la fecha en que se conocen','La mediación aceptada interrumpe el plazo (art. 48.2).');
+  fila('Alegaciones a la incoación, 5 días lectivos (art. 49.4)',v('pl-notinc'),x=>masLectivos(x,5),'la fecha de notificación de la incoación');
+  fila('Actuaciones de instrucción, máximo 10 días lectivos (art. 49.5)',v('pl-instr'),x=>masLectivos(x,10),'cuándo recibe el nombramiento la persona instructora');
+  fila('Audiencia sobre la propuesta, 3 días lectivos (art. 49.6)',v('pl-notprop'),x=>masLectivos(x,3),'la fecha de notificación de la propuesta');
+  fila('Resolver y notificar, máximo un mes desde la incoación (art. 49.8)',v('pl-incoa'),x=>fES(masMes(x)),'la fecha de incoación','Si no se cumple, caduca. La propuesta de conciliación suspende plazos (art. 51.5). Confirme el cómputo del mes.');
+  fila('Recurso de alzada, un mes desde el día siguiente a la notificación (art. 49.8.e)',v('pl-notres'),x=>fES(masMes(x)),'la fecha de notificación de la resolución','Vencimiento orientativo: confirme el cómputo, sobre todo si cae en día inhábil.');
+ }
+ fila('Aplicar las medidas, máximo 3 días lectivos (art. 43.1)',v('pl-adop'),x=>masLectivos(x,3),'la fecha de adopción de las medidas','Confirme el encaje con la firmeza (art. 49.9).');
+ return f;
+}
+const tablaPlazos=()=>`<h4>Calendario de plazos (orientativo)</h4><table class="hoja plz" width="100%" border="1" cellspacing="0" cellpadding="4"><thead><tr><th width="62%">Actuación</th><th width="38%">Fecha límite y notas</th></tr></thead><tbody>${plazos().map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b>${r[2]?'<br>'+esc(r[2]):''}</td></tr>`).join('')}</tbody></table><p>Los días lectivos descuentan sábados, domingos y las fechas anotadas en «Días no lectivos»; sin ellas, el resultado puede ser erróneo. La prescripción no se calcula (art. 43).</p>`;
+const docPasos=()=>`<h3>Guía interna de actuaciones</h3><p>No entregar a las familias.</p><ul>${pasos().map(x=>`<li>☐ ${esc(x)}</li>`).join('')}</ul>`+tablaPlazos();
 function docHoja(){
- const raya='______________________________',g=maxG(),letras=hechos.map(x=>`art. ${ART[x.g]}.1.${x.l}`).join(', ');
+ const raya='______________________________',g=maxG(),letras=esc(hechos.map(refH).join('; '));
  return cab('Hoja de comprobación de actuaciones')+`<p><b>Documento interno y confidencial. No entregar a las familias.</b></p><p><b>Fecha de los hechos:</b> ${v('fecha')?fES(v('fecha')):raya}. <b>Conocidos:</b> ${v('conocido')||v('fecha')?fES(v('conocido')||v('fecha')):raya}.</p><p><b>Conducta:</b> ${letras?NOM[g]+' ('+letras+')':raya}. <b>${MENOR()?'Menor de edad':'Mayor de edad'}.</b></p><p>Marque «Sí» si está hecha o «N/P» si no procede. Si deja las dos en blanco, la actuación sigue pendiente. En las notas, indique quién la realizó.</p><table class="hoja" width="100%" border="1" cellspacing="0" cellpadding="4"><thead><tr><th width="58%">Actuación</th><th width="18%">Hecho</th><th width="24%">Fecha y notas</th></tr></thead><tbody>${pasos().map((x,i)=>`<tr><td>${i+1}. ${esc(x)}</td><td>☐&nbsp;Sí<br>☐&nbsp;N/P</td><td>&nbsp;</td></tr>`).join('')}</tbody></table><p><b>Observaciones:</b></p><p>${raya}<br><br>${raya}</p><p><b>Fecha de la revisión:</b> ${raya}</p>`+firmas('Quien realiza la comprobación','Jefatura de estudios o dirección');
 }
-const DOCS={parte:['Parte',docParte],familia:['Familia',docFamilia],audiencia:['Audiencia',docAudiencia],pasos:['Pasos y plazos',docPasos],hoja:['Hoja de comprobación',docHoja]};
+const RAYA='______________________________';
+const campoExp=(id,falta)=>v(id)?`<p>${nl(v(id))}</p>`:`<p>${falta?'('+falta+') ':''}${RAYA}</p>`;
+const med46=()=>marcados('medidas').map(i=>todasM().find(m=>m[0]===i)).filter(m=>m&&(m[0].startsWith('46.1.')||m[0].startsWith('plan')));
+const listaDe=l=>l.length?'<ul>'+l.map(m=>`<li>${esc(may(m[1]))} (${esc(refM(m))}).</li>`).join('')+'</ul>':`<p>${RAYA}</p>`;
+function circunstancias(){const at=marcados('aten'),ag=marcados('agra');return `<p>Atenuantes: ${at.length?esc(at.join('; ')):RAYA}.</p><p>Agravantes: ${ag.length?esc(ag.join('; ')):RAYA}.</p>`}
+const recibo=()=>`<h4>Constancia de recepción</h4><p>Persona que recibe: ${RAYA}</p><p>En calidad de: ${RAYA}</p><p>Fecha, hora y medio: ${RAYA}</p><p>Firma o justificante: ${RAYA}</p>`;
+function docExpediente(){
+ const t=v('exp-doc'),menor=MENOR(),dir=v('exp-director'),ins=v('exp-instructor'),fh=v('fecha')?fES(v('fecha')):RAYA;
+ const tit={inc:'Acuerdo de incoación de procedimiento disciplinario',notinc:'Notificación del acuerdo de incoación',alt:'Vía alternativa previa al procedimiento disciplinario',prop:'Propuesta de resolución',res:'Resolución del procedimiento disciplinario'}[t];
+ let h=cab(tit)+'<p><b>BORRADOR pendiente de revisión jurídica y por la dirección.</b></p>';
+ const firmaDir=`Dirección del centro${dir?': '+esc(dir):''}`,firmaIns=`Persona instructora${ins?': '+esc(ins):''}`;
+ if(maxG()!=='M')return h+'<p>Este borrador solo corresponde a conductas muy graves. Añada al menos una (art. 49.1).</p>';
+ if(t==='alt'&&tiene(['e','f','g','h']))return h+'<p>No procede: la vía alternativa está excluida para las conductas del art. 39.1, letras e), f), g) y h) (art. 49.1).</p>';
+ const hechosE=`<h4>${t==='alt'?'Descripción de la conducta':'Hechos imputados'}</h4>${campoExp('exp-hechos')}<p><b>Fecha de los hechos:</b> ${fh}.</p>`;
+ const tip=`<h4>Tipificación${t==='res'?'':' que puede atribuirse'}</h4>${encuadre()}`;
+ if(t==='inc'){
+  h+=`<p>La persona titular de la dirección acuerda incoar procedimiento disciplinario (art. 49.2 y 49.3 del Decreto 169/2026).</p><h4>Alumnado</h4><p>${esc(nombre())}, grupo ${esc(v('grupo')||RAYA)}.</p>`+hechosE+tip+
+  `<h4>Persona instructora</h4><p>Se nombra a ${esc(ins||RAYA)}. Cabe su abstención o recusación conforme a la normativa aplicable.</p><h4>Medidas provisionales</h4>${campoExp('exp-caut','indique las que acuerda, motivadas, o que no se acuerda ninguna')}<h4>Terminación conciliada</h4><p>Puede acogerse al procedimiento de conciliación en los términos y con las exclusiones del art. 51.</p><h4>Alegaciones</h4><p>${menor?'El alumnado y sus representantes legales tienen':'El alumnado tiene'} derecho a presentar alegaciones cuando se traslade la propuesta de resolución (art. 49.3.g), además del plazo que se indique al notificar este acuerdo (art. 49.4).</p><p>Fecha: ${RAYA}</p>`+firmas(firmaDir,firmaIns);
+ }else if(t==='notinc'){
+  h+=`<p><b>Destinatarios:</b> ${esc(nombre())}${menor?' y su familia o representantes legales':''}. Se notifica además a la persona instructora, ${esc(ins||RAYA)} (art. 49.4).</p><p>Se notifica el acuerdo de incoación de fecha ${v('pl-incoa')?fES(v('pl-incoa')):RAYA}, que se acompaña.</p>`+hechosE+
+  `<h4>Medidas correctoras que podrían aplicarse (art. 46.1)</h4>${listaDe(M.M.slice(0,BASE.M.M))}<h4>Advertencia</h4><p>Dispone de un plazo máximo de <b>cinco días lectivos</b> para presentar alegaciones sobre el contenido del acuerdo de incoación. De no efectuarlas, el procedimiento continuará hasta su resolución, de acuerdo con la tipificación de los hechos imputados (art. 49.4).</p><p>Fecha: ${RAYA}</p>`+firmas(firmaDir,'Persona interesada o representante legal')+recibo();
+ }else if(t==='alt'){
+  const prop=med46().filter(m=>!['46.1.d','46.1.e'].includes(m[0]));
+  h+=`<p>Documento formal de la vía alternativa (arts. 46.1 y 49.1 del Decreto 169/2026).</p>`+hechosE+tip+`<h4>Audiencia (art. 46.1)</h4><p>Fecha, personas oídas y resultado: ${RAYA}</p><h4>Medidas propuestas</h4>${listaDe(prop)}<p>Duración y condiciones: ${v('obs')?nl(v('obs')):RAYA}</p><h4>Aceptación voluntaria</h4><p>☐ Acepto las medidas &nbsp; ☐ No las acepto</p><p>${menor?'Representantes legales o, según proceda, alumnado y familia':'Alumno o alumna'}: nombre, fecha y firma ${RAYA}</p><h4>Apreciación motivada de la dirección</h4>${campoExp('exp-motivo','por qué el interés educativo justifica no iniciar el procedimiento')}<p>El procedimiento no se inicia solo si hay aceptación voluntaria y la dirección aprecia motivadamente que el interés educativo así lo justifica (art. 49.1).</p>`+firmas(firmaDir,menor?'Representantes legales':'Alumno o alumna');
+ }else if(t==='prop'){
+  h+=hechosE+tip+`<h4>Alegaciones y testimonios de las personas afectadas</h4>${campoExp('exp-aleg')}<h4>Valoración de la responsabilidad</h4>${campoExp('exp-valor')}${circunstancias()}<h4>Medida aplicable que se propone</h4>${listaDe(med46())}<p>${v('obs')?nl(v('obs')):''}</p><h4>Competencia para resolver</h4><p>Corresponde a la persona titular de la dirección del centro (arts. 49.7.f y 49.8).</p><h4>Audiencia</h4><p>Se notifica esta propuesta ${menor?'a la persona interesada o a su representante legal':'a la persona interesada'} y se concede audiencia en el plazo de <b>tres días lectivos</b> (art. 49.6).</p><p>Fecha: ${RAYA}</p>`+firmas(firmaIns,'Persona interesada o representante legal')+recibo();
+ }else{
+  const s=v('exp-sentido'),med=med46();
+  h+=`<p>Expediente incoado con fecha ${v('pl-incoa')?fES(v('pl-incoa')):RAYA}. Persona instructora: ${esc(ins||RAYA)}.</p><h4>Hechos probados</h4>${campoExp('exp-probados')}`+tip+`<h4>Circunstancias atenuantes y agravantes</h4>${circunstancias()}<h4>Motivación</h4>${campoExp('exp-motivo')}<h4>Resuelvo</h4>`+(s==='sob'?'<p>El sobreseimiento del expediente.</p>':s==='med'?`<p>Aplicar:</p>${listaDe(med)}<p>${v('obs')?nl(v('obs')):''}</p>`:`<p>☐ Aplicar la medida: ${RAYA}<br>☐ Sobreseer el expediente.</p>`);
+  if(s!=='sob'&&med.some(m=>m[0]==='46.1.e'))h+='<h4>Revisión por el Consejo Escolar o Social</h4><p>El Consejo Escolar o Consejo Social, en el plazo de cinco días y a instancia del alumnado o de sus representantes legales, puede revisar la inhabilitación definitiva y proponer, en su caso, otras medidas. La revisión no suspende la ejecución, salvo que la dirección, a la vista de las circunstancias, determine lo contrario (art. 49.8.d).</p>';
+  h+=`<h4>Recursos</h4><p>Contra esta resolución cabe recurso de alzada en el plazo de un mes desde el día siguiente a la notificación de la medida aplicable, ante la Dirección Territorial de Educación correspondiente, que resolverá en un máximo de tres meses y agota la vía administrativa. Contra la resolución de la alzada cabe recurso contencioso-administrativo (art. 49.8.e).</p><p>Fecha: ${RAYA}</p>`+firmas(firmaDir,'Notificado: persona interesada o representante legal')+(s==='sob'?'':`<h4>Manifestación en la notificación (art. 49.9)</h4><p>☐ Acepto la medida &nbsp; ☐ No la acepto</p><p>Firma: ${RAYA}</p><p>Si se acepta, la medida se aplica de inmediato; si no, hay que esperar a la firmeza de la decisión administrativa.</p>`)+recibo();
+ }
+ return h;
+}
+function expAvisos(){const a=[],t=v('exp-doc');if(maxG()!=='M')a.push('El expediente solo corresponde a conductas muy graves.');
+ if(t==='alt'&&marcados('medidas').some(i=>i==='46.1.d'||i==='46.1.e'))a.push('La inhabilitación no puede acordarse por la vía alternativa: no se incluye en el borrador (art. 49.1).');
+ if(['inc','notinc'].includes(t)&&v('exp-caut'))a.push('Medidas provisionales: motive y respete la proporcionalidad; la suspensión de asistencia al centro exige oír antes al equipo de gestión. Se comunican al Consejo Escolar o Social (art. 50).');
+ a.push('Compruebe plazos, competencia y notificaciones. La resolución debe notificarse en un mes desde la incoación o el expediente caduca (art. 49.8).');return a}
+const DOCS={parte:['Parte',docParte],familia:['Familia',docFamilia],audiencia:['Audiencia',docAudiencia],pasos:['Pasos y plazos',docPasos],hoja:['Hoja de comprobación',docHoja],expediente:['Expediente',docExpediente]};
 function alertas(){
  const a=[],g=maxG();
  if(v('fecha')&&v('fecha')<'2026-11-29')a.push(['rojo','Los hechos son anteriores al 29/11/2026. No use este modelo sin consultar: revise el Decreto 114/2011, la disposición transitoria primera y la aplicación de la norma más favorable.']);
@@ -471,9 +590,10 @@ function alertas(){
  if(hechos.some(x=>(x.g==='G'&&['a','d','g','l'].includes(x.l))||(x.g==='M'&&x.l==='w'))&&!v('antec'))a.push(['','Alega reiteración: detalle fechas y antecedentes en «Antecedentes documentados».']);
  if(hechos.some(x=>x.g==='L'&&x.l==='d'))a.push(['','La letra 37.1.d no vale si el uso del móvil afectó a datos personales, intimidad o dignidad (valore el art. 39.1.n o p).']);
  if(g!=='L')a.push(['rojo','Conducta '+NOM[g]+': comuníquela hoy a la dirección. Revise la pestaña «Pasos y plazos».']);
- if(modo==='familia'||modo==='audiencia')a.push(['rojo','Antes de entregarlo, revise que el relato, las palabras textuales y las observaciones no identifiquen a otras personas (ni nombres ni iniciales).']);
+ if(['familia','audiencia','expediente'].includes(modo))a.push(['rojo','Antes de entregarlo, revise que el relato, las palabras textuales y las observaciones no identifiquen a otras personas (ni nombres ni iniciales).']);
  if(modo==='parte'||modo==='audiencia')audAvisos().forEach(t=>a.push(['',t]));
  if(modo==='familia')famAvisos().forEach(t=>a.push(['',t]));
+ if(modo==='expediente')expAvisos().forEach(t=>a.push(['',t]));
  $('#alertas').innerHTML=a.map(x=>`<div class="aviso ${x[0]}">${esc(x[1])}</div>`).join('');
 }
 const SUBJ=/\b(maleducad\w*|siempre|nunca|como de costumbre|obviamente|claramente|a propósito|provocador\w*|chul\w+|pasota|vag[oa]|insoportable|violent[oa]|agresiv[oa]|acosador\w*|ladr[oó]n\w*|mentiros\w*|gamberr\w*|falta de respeto)(?![\wáéíóúñ])/gi;
@@ -482,17 +602,16 @@ function render(){
  lint();alertas();
  $('#fam-nota').textContent=famMarco();$('#fam-medbox').hidden=v('fam-tipo')!=='med';
  $('#aud-nota').textContent=audMarco();$('#aud-quien').hidden=!MENOR();document.querySelector('label[for=aud-quien]').hidden=!MENOR();
- $('#lista').innerHTML=hechos.map((h,i)=>`<div class="chip" style="--c:${COL[h.g]}"><span><b>Art. ${ART[h.g]}.1.${h.l}</b> ${esc(h.f||h.d)}</span><button type="button" data-q="${i}">Quitar</button></div>`).join('');
+ $('#lista').innerHTML=hechos.map((h,i)=>`<div class="chip" style="--c:${COL[h.g]}"><span><b>${esc(may(refH(h)))}</b> ${esc(h.f||h.d)}</span><button type="button" data-q="${i}">Quitar</button></div>`).join('');
  $('#refbox').hidden=v('fuente')!=='ref';
+ document.querySelectorAll('#sec-exp [data-doc]').forEach(e=>e.hidden=!e.dataset.doc.split(' ').includes(v('exp-doc')));
  if(!editando)$('#doc').innerHTML=cabecera()+DOCS[modo][1]();
 }
 const di=t=>$('#estado').textContent=t;
 function fijaEdicion(on){editando=on;$('#doc').contentEditable=on;$('#editar').setAttribute('aria-pressed',on);$('#editar').textContent=on?'Descartar cambios y regenerar':'Editar texto';if(on)di('Mientras edita, el formulario no cambia el texto. Cambiar de documento descarta la edición.')}
 $('#tabs').innerHTML=Object.entries(DOCS).map(([k,d])=>`<button type="button" data-m="${k}" aria-pressed="${k===modo}">${d[0]}</button>`).join('');
-$('#tabs').onclick=e=>{const k=e.target.dataset.m;if(!k)return;modo=k;if(k==='audiencia')$('#sec-aud').open=true;if(k==='familia')$('#sec-fam').open=true;fijaEdicion(false);di('');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));render()};
-$('#aud-ver').onclick=()=>{$('#tabs [data-m=audiencia]').click();$('#salida').scrollIntoView()};
-$('#fam-ver').onclick=()=>{$('#tabs [data-m=familia]').click();$('#salida').scrollIntoView()};
-$('#add').onclick=()=>{const g=grado(),c=C[g][$('#cond').value],h={g,l:c[0],r:c[1],f:$('#frase').value,d:v('detalle'),c:v('cita')};if(!h.f&&!h.d){di('Describa el hecho en el campo de detalle.');$('#detalle').focus();return}hechos.push(h);$('#detalle').value=$('#cita').value='';pintaMedidas();render();di(editando?'Hecho añadido. Pulse «Descartar cambios y regenerar» para verlo.':'Hecho añadido al parte.')};
+$('#tabs').onclick=e=>{const k=e.target.dataset.m;if(!k)return;modo=k;if(k==='audiencia')$('#sec-aud').open=true;if(k==='familia')$('#sec-fam').open=true;if(k==='expediente')$('#sec-exp').open=true;fijaEdicion(false);di('');document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));render()};
+$('#add').onclick=()=>{const g=grado(),c=C[g][$('#cond').value],h={g,l:c[0],r:c[1],ref:c[3]||'',f:$('#frase').value,d:v('detalle'),c:v('cita')};if(!h.f&&!h.d){di('Describa el hecho en el campo de detalle.');$('#detalle').focus();return}hechos.push(h);$('#detalle').value=$('#cita').value='';pintaMedidas();render();di(editando?'Hecho añadido. Pulse «Descartar cambios y regenerar» para verlo.':'Hecho añadido al parte.')};
 $('#lista').onclick=e=>{const q=e.target.dataset.q;if(q!==undefined){hechos.splice(+q,1);pintaMedidas();render()}};
 $('#form').addEventListener('change',e=>{if(e.target.name==='g'){pintaCond();pintaMedidas()}if(e.target.id==='cond')pintaFrase();if(e.target.closest('#agra'))pintaMedidas();guarda();render()});
 $('#form').addEventListener('input',e=>{if(e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea'))render()});
@@ -524,10 +643,89 @@ $('#editar').onclick=()=>{const on=!editando;fijaEdicion(on);if(!on){di('Texto r
 $('#borrar').onclick=()=>{const b=$('#borrar');if(b.dataset.c){location.reload()}else{b.dataset.c=1;b.textContent='Pulse otra vez para borrar todo';setTimeout(()=>{delete b.dataset.c;b.textContent='Borrar parte'},4000)}};
 function correo(asunto,cuerpo){const a=document.createElement('a');a.href=`mailto:${encodeURIComponent(v('para')).replace(/%40/g,'@')}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;a.click()}
 $('#mailaviso').onclick=()=>{correo('Aviso de convivencia','Hay una comunicación de convivencia pendiente de revisar. Los datos se facilitarán por el cauce oficial del centro.\n\nUn saludo.');di('Revise y envíe el mensaje en su programa de correo, si se ha abierto.')};
-$('#mailtodo').onclick=async()=>{if(modo==='pasos'||modo==='hoja'){di('La guía interna no se envía desde aquí. Elija otro documento.');return}if(!/@gobiernodecanarias\.org$/i.test(v('para'))){di('Para enviar el documento completo, escriba una dirección corporativa de la Consejería.');return}if(await copia()){correo('Documento de convivencia (confidencial)','[Pegue aquí el documento copiado]');di('Documento copiado. Péguelo en el mensaje y revise el destinatario.')}else di(NOCOPIA)};
+$('#mailtodo').onclick=async()=>{if(['pasos','hoja','expediente'].includes(modo)){di('La guía interna no se envía desde aquí. Elija otro documento.');return}if(!/@gobiernodecanarias\.org$/i.test(v('para'))){di('Para enviar el documento completo, escriba una dirección corporativa de la Consejería.');return}if(await copia()){correo('Documento de convivencia (confidencial)','[Pegue aquí el documento copiado]');di('Documento copiado. Péguelo en el mensaje y revise el destinatario.')}else di(NOCOPIA)};
+/* ---- Plan de convivencia del centro ---- */
+const BASE={C:{L:C.L.length,G:C.G.length,M:C.M.length},M:{L:M.L.length,G:M.G.length,M:M.M.length}};
+let plan=[];
+const planOk=x=>!!x&&/^plan\d{1,16}$/.test(x.id)&&['c','m'].includes(x.k)&&['L','G','M'].includes(x.g)&&typeof x.t==='string'&&x.t.trim()&&x.t.length<=1000&&typeof x.ref==='string'&&x.ref.length<=100;
+const limpiaPlan=l=>(Array.isArray(l)?l:[]).filter(planOk).slice(0,200).map(x=>({id:x.id,k:x.k,g:x.g,t:x.t.trim(),ref:x.ref.trim(),aut:x.aut===true}));
+function aplicaPlan(){for(const g of ['L','G','M']){C[g].length=BASE.C[g];M[g].length=BASE.M[g]}
+ for(const x of plan){if(x.k==='c')C[x.g].push(['plan',x.t,[],x.ref]);else M[x.g].push([x.id,x.t,x.aut?'aut':undefined,x.ref])}
+ $('#plan-lista').innerHTML=plan.map((x,i)=>`<div class="chip" style="--c:${COL[x.g]}"><span><b>${x.k==='c'?'Conducta':'Medida'} ${NOM[x.g]}</b> ${esc(x.t)}${x.ref?' ('+esc(x.ref)+')':''}</span><button type="button" data-p="${i}">Quitar</button></div>`).join('')}
+function cambiaPlan(){try{localStorage.setItem('pc169plan',JSON.stringify(plan))}catch(e){}aplicaPlan();pintaCond();pintaMedidas();render()}
+function fundePlan(l){const ids=new Set(plan.map(x=>x.id));const n=limpiaPlan(l).filter(x=>!ids.has(x.id));plan=plan.concat(n);return n.length}
+function bajar(nombreF,texto){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:'application/json'}));a.download=nombreF;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('#plan-k').onchange=()=>{$('#plan-autbox').hidden=$('#plan-k').value!=='m'};
+$('#plan-add').onclick=()=>{const x={id:'plan'+Date.now(),k:v('plan-k'),g:v('plan-g'),t:v('plan-t'),ref:v('plan-ref'),aut:v('plan-k')==='m'&&$('#plan-aut').checked};if(!x.t){di('Escriba el texto del Plan.');$('#plan-t').focus();return}plan.push(x);$('#plan-t').value=$('#plan-ref').value='';$('#plan-aut').checked=false;cambiaPlan();di('Añadido al Plan de convivencia.')};
+$('#plan-lista').onclick=e=>{const i=e.target.dataset.p;if(i!==undefined){plan.splice(+i,1);cambiaPlan()}};
+$('#plan-exp').onclick=()=>{bajar('plan-convivencia.json',JSON.stringify({tipo:'plan',plan},null,1));di('Descarga solicitada.')};
+$('#plan-imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>500000)throw 0;const d=JSON.parse(await f.text());if(d.tipo!=='plan')throw 0;const n=fundePlan(d.plan);cambiaPlan();di(`Elementos cargados: ${n}. Revíselos.`)}catch(_){di('No es un archivo de Plan válido.')}};
+try{plan=limpiaPlan(JSON.parse(localStorage.getItem('pc169plan')))}catch(e){}
+aplicaPlan();
+/* ---- Revisión antes de entregar ---- */
+const INI=/(?:^|[\s(«,])(?:[A-ZÁÉÍÓÚÑ]\.\s?){2,}/;
+function revisa(){
+ const r=[];
+ if(!hechos.length)r.push('No ha añadido ningún hecho.');
+ for(const [id,t] of [['centro','el centro'],['alumno','el nombre del alumno o alumna'],['grupo','el grupo'],['docente','quién informa']])if(!v(id))r.push('Falta '+t+'.');
+ if(['parte','familia'].includes(modo)){if(v('oido')==='pend')r.push('La audiencia consta como pendiente.');if(!marcados('medidas').length)r.push('No hay medidas marcadas.')}
+ if(modo==='expediente'){const req={inc:['exp-instructor','exp-director','exp-hechos','exp-caut'],notinc:['exp-instructor','exp-director','exp-hechos','pl-incoa'],alt:['exp-director','exp-hechos','exp-motivo'],prop:['exp-instructor','exp-hechos','exp-aleg','exp-valor'],res:['exp-instructor','exp-director','exp-probados','exp-motivo','exp-sentido','pl-incoa']}[v('exp-doc')];
+  const nom={'exp-instructor':'la persona instructora','exp-director':'la persona titular de la dirección','exp-hechos':'los hechos','exp-caut':'lo decidido sobre medidas provisionales','pl-incoa':'la fecha de incoación (en «Fechas para calcular plazos»)','exp-motivo':'la motivación','exp-aleg':'las alegaciones y testimonios','exp-valor':'la valoración','exp-probados':'los hechos probados','exp-sentido':'el sentido de la resolución'};
+  req.forEach(id=>{if(!v(id))r.push('Falta '+nom[id]+'.')});if(['prop','res','alt'].includes(v('exp-doc'))&&v('exp-sentido')!=='sob'&&!med46().length)r.push('No hay medidas del art. 46 marcadas.')}
+ const libres={familia:['detalle','cita','obs','fam-texto','fam-aplica'],audiencia:['detalle','cita','version','aud-pruebas','aud-obs'],expediente:['exp-hechos','exp-aleg','exp-valor','exp-probados','exp-motivo','exp-caut','obs'],parte:['inmediata','antec','obs']}[modo];
+ if(libres&&(INI.test($('#doc').innerText)||libres.some(id=>INI.test(v(id)))))r.push('Hay posibles iniciales de personas: compruebe que puede identificarlas quien reciba el documento.');
+ return r;
+}
+function pintaRevision(){const r=revisa();$('#revision').innerHTML=`<div class="aviso">${r.length?`<b>Revise antes de entregar (${r.length}):</b><ul>${r.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<b>No se detectan campos pendientes de los que se comprueban.</b> '}La app no detecta nombres de terceros ni errores de contenido: lea el documento completo.</div>`}
+new MutationObserver(pintaRevision).observe($('#doc'),{childList:true});
+/* ---- Perfil ---- */
+const PERFIL={doc:['Profesorado',0,['parte','audiencia','familia','pasos']],tut:['Tutoría',1,['familia','pasos','hoja']],dir:['Equipo directivo',2,['audiencia','pasos','hoja','expediente']]};
+function ponPerfil(k,usuario){const c=PERFIL[k];$('#perfil').value=c?k:'';document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('rec',!!c&&c[2].includes(b.dataset.m)));
+ if(usuario){document.querySelectorAll('#instr details').forEach((d,i)=>d.open=!!c&&i===c[1]);if(c){$('#cargo').value=c[0];render()}try{localStorage.setItem('pc169perfil',c?k:'')}catch(e){}}else if(c)$('#cargo').value=c[0]}
+$('#perfil').onchange=()=>ponPerfil($('#perfil').value,true);
+/* ---- Recorrido por pasos (pantallas estrechas) ---- */
+const PASOS=['Hechos','Datos del parte','Audiencia y circunstancias','Medidas','Documentos','Ajustes y archivo'];
+let pasoAct=1,guiado=true;
+(function(){const f=$('#form'),marca=(el,n)=>{if(el)el.dataset.paso=n};
+ [...f.children].forEach(el=>{const sm=el.querySelector(':scope>summary'),t=sm?sm.textContent:'';
+  marca(el,el.matches('section')&&!el.id?1:t.startsWith('Datos del parte')?2:el.id==='sec-aud'||t.startsWith('Circunstancias')?3:t.startsWith('Medidas')?4:['sec-fam','sec-exp','sec-fechas'].includes(el.id)?5:6)});
+ marca($('#salida'),5);$('#g-paso').innerHTML=PASOS.map((t,i)=>`<option value="${i+1}">${i+1} de ${PASOS.length}: ${t}</option>`).join('')})();
+function irPaso(n,mueve){pasoAct=Math.max(1,Math.min(PASOS.length,n));$('#g-paso').value=pasoAct;$('#g-ant').disabled=pasoAct===1;$('#g-sig').disabled=pasoAct===PASOS.length;
+ document.querySelectorAll('[data-paso]').forEach(e=>{const on=+e.dataset.paso===pasoAct;e.classList.toggle('activo',on);if(on&&guiado&&e.tagName==='DETAILS'&&pasoAct<5)e.open=true});if(mueve)$('#guia').scrollIntoView()}
+function ponGuiado(x){guiado=x;document.body.classList.toggle('guiado',x);$('#g-modo').textContent=x?'Ver toda la página':'Usar el recorrido por pasos';try{localStorage.setItem('pc169guiado',x?'1':'0')}catch(e){}irPaso(pasoAct)}
+$('#g-ant').onclick=()=>irPaso(pasoAct-1,true);$('#g-sig').onclick=()=>irPaso(pasoAct+1,true);$('#g-paso').onchange=()=>irPaso(+$('#g-paso').value,true);$('#g-modo').onclick=()=>ponGuiado(!guiado);
+const verDoc=m=>{if(m)$(`#tabs [data-m=${m}]`).click();irPaso(5);$('#salida').scrollIntoView()};
+$('#aud-ver').onclick=()=>verDoc('audiencia');$('#fam-ver').onclick=()=>verDoc('familia');$('#exp-ver').onclick=()=>verDoc('expediente');
+$('.ir').onclick=e=>{e.preventDefault();verDoc()};
+$('#exp-traer').onclick=()=>{if(!hechos.length){di('No hay hechos en el parte.');return}if(v('exp-hechos')){di('El campo de hechos ya tiene texto. Bórrelo si quiere traer los del parte.');return}$('#exp-hechos').value=hechos.map(x=>{let t=x.f?`${may(art())} ${x.f}`:'';if(x.d)t=t?`${t}: ${x.d}`:x.d;return frasePunto(t)+(x.c?` Palabras textuales: «${x.c}».`:'')}).join('\n');render()};
+/* ---- Caso cifrado: AES-GCM con clave derivada por PBKDF2 ---- */
+const ITER=600000,GRUPOS=['medidas','aten','agra','fam-colab'],FUERA=['perfil','logofile','recordar'];
+const campos=()=>[...document.querySelectorAll('#form input[id],#form select[id],#form textarea[id]')].filter(e=>!['file','password','checkbox','radio'].includes(e.type)&&!/^(caso-|plan-|g-)/.test(e.id)&&!FUERA.includes(e.id));
+const b64=u=>{let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(t)};
+const deb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function clave(pw,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:ITER},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function estado(){return {campos:Object.fromEntries(campos().map(e=>[e.id,e.value])),grupos:Object.fromEntries(GRUPOS.map(i=>[i,marcados(i)])),neae:$('#neae').checked,grado:grado(),hechos,plan}}
+const cadena=(x,n=20000)=>typeof x==='string'&&x.length<=n;
+const hechoOk=h=>!!h&&['L','G','M'].includes(h.g)&&(h.l==='plan'||C[h.g].slice(0,BASE.C[h.g]).some(c=>c[0]===h.l))&&[h.r,h.f,h.d,h.c].every(x=>cadena(x))&&(h.ref===undefined||cadena(h.ref,100));
+function restaura(d){
+ if(!d||typeof d.campos!=='object'||!Array.isArray(d.hechos)||!d.hechos.every(hechoOk))throw new Error('formato');
+ fijaEdicion(false);fundePlan(d.plan);try{localStorage.setItem('pc169plan',JSON.stringify(plan))}catch(e){}aplicaPlan();
+ const r=$(`input[name=g][value="${['L','G','M'].includes(d.grado)?d.grado:'L'}"]`);r.checked=true;pintaCond();
+ for(const e of campos()){const x=d.campos[e.id];if(!cadena(x))continue;if(['cond','frase'].includes(e.id))continue;if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===x))continue;e.value=x}
+ hechos=d.hechos.map(h=>({g:h.g,l:h.l,r:h.r,ref:h.ref||'',f:h.f,d:h.d,c:h.c}));
+ const marca=i=>{const l=Array.isArray(d.grupos&&d.grupos[i])?d.grupos[i]:[];document.querySelectorAll('#'+i+' input').forEach(c=>c.checked=!c.disabled&&l.includes(c.value))};
+ marca('agra');marca('aten');marca('fam-colab');document.querySelectorAll('#medidas input').forEach(c=>c.checked=false);pintaMedidas();marca('medidas');$('#neae').checked=d.neae===true;guarda();render()}
+const digo=t=>{$('#caso-estado').textContent=t};
+$('#caso-guardar').onclick=async()=>{const pw=$('#caso-pass').value;if(pw.length<12)return digo('La contraseña debe tener al menos 12 caracteres.');if(pw!==$('#caso-pass2').value)return digo('Las dos contraseñas no coinciden.');
+ try{digo('Cifrando…');const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await clave(pw,salt),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(estado()))));
+ bajar(`caso-convivencia-${new Date().toLocaleDateString('en-CA',{timeZone:'Atlantic/Canary'})}.convcaso`,JSON.stringify({tipo:'caso-cifrado',v:1,salt:b64(salt),iv:b64(iv),datos:b64(c)}));$('#caso-pass').value=$('#caso-pass2').value='';digo('Descarga solicitada. Compruebe que el archivo existe y que se abre antes de borrar el parte.')}catch(e){digo('Este navegador no ha podido cifrar el caso.')}};
+$('#caso-abrir').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const pw=$('#caso-pass').value;if(!pw)return digo('Escriba la contraseña y vuelva a elegir el archivo.');
+ try{if(f.size>3000000)throw 0;const x=JSON.parse(await f.text());if(x.tipo!=='caso-cifrado'||x.v!==1)throw 0;digo('Descifrando…');const k=await clave(pw,deb64(x.salt)),t=await crypto.subtle.decrypt({name:'AES-GCM',iv:deb64(x.iv)},k,deb64(x.datos));restaura(JSON.parse(new TextDecoder().decode(t)));$('#caso-pass').value=$('#caso-pass2').value='';digo('Caso cargado. Revíselo.');di('Caso cargado. Revíselo.')}catch(_){digo('No se pudo abrir: contraseña incorrecta o archivo no válido o dañado.')}};
+try{ponGuiado(localStorage.getItem('pc169guiado')!=='0')}catch(e){ponGuiado(true)}
 try{const s=JSON.parse(localStorage.getItem('pc169'));if(s){for(const k in s){const el=document.getElementById(k);if(el&&el.hasAttribute('data-k'))el.value=s[k]}$('#recordar').checked=true}}catch(e){}
 const iso=new Date().toLocaleDateString('en-CA',{timeZone:'Atlantic/Canary'});$('#fecha').value=$('#conocido').value=iso;
 pintaCond();pintaMedidas();render();
+try{ponPerfil(localStorage.getItem('pc169perfil'),false);render()}catch(e){}
 </script>
 </body>
 </html>

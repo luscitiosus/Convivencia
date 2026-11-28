@@ -4,6 +4,8 @@ Herramienta **no oficial** para redactar partes de convivencia en centros públi
 
 Genera el parte, la comunicación a la familia, el acta de audiencia, una guía de actuaciones y plazos y una hoja de comprobación para imprimir. Al comienzo incluye instrucciones breves para docentes, tutoría y equipo directivo.
 
+También permite añadir conductas y medidas del Plan de convivencia, calcular fechas límite (orientativas), redactar borradores del expediente disciplinario (sin revisión jurídica), revisar campos pendientes, seguir un recorrido por pasos en el móvil y guardar un caso en un archivo cifrado con contraseña (AES-GCM; clave derivada con PBKDF2-SHA-256). Sin la contraseña no se puede recuperar.
+
 La sección «Familias: redactar la comunicación» permite informar de la incidencia, citar a la familia o comunicar las medidas adoptadas, con destinatarios, cita, colaboración solicitada y recuadro de autorización cuando una medida lo exige. No incluye testigos, informantes ni las manifestaciones de la audiencia.
 
 - Es una sola página (`public/index.html`), sin servidor ni base de datos.
