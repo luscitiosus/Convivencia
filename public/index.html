@@ -44,6 +44,7 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 .chip{display:flex;justify-content:space-between;gap:8px;align-items:start;border:1px solid var(--linea);border-left:6px solid var(--c);padding:8px;margin:6px 0;font-size:.9rem}
 .ir{display:none}@media(max-width:900px){.ir{display:block;position:fixed;right:12px;bottom:12px;background:var(--sello);color:#fff;padding:11px 15px;border-radius:24px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px #0005}footer{padding-bottom:80px}}
 @media print{.ir{display:none!important}body{background:#fff;font-size:11pt}header,footer,#form,.noimp{display:none!important}main{display:block;padding:0;max-width:none}#salida{position:static}#doc{border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}@page{margin:18mm}}
+.explica{margin:.4rem 0 .6rem;font-size:.9rem;line-height:1.45}.explica small{display:block;opacity:.75;margin-top:.2rem}
 </style>
 </head>
 <body>
@@ -63,6 +64,7 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 </div>
 <label for="cond">Conducta del Decreto</label><select id="cond"></select>
 <p class="nota" id="literal"></p>
+<p class="explica"><strong>De qué se trata:</strong> <span id="explica" aria-live="polite"></span> <small>Explicación orientativa, no es el texto del Decreto.</small></p>
 <label for="frase">Hecho observado</label><select id="frase"></select>
 <label for="detalle">Detalle concreto (qué, cuánto, con qué, a quién)</label><textarea id="detalle" placeholder="Use iniciales para otras personas del alumnado"></textarea>
 <label for="cita">Palabras textuales, si las hubo</label><input id="cita">
@@ -192,6 +194,48 @@ M:[
 ['u','Alarma social (pánico colectivo o información falsa)',['realizó la acción que se detalla, con los efectos que se describen']],
 ['v','Incitación a un acto muy grave',['animó a otras personas a realizar la siguiente acción']],
 ['w','Reiteración de faltas graves',['ha vuelto a incurrir en una conducta grave, con los antecedentes que se detallan']]]};
+const EXPLICA={"L":["Retraso o ausencia sin justificar, en clase u otra actividad del centro, que todavía no es reiterada. Si se repite, vea el art. 38.1.a.",
+"Trato desconsiderado de obra, gesto o palabra hacia alguien de la comunidad educativa. Si es gravemente ofensivo o amenazante, vea el art. 39.1.b o e.",
+"Interrupción o alteración puntual de la actividad, que no se viene repitiendo. Si es reiterada o continuada e impide estudiar o enseñar, vea 38.1.d o 39.1.c.",
+"Uso ocasional del móvil contra las restricciones del centro, sin afectar a datos personales, intimidad o dignidad de nadie.",
+"Cajón residual: incumple una norma del Plan de convivencia y, por su naturaleza o circunstancias, no llega a grave ni a muy grave.",
+"No seguir alguna vez indicaciones sobre aprendizaje o conducta, sin desafiar la autoridad. Se valora su contexto con criterios claros.",
+"Animar a una o varias personas a cometer un acto leve, de forma individual o colectiva."],
+"G":["Retrasos o ausencias sin justificar que se repiten, en clase u otra actividad del centro. El artículo no fija un número: consulte el Plan de convivencia.",
+"Irse del centro, o de una actividad programada dentro o fuera de él, sin autorización.",
+"No obedecer al profesorado, al equipo directivo o a otro personal en sus funciones. Con insultos, desafío o amenazas es muy grave (39.1.a).",
+"Interrupciones repetidas que impiden al resto estudiar o al docente dar clase. Si la conducta es continuada, vea el art. 39.1.c.",
+"Alterar el orden en el centro, el transporte, el comedor o una actividad exterior, sin llegar a muy grave. Si crea riesgo, vea 39.1.m.",
+"Presenciar o conocer violencia, o un riesgo grave para la integridad física o moral de otra persona, y no avisar al personal del centro.",
+"Usar de forma repetida el móvil contra las restricciones del centro. El uso puntual sin afectar a datos, intimidad o dignidad es leve (37.1.d).",
+"No cumplir la medida correctora que se impuso por una falta leve.",
+"No cumplir las medidas para reparar daños materiales en instalaciones, recursos o pertenencias, o no asumir su coste.",
+"No realizar las tareas sustitutivas impuestas. El Decreto remite al art. 45.2.g: trabajos educativos o servicios que reparen el daño.",
+"Cláusula abierta: otro acto de carácter grave, individual o colectivo. Explique por su alcance por qué es grave y consulte el Plan de convivencia.",
+"Repetición de faltas leves. Documente los antecedentes; el artículo no fija cuántas: consulte el Plan de convivencia."],
+"M":["Desobediencia al personal del centro acompañada de actitudes o expresiones insultantes, despectivas, desafiantes o amenazadoras.",
+"Expresiones gravemente ofensivas contra alguien de la comunidad educativa por cualquier medio, también digital (ámbito: art. 40).",
+"Conducta que interrumpe de manera continuada e impide al resto estudiar o al docente dar clase.",
+"Discriminar por nacimiento, edad, raza, sexo, estado civil, orientación sexual, capacidad, salud, cultura, religión, ideología u otra vulnerabilidad.",
+"Insultos, amenazas, gestos o actitudes que solo puedan entenderse como intento o amenaza de agresión.",
+"Acoso o ciberacoso ligado al ámbito educativo (art. 52). No lo califique por su cuenta: comuníquelo a la dirección para aplicar el protocolo.",
+"Manifestaciones o actos de violencia de género, o violencia sexual entre alumnado. Se aplica el protocolo y se notifica a la Inspección (art. 53).",
+"Agredir físicamente a alguien de la comunidad educativa, instigar la agresión o grabarla para difundirla.",
+"Introducir o usar objetos o sustancias peligrosos o dañinos para la salud, incitar a usarlos o comerciar con ellos en el centro.",
+"Provocar o incitar peleas o conductas violentas, participar en ellas, y grabarlas para su difusión.",
+"Causar a propósito desperfectos en instalaciones o bienes del centro, de la comunidad educativa o de terceros.",
+"Apoderarse de bienes del centro, de la comunidad educativa o de terceros. Obliga además a devolverlos o pagar su valor (art. 40.11).",
+"Alterar el orden en el centro, transporte, comedor o actividad exterior poniendo en riesgo a alguien.",
+"Grabar o difundir sin autorización imágenes de personas de la comunidad educativa.",
+"Hacerse pasar por otra persona.",
+"Usar indebidamente la IA u otra tecnología para dañar la integridad o dignidad de alguien, por ejemplo creando o difundiendo contenido falso o manipulado.",
+"Dañar, modificar o falsificar documentos o registros escolares, u ocultar o retirar sin permiso documentos académicos.",
+"Entrar sin permiso en documentos, ficheros o servidores del centro.",
+"No cumplir una medida por falta grave que impuso el equipo de gestión de la convivencia.",
+"Cláusula abierta: incumplimiento alevoso de un deber que atente de forma manifiesta contra salud, integridad, no discriminación, honor, intimidad o imagen.",
+"Perturbar la convivencia generando alarma social, como pánico colectivo o información falsa que pueda alterar gravemente el centro.",
+"Animar a una o varias personas a cometer un acto muy grave, de forma individual o colectiva.",
+"Repetición de faltas graves. Documente los antecedentes; el artículo no fija cuántas: consulte el Plan de convivencia."]};
 const ART={L:37,G:38,M:39},NOM={L:'leve',G:'grave',M:'muy grave'},COL={L:'var(--leve)',G:'var(--grave)',M:'var(--mg)'};
 const ATEN=['a) Reconocimiento espontáneo','b) Reparación espontánea del daño','c) Petición de perdón estimada suficiente, nunca humillante','d) Falta de intencionalidad','e) Colaboración en la resolución pacífica','f) Cumplimiento de un acuerdo de mediación','g) Condiciones personales especiales (NEAE)'];
 const AGRA=['a) Premeditación','b) Reincidencia en un año, declarada por resolución firme','c) Incitación','d) Alentar daño u ofensa a alumnado vulnerable','e) Vejación o discriminación concurrente','f) Servirse de personas con discapacidad intelectual','g) Uso de medios digitales para ofender, agredir, excluir o acosar','h) Difusión digital de imágenes, audios o vídeos que vulneren derechos','i) Incumplimiento de un acuerdo de mediación'];
@@ -209,7 +253,7 @@ function chk(id,val,txt){return `<label class="chk"><input type="checkbox" value
 $('#aten').innerHTML=ATEN.map((t,i)=>chk('at'+i,t,t)).join('');
 $('#agra').innerHTML=AGRA.map((t,i)=>chk('ag'+i,t,t)).join('');
 function pintaCond(){const g=grado();$('#cond').innerHTML=C[g].map((c,i)=>`<option value="${i}">${c[0]}) ${esc(c[1])}</option>`).join('');pintaFrase()}
-function pintaFrase(){const c=C[grado()][$('#cond').value];$('#literal').textContent=`Art. ${ART[grado()]}.1.${c[0]}: ${c[1]}.`;$('#frase').innerHTML=c[2].map(f=>`<option>${esc(f)}</option>`).join('')+'<option value="">Otro: lo describo en el detalle</option>'}
+function pintaFrase(){const c=C[grado()][$('#cond').value];$('#literal').textContent=`Art. ${ART[grado()]}.1.${c[0]}: ${c[1]}.`;$('#explica').textContent=EXPLICA[grado()][$('#cond').value];$('#frase').innerHTML=c[2].map(f=>`<option>${esc(f)}</option>`).join('')+'<option value="">Otro: lo describo en el detalle</option>'}
 function pintaMedidas(){
  const g=maxG(),prev=marcados('medidas'),agr=marcados('agra').length>0,sinAlt=tiene(['e','f','g','h']);
  const intro={L:'Las aplica el profesorado que observa la conducta (art. 44.1).',G:'Las aplica la dirección o, por delegación, jefatura de estudios o el equipo de gestión de la convivencia. El profesorado las propone.',M:'Exigen procedimiento disciplinario. Las letras a) a c) son una vía previa de la dirección, con aceptación voluntaria y motivación (arts. 46.1 y 49.1).'}[g];
