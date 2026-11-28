@@ -1,4 +1,4 @@
-# Parte de convivencia
+# Aplicación para gestión de la convivencia
 
 Herramienta **no oficial** para redactar partes de convivencia en centros públicos de Canarias (Decreto 169/2026, de 30 de octubre, BOC n.º 223; Ley 8/2026, de 30 de octubre, de autoridad del profesorado, BOC n.º 227).
 
