@@ -6,6 +6,8 @@ Genera el parte, la comunicación a la familia, el acta de audiencia, una guía 
 
 También permite añadir conductas y medidas del Plan de convivencia, calcular fechas límite (orientativas), redactar borradores del expediente disciplinario (sin revisión jurídica), revisar campos pendientes, seguir un recorrido por pasos en el móvil y guardar un caso en un archivo cifrado con contraseña (AES-GCM; clave derivada con PBKDF2-SHA-256). Sin la contraseña no se puede recuperar.
 
+Antes de copiar, imprimir, descargar o enviar, la app busca en el propio navegador posibles nombres de terceros (con una lista de nombres y apellidos incorporada y, si se pega, la lista del grupo, que no se guarda), iniciales, identificadores, datos delicados y errores de contenido, y pide confirmar la revisión si hay avisos. Son reglas automáticas: pueden fallar y no sustituyen la lectura del documento.
+
 La sección «Familias: redactar la comunicación» permite informar de la incidencia, citar a la familia o comunicar las medidas adoptadas, con destinatarios, cita, colaboración solicitada y recuadro de autorización cuando una medida lo exige. No incluye testigos, informantes ni las manifestaciones de la audiencia.
 
 - Es una sola página (`public/index.html`), sin servidor ni base de datos.

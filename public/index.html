@@ -23,7 +23,7 @@ header p,.nota,footer{color:var(--suave);font-size:.87rem;margin:4px 0}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 section,details.bloque{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:14px;margin-bottom:12px}
-h2,summary{font-size:1.05rem;font-weight:700;margin:0 0 8px}summary{cursor:pointer;margin:0}details[open]>summary{margin-bottom:10px}
+h2,summary{font-size:1.05rem;font-weight:700;margin:0 0 8px;color:var(--mg)}summary{cursor:pointer;margin:0}details[open]>summary{margin-bottom:10px}
 label{display:block;font-size:.9rem;font-weight:600;margin:9px 0 3px}
 input,select,textarea,button{font:inherit;color:inherit}
 input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;padding:9px;border:1px solid var(--linea);border-radius:4px;background:#fff}
@@ -50,7 +50,7 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 .chip{display:flex;justify-content:space-between;gap:8px;align-items:start;border:1px solid var(--linea);border-left:6px solid var(--c);padding:8px;margin:6px 0;font-size:.9rem}
 .ir{display:none}@media(max-width:900px){.ir{display:block;position:fixed;right:12px;bottom:12px;background:var(--sello);color:#fff;padding:11px 15px;border-radius:24px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px #0005}footer{padding-bottom:80px}}
 @media print{.ir{display:none!important}#salida{display:block!important}body{background:#fff;font-size:11pt}header,footer,#form,.noimp{display:none!important}main{display:block;padding:0;max-width:none}#salida{position:static}#doc{border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}@page{margin:18mm}}
-#guia{display:none}.rec::after{content:" ★"}#revision{margin:10px 0}#revision ul{margin:4px 0;padding-left:20px}
+#guia{display:none}.rec::after{content:" ★"}#revision{margin:10px 0}#revision ul{margin:4px 0;padding-left:20px}#revision .aviso{margin:0 0 8px}.hall{margin-top:8px}.hall p{margin:0 0 4px}.hall .botones{margin:0}
 @media screen and (max-width:900px){#guia{display:block;position:sticky;top:0;z-index:5;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:8px;margin-bottom:10px}#guia-nav{display:flex;flex-wrap:wrap;gap:6px}#guia-nav select{order:-1;flex:1 0 100%;min-width:0}#guia-nav button{flex:1}#g-modo{margin-top:6px;width:100%}body:not(.guiado) #guia-nav{display:none}body.guiado [data-paso]:not(.activo){display:none!important}}
 .explica{margin:.4rem 0 .6rem;font-size:.9rem;line-height:1.45}.explica small{display:block;opacity:.75;margin-top:.2rem}
 .decreto{margin:.5rem 0}.decreto figcaption{font-size:.85rem;font-weight:600}.decreto blockquote{margin:.25rem 0 0;font-size:.95rem;line-height:1.5}
@@ -203,6 +203,11 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <label for="pl-notres">Notificación de la resolución</label><input type="date" id="pl-notres">
 </details>
 
+<details class="bloque" id="sec-rev"><summary>Revisión de nombres</summary>
+<p class="nota">Antes de entregar un documento, la app busca nombres de otras personas, datos delicados y errores de contenido. Reconoce mejor los nombres si pega aquí la lista del grupo, u otras personas implicadas.</p>
+<label for="rev-lista">Lista de personas, una por línea (opcional)</label><textarea id="rev-lista" rows="5" autocomplete="off" spellcheck="false" autocorrect="off"></textarea>
+<p class="nota">La lista no se envía, no se guarda en el archivo del caso y se borra al cerrar o recargar la página. El nombre escrito en «Alumno o alumna» no se señala.</p>
+</details>
 <details class="bloque" id="sec-caso"><summary>Guardar o retomar un caso (archivo cifrado)</summary>
 <p class="nota">Guarda en un archivo, cifrado con su contraseña, lo escrito en el formulario, los hechos añadidos y el Plan de convivencia. El caso no se guarda en el navegador ni se envía a ningún servidor. No guarda los cambios hechos con «Editar texto» ni el destinatario del correo.</p>
 <p class="nota"><strong>Si olvida la contraseña, el caso no se puede recuperar.</strong> El archivo contiene datos del alumnado: consérvelo solo donde lo autorice su centro y bórrelo cuando ya no sea necesario. No envíe la contraseña junto con el archivo.</p>
@@ -420,7 +425,7 @@ function chk(id,val,txt){return `<label class="chk"><input type="checkbox" value
 $('#aten').innerHTML=ATEN.map((t,i)=>chk('at'+i,t,t)).join('');
 $('#agra').innerHTML=AGRA.map((t,i)=>chk('ag'+i,t,t)).join('');
 function pintaCond(){const g=grado();$('#cond').innerHTML=C[g].map((c,i)=>`<option value="${i}">${c[0]==='plan'?'Plan:':c[0]+')'} ${esc(c[1])}</option>`).join('');pintaFrase()}
-function pintaFrase(){const c=C[grado()][$('#cond').value];const pl=c[0]==='plan';$('#literal').textContent=pl?c[1]:TEXTO[grado()][$('#cond').value];$('#cita-art').textContent=pl?`Plan de convivencia del centro${c[3]?', '+c[3]:''} (texto añadido por el usuario):`:`Art. ${ART[grado()]}.1.${c[0]} del Decreto 169/2026, texto literal:`;$('#explica').parentElement.hidden=pl;$('#explica').textContent=pl?'':EXPLICA[grado()][$('#cond').value];$('#frase').innerHTML=c[2].map(f=>`<option>${esc(f)}</option>`).join('')+'<option value="">Otro: lo describo en el detalle</option>'}
+function pintaFrase(){const c=C[grado()][$('#cond').value];const pl=c[0]==='plan';$('#literal').textContent='«'+(pl?c[1]:TEXTO[grado()][$('#cond').value])+'»';$('#cita-art').textContent=pl?`Plan de convivencia del centro${c[3]?', '+c[3]:''} (texto añadido por el usuario):`:`Art. ${ART[grado()]}.1.${c[0]} del Decreto 169/2026, texto literal:`;$('#explica').parentElement.hidden=pl;$('#explica').textContent=pl?'':EXPLICA[grado()][$('#cond').value];$('#frase').innerHTML=c[2].map(f=>`<option>${esc(f)}</option>`).join('')+'<option value="">Otro: lo describo en el detalle</option>'}
 function pintaMedidas(){
  const g=maxG(),prev=marcados('medidas'),agr=marcados('agra').length>0,sinAlt=tiene(['e','f','g','h']);
  const intro={L:'Las aplica el profesorado que observa la conducta (art. 44.1).',G:'Las aplica la dirección o, por delegación, jefatura de estudios o el equipo de gestión de la convivencia. El profesorado las propone.',M:'Exigen procedimiento disciplinario. Las letras a) a c) son una vía previa de la dirección, con aceptación voluntaria y motivación (arts. 46.1 y 49.1).'}[g];
@@ -602,8 +607,6 @@ function alertas(){
  if(modo==='expediente')expAvisos().forEach(t=>a.push(['',t]));
  $('#alertas').innerHTML=a.map(x=>`<div class="aviso ${x[0]}">${esc(x[1])}</div>`).join('');
 }
-const SUBJ=/\b(maleducad\w*|siempre|nunca|como de costumbre|obviamente|claramente|a propósito|provocador\w*|chul\w+|pasota|vag[oa]|insoportable|violent[oa]|agresiv[oa]|acosador\w*|ladr[oó]n\w*|mentiros\w*|gamberr\w*|falta de respeto)(?![\wáéíóúñ])/gi;
-function lint(){const m=(v('detalle')+' '+v('inmediata')).match(SUBJ);$('#lint').innerHTML=m?`<div class="aviso">Posibles valoraciones: ${esc([...new Set(m)].join(', '))}. Cuente lo que vio u oyó, sin juicios ni calificaciones (art. 7 de la Ley 8/2026).</div>`:''}
 function render(){
  lint();alertas();
  $('#fam-nota').textContent=famMarco();$('#fam-medbox').hidden=v('fam-tipo')!=='med';
@@ -611,7 +614,7 @@ function render(){
  $('#lista').innerHTML=hechos.map((h,i)=>`<div class="chip" style="--c:${COL[h.g]}"><span><b>${esc(may(refH(h)))}</b> ${esc(h.f||h.d)}</span><button type="button" data-q="${i}">Quitar</button></div>`).join('');
  $('#refbox').hidden=v('fuente')!=='ref';
  document.querySelectorAll('#sec-exp [data-doc]').forEach(e=>e.hidden=!e.dataset.doc.split(' ').includes(v('exp-doc')));
- if(!editando)$('#doc').innerHTML=cabecera()+DOCS[modo][1]();
+ if(!editando){$('#doc').innerHTML=cabecera()+DOCS[modo][1]();generado=$('#doc').innerText}else pintaRevision();
 }
 const di=t=>$('#estado').textContent=t;
 function fijaEdicion(on){editando=on;$('#doc').contentEditable=on;$('#editar').setAttribute('aria-pressed',on);$('#editar').textContent=on?'Descartar cambios y regenerar':'Editar texto';if(on)di('Mientras edita, el formulario no cambia el texto. Cambiar de documento descarta la edición.')}
@@ -627,8 +630,8 @@ const plano=()=>$('#doc').innerText.replace(/\n{3,}/g,'\n\n');
 function conFuente(h){const t=document.createElement('div');t.innerHTML=h;const f='font-family:\'Times New Roman\',serif;font-size:12pt';t.querySelectorAll('h3,h4,p,li,td,th,div,table').forEach(e=>e.style.cssText+=';'+f);return `<div style="${f.replace(/'/g,'&#39;')}">${t.innerHTML}</div>`}
 async function copia(){try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([conFuente($('#doc').innerHTML)],{type:'text/html'}),'text/plain':new Blob([plano()],{type:'text/plain'})})]);return true}catch(e){try{await navigator.clipboard.writeText(plano());return true}catch(_){const r=document.createRange();r.selectNodeContents($('#doc'));getSelection().removeAllRanges();getSelection().addRange(r);return false}}}
 const NOCOPIA='No se pudo copiar. El texto queda seleccionado: use Copiar del navegador.';
-$('#copiar').onclick=async()=>di(await copia()?'Texto copiado.':NOCOPIA);
-$('#imprimir').onclick=()=>{try{window.print();di('Si no se abre la impresión, use la copia alojada o el archivo de la app, o copie el texto.')}catch(e){di('Aquí no se puede imprimir. Copie el texto.')}};
+$('#copiar').onclick=async()=>puedeSalir()&&di(await copia()?'Texto copiado.':NOCOPIA);
+$('#imprimir').onclick=()=>{if(!puedeSalir())return;try{window.print();di('Si no se abre la impresión, use la copia alojada o el archivo de la app, o copie el texto.')}catch(e){di('Aquí no se puede imprimir. Copie el texto.')}};
 /* Word no muestra con fiabilidad imágenes data: en HTML; con logo se genera MHTML */
 function paraWord(h){const imgs=[];h=h.replace(/src="data:image\/png;base64,([^"]+)"/g,(_,d)=>{imgs.push(d);return `src="file:///C:/pc169/logo${imgs.length}.png"`});if(!imgs.length)return '\ufeff'+h;
  const b64=t=>{let x='';new TextEncoder().encode(t).forEach(c=>x+=String.fromCharCode(c));return btoa(x)},corta=t=>t.replace(/.{76}/g,'$&\r\n'),L='----=_pc169';
@@ -644,12 +647,12 @@ function ponLogo(l){logo=l;$('#quitalogo').hidden=!l;try{l?localStorage.setItem(
 $('#logofile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const falla=()=>di('No se pudo leer la imagen. Pruebe con un PNG o JPG.'),r=new FileReader();r.onerror=falla;r.onload=()=>{const i=new Image();i.onerror=falla;i.onload=()=>{const l=preparaLogo(i);if(!l)return falla();ponLogo(l);di('Logo añadido al documento.')};i.src=r.result};r.readAsDataURL(f)};
 $('#quitalogo').onclick=()=>{ponLogo(null);di('Logo quitado.')};
 try{const l=JSON.parse(localStorage.getItem('pc169logo'));if(logoOk(l)){logo=l;$('#quitalogo').hidden=false}}catch(e){}
-$('#descargar').onclick=()=>{let h='<html><head><meta charset="utf-8"><style>body,p,li,td,th,div{font-family:"Times New Roman",serif;font-size:12pt}h3,h4{font-family:"Times New Roman",serif;font-size:12pt}h3{text-align:center}.firmas div{margin-top:30pt}.hoja{border-collapse:collapse}.hoja th,.hoja td{border:1px solid #000;vertical-align:top;text-align:left}</style></head><body>'+$('#doc').innerHTML+'</body></html>';const b=new Blob([paraWord(h)],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`convivencia-${modo}-${v('fecha')||'sin-fecha'}.doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);di('Descarga solicitada. Si no aparece el archivo, copie el texto.')};
+$('#descargar').onclick=()=>{if(!puedeSalir())return;let h='<html><head><meta charset="utf-8"><style>body,p,li,td,th,div{font-family:"Times New Roman",serif;font-size:12pt}h3,h4{font-family:"Times New Roman",serif;font-size:12pt}h3{text-align:center}.firmas div{margin-top:30pt}.hoja{border-collapse:collapse}.hoja th,.hoja td{border:1px solid #000;vertical-align:top;text-align:left}</style></head><body>'+$('#doc').innerHTML+'</body></html>';const b=new Blob([paraWord(h)],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`convivencia-${modo}-${v('fecha')||'sin-fecha'}.doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);di('Descarga solicitada. Si no aparece el archivo, copie el texto.')};
 $('#editar').onclick=()=>{const on=!editando;fijaEdicion(on);if(!on){di('Texto regenerado.');render()}else $('#doc').focus()};
 $('#borrar').onclick=()=>{const b=$('#borrar');if(b.dataset.c){location.reload()}else{b.dataset.c=1;b.textContent='Pulse otra vez para borrar todo';setTimeout(()=>{delete b.dataset.c;b.textContent='Borrar parte'},4000)}};
 function correo(asunto,cuerpo){const a=document.createElement('a');a.href=`mailto:${encodeURIComponent(v('para')).replace(/%40/g,'@')}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;a.click()}
 $('#mailaviso').onclick=()=>{correo('Aviso de convivencia','Hay una comunicación de convivencia pendiente de revisar. Los datos se facilitarán por el cauce oficial del centro.\n\nUn saludo.');di('Revise y envíe el mensaje en su programa de correo, si se ha abierto.')};
-$('#mailtodo').onclick=async()=>{if(['pasos','hoja','expediente'].includes(modo)){di('La guía interna no se envía desde aquí. Elija otro documento.');return}if(!/@gobiernodecanarias\.org$/i.test(v('para'))){di('Para enviar el documento completo, escriba una dirección corporativa de la Consejería.');return}if(await copia()){correo('Documento de convivencia (confidencial)','[Pegue aquí el documento copiado]');di('Documento copiado. Péguelo en el mensaje y revise el destinatario.')}else di(NOCOPIA)};
+$('#mailtodo').onclick=async()=>{if(['pasos','hoja','expediente'].includes(modo)){di('La guía interna no se envía desde aquí. Elija otro documento.');return}if(!/@gobiernodecanarias\.org$/i.test(v('para'))){di('Para enviar el documento completo, escriba una dirección corporativa de la Consejería.');return}if(!puedeSalir())return;if(await copia()){correo('Documento de convivencia (confidencial)','[Pegue aquí el documento copiado]');di('Documento copiado. Péguelo en el mensaje y revise el destinatario.')}else di(NOCOPIA)};
 /* ---- Plan de convivencia del centro ---- */
 const BASE={C:{L:C.L.length,G:C.G.length,M:C.M.length},M:{L:M.L.length,G:M.G.length,M:M.M.length}};
 let plan=[];
@@ -668,22 +671,158 @@ $('#plan-exp').onclick=()=>{bajar('plan-convivencia.json',JSON.stringify({tipo:'
 $('#plan-imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>500000)throw 0;const d=JSON.parse(await f.text());if(d.tipo!=='plan')throw 0;const n=fundePlan(d.plan);cambiaPlan();di(`Elementos cargados: ${n}. Revíselos.`)}catch(_){di('No es un archivo de Plan válido.')}};
 try{plan=limpiaPlan(JSON.parse(localStorage.getItem('pc169plan')))}catch(e){}
 aplicaPlan();
-/* ---- Revisión antes de entregar ---- */
-const INI=/(?:^|[\s(«,])(?:[A-ZÁÉÍÓÚÑ]\.\s?){2,}/;
-function revisa(){
+/* ---- Revisión antes de entregar: personas, datos sensibles y contenido ---- */
+const palabras=t=>new Set(t.split(' '));
+/* Nombres que no se confunden con palabras corrientes: se señalan aunque se escriban en minúscula */
+const NOMBRES=palabras('aaron abel abraham acaymo achraf aday adam adrian adriana agoney agueda agustin ahmed ainara ainhoa airam aitana aitor alberto aldo alejandra alejandro alessandro alex alexander alexia alfonso alfredo alicia alison amaia amanda amelia amina amparo ana anabel anaya ancor andrea andres angela angeles angelica anna antonia antonio antony anuar ariadna ariana aridane armando arturo aroa ashley asier assia attenery aya ayoub ayoze aythami barbara beatriz begona belen beltran beneharo benjamin bentor bernardo bilal brahim brandon brenda brian bruno bryan camila candela carina carla carlos carlota carmelo carmen carolina catalina cathaysa cayetana cayetano cecilia celia cesar chaima christian christopher cinthia claudia cristian cristina cristobal dacil daida daila daniel daniela dario david dayana debora denis deborah diana diego dolores dunia dylan echedey eder edgar eduardo elena elias elisa elisabeth eloy elsa emilia emiliano emilio emma enrique eric erik erika ernesto esteban ester esther eugenia eva evelyn ezequiel fabian fabio fatima fatma fayna federico felipe felix fernanda fernando fran francesca francisca francisco gabriel gabriela gael garoe gerardo german giovanni giulia gisela gonzalo gregorio guacimara guadalupe guayarmina guillermo gustavo hamza hanae hassan haridian hector helena hiba hugo ian ibai ibrahim ichasagua idaira ignacio ikram ilias iman ines ingrid iratxe irene iriome iris irma isaac isabel isaias isidro ismael israel itahisa itziar ivan ivana izan jacinto jacob jaime jairo jan jandro janet jara javier jazmin jennifer jenifer jeremy jesica jessica jesus jimena joaquin joel johan johanna jonathan jonatan jonay jordan jordi jorge josefa josefina joshua josue jose juan juana judith julia julian juliana julieta karen karim karina karla katherine kevin khadija kilian laila lara larisa laura lautaro leandro leire leonardo leonel leticia lidia liliana lina lisandro lola lorena lorenzo lourdes luca lucas lucia luciana luciano lucrecia luis luisa luna macarena magdalena maite malak malena manuel manuela mara marcela marcelo marcial margarita maria mariam marian mariana mariano maribel marina mario marisa marisol marlon marta martin martina maryam mateo matias mauricio mauro maximiliano maya mayra mehdi melania melanie melissa meritxell mia miguel mikel milagros milena miriam moises mohamed mohammed monica moneyba mouad mustafa nabil nadia naiara naira nancy naomi natalia natanael nauzet nayara nayra nazaret nerea nestor nicolas nicole nieves noa noah noelia noemi nora norberto nuria octavio olalla olaya olga oliver omar orlando oscar osama otman oumaima pablo paco pamela paola patricia patricio paula paulina pedro pepe petra pino priscila rafael raimundo raisa ramiro ramon raquel raul rayan rayco rebeca reda reinaldo renata ricardo rita roberto rocio rodolfo rodrigo rogelio roman romina ronaldo rosalia rosario ruben rubi ruth ruyman sabrina said salma salome salvador samantha samara samir samira samuel sandra sandro santiago sara sarai saray saul sebastian selena sergio shakira sheila sheyla silvana silvia simon sofia sohaib sonia soraya stefania susana tamara tanausu tania tatiana teodoro teresa thais thiago tibiabin timanfaya tomas toni ubay uxue vanesa vanessa vera veronica vicente victor vilma virginia vladimir walter wendy wilson ximena yadira yaiza yamila yanira yasmin yassine yeray yesenia yessica yolanda yonathan youssef yousra yurena yvan zaida zainab zakaria zebenzui zoe zoraida zuleima');
+/* Nombres y apellidos que también son palabras corrientes: solo se señalan con mayúscula */
+const DUDOSOS=palabras('alba angel aurora blanca blanco bravo caballero cabrera calvo campos cano caridad carmona carrasco castillo castro clara concepcion consuelo cruz delgado diaz domingo duran esperanza estrella flores fuentes gallego gil gloria gracia guerrero iglesias julio leo leon libertad lopez loreto lozano luz mar marco marcos marquez mendez mercedes merino montero mora moreno nieto nubia parra pastor paz pena pilar prieto remedios reyes rios rivero rosa rosas rubio santos serrano sierra sol soledad soto trinidad valle vargas vega vera victoria victorio acosta aguilar alonso alvarez armas arrocha artiles batista bello benitez betancor betancort betancourt brito cabello cabral caceres camacho carballo carreno ceballos chinea concha contreras cordero cordoba correa cortes curbelo dario darias dominguez dorta duarte espinosa esteban falcon farina febles fernandez figueroa fleitas franco fraga fumero galvan garcia garrido gimenez gomez gonzalez gopar guedes guerra guillen gutierrez guzman henriquez heredia hernandez herrera hidalgo hierro ibanez izquierdo jimenez jorge lantigua lara ledesma lemes leyva linares llorente lorenzo lugo luque machin marichal marin marrero martin martinez matos medina mejia melian melendez mendoza mesa miranda molina monzon morales morin mujica munoz naranjo navarro negrin nunez ojeda oliva ortega ortiz padilla padron palacios pardo paredes pascual paz pena peraza perdomo perera perez pestano pina plasencia quevedo quintana quintero ramirez ramos ravelo redondo reina rios rivas rivera robaina robles rodriguez rojas roldan romero rosales ruiz saavedra saez salas salazar sanabria sanchez sanjuan santana santiago segura sepulveda sevilla silva socorro solis sosa suarez tejera toledo torres trujillo umpierrez valencia vallejo vazquez velazquez vera viera villalba zamora zapata zerpa');
+/* Mayúsculas habituales que no son personas */
+const NOPERSONA=palabras('el la los las un una unos unas en de del al y o a con por para sin sobre tras desde hasta ante que se su sus lo le les no si pero porque cuando como este esta estos estas ese esa eso esto aquel durante despues antes luego entonces ademas tambien segun yo tu usted ustedes ella ello ellos ellas me te nos mi mis ha han he hay fue era eran son es esta estaba estan dijo hizo cuando mientras aunque ayer hoy manana clase aula centro patio pasillo comedor guagua matematicas lengua castellana literatura ingles frances aleman italiano historia geografia fisica quimica biologia geologia educacion tecnologia musica plastica filosofia psicologia valores civicos eticos religion latin griego economia dibujo digitalizacion ciencias sociales naturales artistica fisico tutoria jefatura estudios direccion directora director profesora profesor profesorado orientacion orientadora orientador secretaria conserje conserjeria consejeria consejo escolar social plan convivencia decreto ley organica inspeccion canarias canaria gobierno ies ceip ceo eso bachillerato departamento equipo directivo gestion pincel ekade app alumnado alumno alumna familias familia representantes legales instagram tiktok whatsapp snapchat youtube google classroom drive teams meet zoom moodle evagd internet fuerteventura puerto rosario gran tenerife lanzarote palma gomera hierro espana lunes martes miercoles jueves viernes sabado domingo enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre navidad carnaval semana santa don dona sr sra sala biblioteca gimnasio cancha canchas banos aseos recreo gracias estimada estimado atentamente');
+const PARTIC=palabras('de del la las los y san santa da do');
+const sinT=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const RE_PAL=/[\p{L}]+(?:['’\-][\p{L}]+)*/gu;
+const INI=/(?<![\p{L}\p{N}])(?:\p{Lu}\.\s?){2,}/gu;
+const IDENT=[[/(?<![\p{L}\p{N}])[XYZ]?\d{7,8}[\s\-]?[A-Z](?![\p{L}\p{N}])/giu,'documento de identidad'],[/(?<![\d])(?:\+34[\s.]?)?[6-9]\d{2}(?:[\s.\-]?\d{2,3}){2,3}(?![\d])/g,'teléfono'],[/[\w.+\-]+@[\w\-]+\.[\w.\-]+/g,'dirección de correo'],[/(?<![\w.])@[\w.]{3,}/g,'usuario de red social']];
+const SENSIBLE=/(?<![\p{L}])(tdah|tea|asperger|autis\p{L}*|disl[eé]x\p{L}*|diagn[oó]stic\p{L}*|trastorno\p{L}*|medicaci[oó]n|medicad[oa]s?|depresi[oó]n|ansiedad|discapacidad|psiquiatr\p{L}*|terapia|enfermedad|embaraz\p{L}*|neae|neurol[oó]g\p{L}*|gitan[oa]s?|marroqu[ií]e?s?|extranjer[oa]s?|inmigrantes?|musulm[aá]n\p{L}*|homosexual\p{L}*|lesbiana|gay|bisexual|transexual|trans|servicios sociales|acogida|tutelad[oa]|divorci\p{L}*|adoptad[oa])(?![\p{L}])/giu;
+const SUBJ=/(?<![\p{L}])(maleducad\p{L}*|siempre|nunca|como de costumbre|como siempre|obviamente|claramente|evidentemente|sin duda|a propósito|adrede|con intención de|para fastidiar|quería|pretendía|provocador\p{L}*|chulesc\p{L}+|chul[oa]s?|pasota|vag[oa]|insoportable|violent[oa]|agresiv[oa]|acosador\p{L}*|ladr[oó]n\p{L}*|mentiros\p{L}*|gamberr\p{L}*|problemátic\p{L}+|conflictiv\p{L}+|falta de respeto|mala actitud|mal comportamiento|como un loco|como una loca)(?![\p{L}])/giu;
+const unicos=a=>[...new Set(a)];
+function lint(){
+ const m=(v('detalle')+' '+v('inmediata')).match(SUBJ),p=unicos(personas([{id:'detalle',t:v('detalle')},{id:'cita',t:v('cita')}]).map(x=>x.n));
+ $('#lint').innerHTML=(m?`<div class="aviso">Posibles valoraciones: ${esc(unicos(m).join(', '))}. Cuente lo que vio u oyó, sin juicios ni calificaciones (art. 7 de la Ley 8/2026).</div>`:'')+(p.length?`<div class="aviso rojo">Posible nombre de persona: ${esc(p.join(', '))}. Si es un tercero, no escriba su nombre.</div>`:'')}
+/* Nombres permitidos: quienes el propio formulario identifica con su función */
+const permitidos=new Set();
+const tokens=t=>(t.match(RE_PAL)||[]).map(sinT);
+function propios(){return new Set(['alumno','docente','centro','fam-dest','exp-instructor','exp-director'].flatMap(id=>tokens(v(id))))}
+function listaGrupo(){return v('rev-lista').split(/[\n;]+/).map(x=>x.trim()).filter(Boolean)}
+function personas(textos){
+ const mios=propios(),lista=new Set(listaGrupo().flatMap(n=>tokens(n)).filter(w=>w.length>1&&!PARTIC.has(w))),sal=[];
+ for(const {id,t} of textos){
+  const ws=[...t.matchAll(RE_PAL)].map(m=>{const w=m[0],k=sinT(w),i=m.index,may=/^\p{Lu}/u.test(w),antes=t.slice(0,i).replace(/[ \t]+$/,''),inicio=!antes||/[.!?:\n«»"“”(¿¡•\-–—]$/.test(antes);
+   let s=null;
+   if(!mios.has(k)){
+    if(lista.has(k))s='lista';
+    else if(!NOPERSONA.has(k)||(may&&!inicio&&NOMBRES.has(k))){
+     if(NOMBRES.has(k))s='nombre';
+     else if(may&&DUDOSOS.has(k))s='nombre';
+     else if(may&&!inicio&&w.length>2&&w!==w.toUpperCase())s='mayus'}}
+   return {w,k,i,fin:i+w.length,s,may}});
+  for(let a=0;a<ws.length;a++){if(!ws[a].s)continue;let b=a,s=ws[a].s;
+   for(let j=a+1;j<ws.length;j++){const hueco=t.slice(ws[b].fin,ws[j].i);if(ws[j].s&&/^ +$/.test(hueco)){b=j;if(ws[j].s==='lista')s='lista';continue}if(PARTIC.has(ws[j].k)&&/^ +$/.test(hueco)&&ws[j+1]&&ws[j+1].s&&ws[j+1].may&&/^ +$/.test(t.slice(ws[j].fin,ws[j+1].i)))continue;break}
+   sal.push({id,n:t.slice(ws[a].i,ws[b].fin),s});a=b}}
+ return sal;
+}
+/* Qué campos escritos por el usuario entran en cada documento */
+const LIBRES={parte:['materia','quien','testigos','inmediata','antec','obs','aud-conv','aud-practica','aud-apoyo'],familia:['materia','obs','fam-adopta','fam-aplica','fam-lugar','fam-contacto','fam-texto'],audiencia:['materia','version','aud-pruebas','aud-obs','aud-conv','aud-asisten','aud-practica','aud-apoyo'],pasos:[],hoja:[],expediente:['exp-hechos','exp-caut','exp-aleg','exp-valor','exp-probados','exp-motivo','obs']};
+let generado='';
+function textosRevisables(){
+ if(['pasos','hoja'].includes(modo))return [];
+ const t=[];
+ if(modo!=='expediente')hechos.forEach((h,i)=>{if(h.d)t.push({id:'hecho-d',i,t:h.d});if(h.c)t.push({id:'hecho-c',i,t:h.c})});
+ LIBRES[modo].forEach(id=>{if($('#'+id)&&v(id))t.push({id,t:v(id)})});
+ const doc=sinT($('#doc').innerText.replace(/\s+/g,' '));
+ const sal=t.filter(x=>doc.includes(sinT(x.t.split('\n')[0].trim().replace(/\s+/g,' ').replace(/[.]+$/,'').slice(0,25))));
+ if(editando){const base=new Set(generado.split('\n').map(l=>l.trim()));const nuevo=$('#doc').innerText.split('\n').map(l=>l.trim()).filter(l=>l&&!base.has(l)).join('\n');if(nuevo)sal.push({id:'edicion',t:nuevo})}
+ return sal;
+}
+const NOMCAMPO={'hecho-d':'detalle de un hecho','hecho-c':'palabras textuales',edicion:'texto editado a mano'};
+const nombreCampo=id=>NOMCAMPO[id]||(document.querySelector(`label[for="${id}"]`)?.textContent||id).replace(/\s*\(.*\)\s*$/,'');
+function hallazgos(textos){
+ const nombres=new Map(),datos=[];
+ const mete=(n,tipo,id)=>{const k=sinT(n);if(permitidos.has(k))return;const x=nombres.get(k)||{k,n,tipo,campos:new Set()};if(tipo==='lista')x.tipo=tipo;x.campos.add(nombreCampo(id));nombres.set(k,x)};
+ personas(textos).forEach(p=>mete(p.n,p.s,p.id));
+ for(const {id,t} of textos){
+  (t.match(INI)||[]).forEach(x=>mete(x.trim(),'iniciales',id));
+  if(id!=='fam-contacto')for(const [re,que] of IDENT)(t.match(re)||[]).forEach(x=>mete(x.trim(),que,id));
+  if(id!=='hecho-c'){const m=t.match(SENSIBLE);if(m)datos.push(`«${unicos(m).join('», «')}» (${nombreCampo(id)})`)}}
+ return {nombres:[...nombres.values()],datos:unicos(datos)};
+}
+/* ---- Errores de contenido ---- */
+const palabraEn=(re,t)=>new RegExp('(?<![\\p{L}])(?:'+re+')(?![\\p{L}])','iu').test(t);
+function contenido(textos){
+ const e=[],hoyI=new Date().toLocaleDateString('en-CA',{timeZone:'Atlantic/Canary'}),f=v('fecha'),c=v('conocido');
+ if(f&&f>hoyI)e.push('La fecha de los hechos es posterior a hoy.');
+ if(c&&c>hoyI)e.push('La fecha en que se conocen es posterior a hoy.');
+ if(f&&c&&c<f)e.push('La fecha en que se conocen es anterior a la de los hechos.');
+ if(v('hora')&&(v('hora')<'07:00'||v('hora')>'22:30'))e.push(`Compruebe la hora de los hechos (${v('hora')}).`);
+ if(f&&$('#lugar').selectedOptions[0].text==='en el aula'&&[0,6].includes(new Date(f+'T12:00:00Z').getUTCDay()))e.push('La fecha de los hechos cae en fin de semana y el lugar es el aula.');
+ const af=v('aud-fecha'),oido=v('oido');
+ if(['parte','familia','audiencia','expediente'].includes(modo)){
+  if(af&&f&&af<f)e.push('La audiencia tiene una fecha anterior a los hechos.');
+  if(af&&af>hoyI&&oido!=='pend')e.push('La audiencia consta como realizada u ofrecida, pero su fecha es posterior a hoy.');
+  if(af&&f&&af===f&&v('hora')&&v('aud-hora')&&v('aud-hora')<v('hora'))e.push('La audiencia tiene una hora anterior a la de los hechos.');
+  if(oido==='si'&&!v('version'))e.push('La audiencia consta como celebrada, pero no se recogen manifestaciones.');
+  if(oido!=='si'&&v('version'))e.push('Hay manifestaciones escritas, pero la audiencia no consta como celebrada.')}
+ if(modo==='familia'&&v('fam-tipo')==='cita'&&v('fam-fecha')&&v('fam-fecha')<hoyI)e.push('La cita a la familia tiene una fecha ya pasada.');
+ const orden=[['pl-adop','la adopción de medidas',f,'los hechos'],['pl-incoa','la incoación',c,'el conocimiento de los hechos'],['pl-notinc','la notificación de la incoación',v('pl-incoa'),'la incoación'],['pl-instr','el inicio de la instrucción',v('pl-incoa'),'la incoación'],['pl-notprop','la notificación de la propuesta',v('pl-notinc'),'la notificación de la incoación'],['pl-notres','la notificación de la resolución',v('pl-notprop'),'la notificación de la propuesta']];
+ if(['pasos','expediente','hoja'].includes(modo))orden.forEach(([id,n,antes,m])=>{if(v(id)&&antes&&v(id)<antes)e.push(`La fecha de ${n} es anterior a la de ${m}.`)});
+ if(['parte','familia','audiencia'].includes(modo)){
+  const vistos=new Set();
+  hechos.forEach((h,i)=>{const n=`Hecho ${i+1}`,k=h.g+h.l+'|'+h.f+'|'+h.d+'|'+h.c;if(vistos.has(k))e.push(n+': está repetido.');vistos.add(k);
+   if(/siguiente|que se detalla|que se detallan|que se transcriben|que se indica/i.test(h.f)&&!h.d&&!h.c)e.push(`${n}: la frase anuncia algo que no se concreta. Quítelo y añádalo con el detalle.`);
+   else if(/siguiente|que se transcriben/i.test(h.f)&&/transcriben|expresiones/i.test(h.f)&&!h.c)e.push(`${n}: faltan las palabras textuales.`);
+   if(v('fuente')!=='directo'&&palabraEn('vi|observé|escuché|oí|presencié|comprobé|me dijo|me insultó|me contestó',h.d))e.push(`${n}: dice que usted lo presenció, pero consta que se lo comunicaron otras personas.`);
+   const todo=h.f+' '+h.d,mx=maxG();
+   if(h.g!=='M'&&palabraEn('golpe\\p{L}*|golpeó|pegó|puñetazo|patada|agredi\\p{L}*|agresión|navaja|cuchillo|amenaz\\p{L}*',todo))e.push(`${n}: describe una posible agresión, amenaza u objeto peligroso y está calificado como ${NOM[h.g]}. Compare con el art. 39.`);
+   if(h.g!=='M'&&palabraEn('grabó|grabando|fotografió|difundió|publicó|subió (?:un|una|el|la) (?:vídeo|video|foto)',todo))e.push(`${n}: menciona grabación o difusión. Compare con el art. 39.1 n.`);
+   if(h.g==='L'&&palabraEn('otra vez|de nuevo|reiterad\\p{L}*|repetidamente|varias veces|continuamente',todo))e.push(`${n}: habla de repetición y está calificado como leve. Compare con el art. 38.`);
+   if(v('genero')==='a'?palabraEn('el alumno',h.d):palabraEn('la alumna',h.d))e.push(`${n}: el detalle dice «${v('genero')==='a'?'el alumno':'la alumna'}». Compruebe que se refiere a otra persona.`)});
+  if(!v('antec')&&hechos.some(h=>(h.g==='G'&&['a','d','g'].includes(h.l))||/reiter|repetid|de nuevo|acumula/i.test(h.f+' '+h.d)))e.push('Se alega reiteración y no constan antecedentes documentados.')}
+ const ids=modo==='audiencia'?[]:marcados('medidas');
+ if(['parte','familia','expediente'].includes(modo)){
+  const lug=$('#lugar').selectedOptions[0].text;
+  if(ids.some(i=>i==='45.2.d'||i==='46.1.c')&&!/comedor|transporte/.test(lug))e.push('Ha marcado la suspensión de comedor o transporte, pero el lugar de los hechos no es ninguno de los dos.');
+  if(ids.includes('44.1.i')&&!hechos.some(h=>/móvil/i.test(h.f+' '+h.d+' '+h.r)))e.push('Ha marcado la retirada del móvil, pero ningún hecho lo menciona.')}
+ for(const {id,t} of textos){const n=nombreCampo(id),dob=t.match(/(?<![\p{L}])(\p{L}{2,})[ \t]+\1(?![\p{L}])/iu);
+  if(dob)e.push(`Palabra repetida «${dob[0]}» (${n}).`);
+  const cuenta=ch=>t.split(ch).length-1;
+  if(cuenta('(')!==cuenta(')')||cuenta('«')!==cuenta('»')||cuenta('"')%2)e.push(`Revise paréntesis o comillas sin cerrar (${n}).`);
+  if(id==='hecho-c'&&/^[«"“]/.test(t.trim()))e.push('Palabras textuales: no escriba las comillas; la app ya las añade.');
+  if(id!=='hecho-c'&&id!=='version'){const m=t.match(SUBJ);if(m)e.push(`Posibles valoraciones en ${n}: ${unicos(m).join(', ')}.`)}}
+ const huecos=unicos($('#doc').innerText.match(/\[[^\]\n]{1,120}\]/g)||[]);
+ if(huecos.length)e.push('Quedan huecos sin rellenar: '+huecos.slice(0,6).join(' ')+(huecos.length>6?' …':''));
+ return unicos(e);
+}
+function pendientes(){
  const r=[];
  if(!hechos.length)r.push('No ha añadido ningún hecho.');
  for(const [id,t] of [['centro','el centro'],['alumno','el nombre del alumno o alumna'],['grupo','el grupo'],['docente','quién informa']])if(!v(id))r.push('Falta '+t+'.');
  if(['parte','familia'].includes(modo)){if(v('oido')==='pend')r.push('La audiencia consta como pendiente.');if(!marcados('medidas').length)r.push('No hay medidas marcadas.')}
  if(modo==='expediente'){const req={inc:['exp-instructor','exp-director','exp-hechos','exp-caut'],notinc:['exp-instructor','exp-director','exp-hechos','pl-incoa'],alt:['exp-director','exp-hechos','exp-motivo'],prop:['exp-instructor','exp-hechos','exp-aleg','exp-valor'],res:['exp-instructor','exp-director','exp-probados','exp-motivo','exp-sentido','pl-incoa']}[v('exp-doc')];
   const nom={'exp-instructor':'la persona instructora','exp-director':'la persona titular de la dirección','exp-hechos':'los hechos','exp-caut':'lo decidido sobre medidas provisionales','pl-incoa':'la fecha de incoación (en «Fechas para calcular plazos»)','exp-motivo':'la motivación','exp-aleg':'las alegaciones y testimonios','exp-valor':'la valoración','exp-probados':'los hechos probados','exp-sentido':'el sentido de la resolución'};
-  req.forEach(id=>{if(!v(id))r.push('Falta '+nom[id]+'.')});if(['prop','res','alt'].includes(v('exp-doc'))&&v('exp-sentido')!=='sob'&&!med46().length)r.push('No hay medidas del art. 46 marcadas.')}
- const libres={familia:['detalle','cita','obs','fam-texto','fam-aplica'],audiencia:['detalle','cita','version','aud-pruebas','aud-obs'],expediente:['exp-hechos','exp-aleg','exp-valor','exp-probados','exp-motivo','exp-caut','obs'],parte:['inmediata','antec','obs']}[modo];
- if(libres&&(INI.test($('#doc').innerText)||libres.some(id=>INI.test(v(id)))))r.push('Hay posibles iniciales de personas: compruebe que puede identificarlas quien reciba el documento.');
+  req.forEach(id=>{if(!v(id))r.push((/^(los|las) /.test(nom[id])?'Faltan ':'Falta ')+nom[id]+'.')});if(['prop','res','alt'].includes(v('exp-doc'))&&v('exp-sentido')!=='sob'&&!med46().length)r.push('No hay medidas del art. 46 marcadas.')}
  return r;
 }
-function pintaRevision(){const r=revisa();$('#revision').innerHTML=`<div class="aviso">${r.length?`<b>Revise antes de entregar (${r.length}):</b><ul>${r.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<b>No se detectan campos pendientes de los que se comprueban.</b> '}La app no detecta nombres de terceros ni errores de contenido: lea el documento completo.</div>`}
+let actual={total:0,firma:''},visto='';
+const TIPO={lista:'está en su lista de personas',nombre:'parece un nombre o apellido',mayus:'mayúscula a mitad de frase: puede ser un nombre',iniciales:'iniciales: pueden identificar a alguien'};
+function pintaRevision(){
+ const textos=textosRevisables(),p=pendientes(),h=hallazgos(textos),e=contenido(textos);
+ const total=p.length+h.nombres.length+h.datos.length+e.length;
+ const firma=JSON.stringify([modo,$('#doc').innerText]);
+ actual={total,firma,nombres:h.nombres};
+ const lista=(t,l)=>l.length?`<p><b>${t} (${l.length})</b></p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+ let s='';
+ if(h.nombres.length)s+=`<div class="aviso rojo"><b>Posibles personas identificadas (${h.nombres.length})</b>${h.nombres.map((x,i)=>`<div class="hall"><p>«<b>${esc(x.n)}</b>»: ${esc(TIPO[x.tipo]||x.tipo)}. En: ${esc([...x.campos].join(', '))}.</p><div class="botones">${x.campos.has(NOMCAMPO.edicion)?'<span>Corríjalo en el texto editado.</span>':`<button type="button" data-cambia="${i}">Cambiar por «otra persona»</button>`}<button type="button" data-vale="${i}">Es correcto, dejarlo</button></div></div>`).join('')}</div>`;
+ const resto=lista('Datos delicados: déjelos solo si son imprescindibles',h.datos)+lista('Posibles errores de contenido',e)+lista('Campos pendientes',p);
+ if(resto)s+=`<div class="aviso">${resto}</div>`;
+ if(!total)s+='<div class="aviso"><b>La revisión automática no encuentra problemas.</b></div>';
+ s+='<p class="nota">La revisión es automática y puede fallar: un apodo, un nombre poco común o en minúscula, o un error de redacción pueden pasar sin aviso. Para detectar mejor los nombres, pegue la lista del grupo en «Revisión de nombres». Lea el documento completo.</p>';
+ if(total)s+=`<label class="chk"><input type="checkbox" id="rev-visto"${visto===firma?' checked':''}><span>He leído el documento completo y revisado los avisos. Quiero usarlo así.</span></label>`;
+ $('#revision').innerHTML=s;
+}
+function puedeSalir(){pintaRevision();if(!actual.total||visto===actual.firma)return true;di('Antes de sacar el documento, revise los avisos y marque la casilla de revisión.');$('#revision').scrollIntoView();return false}
+$('#revision').addEventListener('change',e=>{if(e.target.id==='rev-visto'){visto=e.target.checked?actual.firma:'';if(e.target.checked)di('Revisión confirmada para este texto. Si cambia, tendrá que confirmarla de nuevo.')}});
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+$('#revision').addEventListener('click',e=>{const a=e.target.dataset.cambia,b=e.target.dataset.vale;
+ if(b!==undefined){permitidos.add(actual.nombres[+b].k);pintaRevision();return}
+ if(a===undefined)return;
+ if(editando){di('Está editando el texto: corríjalo a mano o descarte los cambios antes.');return}
+ const n=actual.nombres[+a].n,re=new RegExp('(?<![\\p{L}\\p{N}@])'+escRe(n)+(/\.$/.test(n)?'':'(?![\\p{L}\\p{N}])'),DUDOSOS.has(sinT(n))?'gu':'giu'),pon=(t,s)=>t.replace(re,s);
+ LIBRES[modo].concat(['detalle','cita']).forEach(id=>{const c=$('#'+id);if(c)c.value=pon(c.value,'otra persona')});
+ if(modo!=='expediente')hechos.forEach(x=>{x.d=pon(x.d,'otra persona');x.c=pon(x.c,'(nombre omitido)')});
+ render();di('Sustituido. Lea la frase para comprobar que sigue teniendo sentido.')});
 new MutationObserver(pintaRevision).observe($('#doc'),{childList:true});
+$('#doc').addEventListener('input',()=>pintaRevision());
 /* ---- Perfil ---- */
 const PERFIL={doc:['Profesorado',0,['parte','audiencia','familia','pasos']],tut:['Tutoría',1,['familia','pasos','hoja']],dir:['Equipo directivo',2,['audiencia','pasos','hoja','expediente']]};
 function ponPerfil(k,usuario){const c=PERFIL[k];$('#perfil').value=c?k:'';document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('rec',!!c&&c[2].includes(b.dataset.m)));
@@ -694,7 +833,7 @@ const PASOS=['Hechos','Datos del parte','Audiencia y circunstancias','Medidas','
 let pasoAct=1,guiado=true;
 (function(){const f=$('#form'),marca=(el,n)=>{if(el)el.dataset.paso=n};
  [...f.children].forEach(el=>{const sm=el.querySelector(':scope>summary'),t=sm?sm.textContent:'';
-  marca(el,el.matches('section')&&!el.id?1:t.startsWith('Datos del parte')?2:el.id==='sec-aud'||t.startsWith('Circunstancias')?3:t.startsWith('Medidas')?4:['sec-fam','sec-exp','sec-fechas'].includes(el.id)?5:6)});
+  marca(el,el.matches('section')&&!el.id?1:t.startsWith('Datos del parte')?2:el.id==='sec-aud'||t.startsWith('Circunstancias')?3:t.startsWith('Medidas')?4:['sec-fam','sec-exp','sec-fechas','sec-rev'].includes(el.id)?5:6)});
  marca($('#salida'),5);$('#g-paso').innerHTML=PASOS.map((t,i)=>`<option value="${i+1}">${i+1} de ${PASOS.length}: ${t}</option>`).join('')})();
 function irPaso(n,mueve){pasoAct=Math.max(1,Math.min(PASOS.length,n));$('#g-paso').value=pasoAct;$('#g-ant').disabled=pasoAct===1;$('#g-sig').disabled=pasoAct===PASOS.length;
  document.querySelectorAll('[data-paso]').forEach(e=>{const on=+e.dataset.paso===pasoAct;e.classList.toggle('activo',on);if(on&&guiado&&e.tagName==='DETAILS'&&pasoAct<5)e.open=true});if(mueve)$('#guia').scrollIntoView()}
@@ -706,7 +845,7 @@ $('.ir').onclick=e=>{e.preventDefault();verDoc()};
 $('#exp-traer').onclick=()=>{if(!hechos.length){di('No hay hechos en el parte.');return}if(v('exp-hechos')){di('El campo de hechos ya tiene texto. Bórrelo si quiere traer los del parte.');return}$('#exp-hechos').value=hechos.map(x=>{let t=x.f?`${may(art())} ${x.f}`:'';if(x.d)t=t?`${t}: ${x.d}`:x.d;return frasePunto(t)+(x.c?` Palabras textuales: «${x.c}».`:'')}).join('\n');render()};
 /* ---- Caso cifrado: AES-GCM con clave derivada por PBKDF2 ---- */
 const ITER=600000,GRUPOS=['medidas','aten','agra','fam-colab'],FUERA=['perfil','logofile','recordar'];
-const campos=()=>[...document.querySelectorAll('#form input[id],#form select[id],#form textarea[id]')].filter(e=>!['file','password','checkbox','radio'].includes(e.type)&&!/^(caso-|plan-|g-)/.test(e.id)&&!FUERA.includes(e.id));
+const campos=()=>[...document.querySelectorAll('#form input[id],#form select[id],#form textarea[id]')].filter(e=>!['file','password','checkbox','radio'].includes(e.type)&&!/^(caso-|plan-|g-|rev-)/.test(e.id)&&!FUERA.includes(e.id));
 const b64=u=>{let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(t)};
 const deb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function clave(pw,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:ITER},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
