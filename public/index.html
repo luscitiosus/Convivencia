@@ -116,7 +116,10 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 <details class="bloque" open><summary>Medidas (arts. 44 a 46)</summary><div id="medidas"></div>
 <label for="obs">Duración, condiciones u otras medidas del Plan de convivencia</label><textarea id="obs"></textarea></details>
 
-<details class="bloque"><summary>Ajustes</summary>
+<details class="bloque"><summary>Logo y ajustes</summary>
+<label for="logofile">Logo del encabezado (PNG o JPG de su dispositivo)</label><input type="file" id="logofile" accept="image/png,image/jpeg">
+<p class="nota">Se pasa a blanco y negro y aparece arriba a la derecha. La imagen no se envía a ningún servidor y se recuerda solo en este navegador. Úselo si está autorizado a usar ese logo y conforme a su manual de identidad.</p>
+<div class="botones"><button type="button" id="quitalogo" hidden>Quitar logo</button></div>
 <label for="festivos">Días no lectivos próximos (AAAA-MM-DD, separados por comas)</label><input id="festivos" data-k>
 <label for="leyref">Ley de autoridad del profesorado: número y fecha, y BOC en que se publique</label><input id="leyref" data-k placeholder="Dejar vacío hasta comprobar su publicación">
 <p class="nota">Aprobada por el Parlamento en octubre de 2026. Al preparar esta versión (28/11/2026) no se localizó su publicación en el BOC. Antes de rellenar, compruebe también que la presunción de veracidad sigue en su artículo 7.</p>
@@ -288,7 +291,9 @@ const M={
 L:[['44.1.a','participación en mediación formal u otro procedimiento de resolución pacífica'],['44.1.b','reconocimiento de la inadecuación de la conducta ante las personas perjudicadas'],['44.1.c','actividades de aprendizaje de pautas de conducta adecuadas'],['44.1.d','compromiso escrito de mejora del comportamiento'],['44.1.e','reflexión sobre la conducta y sus consecuencias'],['44.1.f','apercibimiento verbal, con comunicación a la tutoría o a jefatura de estudios'],['44.1.g','comunicación a la familia por los cauces del centro'],['44.1.h','trabajos o tareas de reparación del daño','aut'],['44.1.i','retirada y custodia del móvil hasta el final de la jornada, según la normativa vigente']],
 G:[['45.2.a','participación en mediación formal u otro procedimiento de resolución pacífica'],['45.2.b','cambio de grupo temporal o definitivo'],['45.2.c','suspensión de asistencia a clases de una o varias materias (máximo 3 días lectivos)'],['45.2.d','suspensión de comedor o transporte (máximo 3 días lectivos; solo si los hechos ocurrieron en esos servicios)'],['45.2.e','suspensión de actividades extraescolares (hasta fin de trimestre; si es en su último mes, hasta fin del siguiente)'],['45.2.f','suspensión de actividades complementarias (hasta fin de trimestre; si es en su último mes, hasta fin del siguiente)'],['45.2.g','trabajos educativos o servicios a la comunidad educativa para reparar el daño','aut'],['45.4.a','suspensión de asistencia a clases de una o varias materias de 3 a 10 días lectivos, sin pérdida de evaluación continua','agr'],['45.4.b','suspensión de asistencia al centro de 3 a 10 días lectivos, sin pérdida de evaluación continua','agr'],['45.4.c','suspensión de una medida de compensación, si los hechos ocurrieron al aplicarla','agr']],
 M:[['46.1.a','suspensión de asistencia al centro de 11 a 20 días lectivos, sin pérdida de evaluación continua y con trabajos bajo seguimiento','alt'],['46.1.b','suspensión de actividades extraescolares o complementarias, como máximo hasta fin de curso','alt'],['46.1.c','suspensión de transporte o comedor, como máximo hasta fin de curso, si los hechos ocurrieron en esos servicios','alt'],['46.1.d','inhabilitación para cursar estudios en el centro hasta fin de curso','exp'],['46.1.e','inhabilitación definitiva para cursar estudios en el centro','exp']]};
-let hechos=[],modo='parte',editando=false;
+let hechos=[],modo='parte',editando=false,logo=null;
+const logoOk=l=>!!l&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(l.src)&&l.w>0&&l.h>0;
+const cabecera=()=>logo?`<p class="logo" align="right" style="text-align:right;margin:0 0 8pt"><img src="${logo.src}" width="${+logo.w}" height="${+logo.h}" alt="Logotipo"></p>`:'';
 const grado=()=>$('input[name=g]:checked').value;
 const maxG=()=>hechos.some(h=>h.g==='M')?'M':hechos.some(h=>h.g==='G')?'G':hechos.length?'L':grado();
 const tiene=ls=>hechos.some(h=>h.g==='M'&&ls.includes(h.l));
@@ -380,7 +385,7 @@ function render(){
  lint();alertas();
  $('#lista').innerHTML=hechos.map((h,i)=>`<div class="chip" style="--c:${COL[h.g]}"><span><b>Art. ${ART[h.g]}.1.${h.l}</b> ${esc(h.f||h.d)}</span><button type="button" data-q="${i}">Quitar</button></div>`).join('');
  $('#refbox').hidden=v('fuente')!=='ref';
- if(!editando)$('#doc').innerHTML=DOCS[modo][1]();
+ if(!editando)$('#doc').innerHTML=cabecera()+DOCS[modo][1]();
 }
 const di=t=>$('#estado').textContent=t;
 function fijaEdicion(on){editando=on;$('#doc').contentEditable=on;$('#editar').setAttribute('aria-pressed',on);$('#editar').textContent=on?'Descartar cambios y regenerar':'Editar texto';if(on)di('Mientras edita, el formulario no cambia el texto. Cambiar de documento descarta la edición.')}
@@ -396,7 +401,22 @@ async function copia(){try{await navigator.clipboard.write([new ClipboardItem({'
 const NOCOPIA='No se pudo copiar. El texto queda seleccionado: use Copiar del navegador.';
 $('#copiar').onclick=async()=>di(await copia()?'Texto copiado.':NOCOPIA);
 $('#imprimir').onclick=()=>{try{window.print();di('Si no se abre la impresión, use la copia alojada o el archivo de la app, o copie el texto.')}catch(e){di('Aquí no se puede imprimir. Copie el texto.')}};
-$('#descargar').onclick=()=>{const b=new Blob(['﻿<html><head><meta charset="utf-8"><style>body{font-family:"Book Antiqua",Palatino,serif;font-size:11pt}h3{text-align:center}.firmas div{margin-top:30pt}</style></head><body>'+$('#doc').innerHTML+'</body></html>'],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`convivencia-${modo}-${v('fecha')||'sin-fecha'}.doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);di('Descarga solicitada. Si no aparece el archivo, copie el texto.')};
+/* Word no muestra con fiabilidad imágenes data: en HTML; con logo se genera MHTML */
+function paraWord(h){const imgs=[];h=h.replace(/src="data:image\/png;base64,([^"]+)"/g,(_,d)=>{imgs.push(d);return `src="file:///C:/pc169/logo${imgs.length}.png"`});if(!imgs.length)return '\ufeff'+h;
+ const b64=t=>{let x='';new TextEncoder().encode(t).forEach(c=>x+=String.fromCharCode(c));return btoa(x)},corta=t=>t.replace(/.{76}/g,'$&\r\n'),L='----=_pc169';
+ const parte=(tipo,loc,d)=>`--${L}\r\nContent-Type: ${tipo}\r\nContent-Transfer-Encoding: base64\r\nContent-Location: ${loc}\r\n\r\n${corta(d)}\r\n`;
+ return `MIME-Version: 1.0\r\nContent-Type: multipart/related; boundary="${L}"; type="text/html"\r\n\r\n`+parte('text/html; charset="utf-8"','file:///C:/pc169/doc.htm',b64(h))+imgs.map((d,i)=>parte('image/png',`file:///C:/pc169/logo${i+1}.png`,d)).join('')+`--${L}--\r\n`}
+/* Escala de grises sobre blanco y recorte de márgenes */
+function preparaLogo(img){const k=Math.min(1,700/Math.max(img.width,img.height)),W=Math.round(img.width*k),H=Math.round(img.height*k),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);
+ const d=x.getImageData(0,0,W,H),p=d.data;let x0=W,y0=H,x1=-1,y1=-1;for(let i=0;i<p.length;i+=4){const g=Math.round(.299*p[i]+.587*p[i+1]+.114*p[i+2]);p[i]=p[i+1]=p[i+2]=g;if(g<245){const n=i/4,u=n%W,t=Math.floor(n/W);if(u<x0)x0=u;if(u>x1)x1=u;if(t<y0)y0=t;if(t>y1)y1=t}}
+ if(x1<0)return null;x.putImageData(d,0,0);const w=x1-x0+1,h=y1-y0+1,r=document.createElement('canvas');r.width=w;r.height=h;r.getContext('2d').drawImage(c,x0,y0,w,h,0,0,w,h);
+ const f=Math.min(160/w,100/h);return {src:r.toDataURL('image/png'),w:Math.round(w*f),h:Math.round(h*f)}}
+function ponLogo(l){logo=l;$('#quitalogo').hidden=!l;try{l?localStorage.setItem('pc169logo',JSON.stringify(l)):localStorage.removeItem('pc169logo')}catch(e){}
+ const d=$('#doc'),v=d.querySelector('.logo');if(editando){if(v)v.remove();d.insertAdjacentHTML('afterbegin',cabecera())}else render()}
+$('#logofile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const falla=()=>di('No se pudo leer la imagen. Pruebe con un PNG o JPG.'),r=new FileReader();r.onerror=falla;r.onload=()=>{const i=new Image();i.onerror=falla;i.onload=()=>{const l=preparaLogo(i);if(!l)return falla();ponLogo(l);di('Logo añadido al documento.')};i.src=r.result};r.readAsDataURL(f)};
+$('#quitalogo').onclick=()=>{ponLogo(null);di('Logo quitado.')};
+try{const l=JSON.parse(localStorage.getItem('pc169logo'));if(logoOk(l)){logo=l;$('#quitalogo').hidden=false}}catch(e){}
+$('#descargar').onclick=()=>{let h='<html><head><meta charset="utf-8"><style>body{font-family:"Book Antiqua",Palatino,serif;font-size:11pt}h3{text-align:center}.firmas div{margin-top:30pt}</style></head><body>'+$('#doc').innerHTML+'</body></html>';const b=new Blob([paraWord(h)],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`convivencia-${modo}-${v('fecha')||'sin-fecha'}.doc`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);di('Descarga solicitada. Si no aparece el archivo, copie el texto.')};
 $('#editar').onclick=()=>{const on=!editando;fijaEdicion(on);if(!on){di('Texto regenerado.');render()}else $('#doc').focus()};
 $('#borrar').onclick=()=>{const b=$('#borrar');if(b.dataset.c){location.reload()}else{b.dataset.c=1;b.textContent='Pulse otra vez para borrar todo';setTimeout(()=>{delete b.dataset.c;b.textContent='Borrar parte'},4000)}};
 function correo(asunto,cuerpo){const a=document.createElement('a');a.href=`mailto:${encodeURIComponent(v('para')).replace(/%40/g,'@')}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;a.click()}
