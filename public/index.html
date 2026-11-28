@@ -51,10 +51,12 @@ button.p,button[aria-pressed=true]{background:var(--mg);color:#fff}
 body:not(.dir) .solo-dir{display:none!important}#sec-logo{margin-top:36px}
 .listo,.queda{border:2px solid;border-radius:6px;padding:10px 12px;margin:10px 0;font-weight:600;color:#17263a}.listo{border-color:#1d6b38;background:#e7f4ea}.queda{border-color:#9a6200;background:#fff4d6}#final p,#final li{font-weight:400}#final b{font-weight:700}#final ul{padding-left:20px;margin:6px 0}#fin{width:100%;margin-top:14px}#add-ok:empty{margin:0}
 .chip{display:flex;justify-content:space-between;gap:8px;align-items:start;border:1px solid var(--linea);border-left:6px solid var(--c);padding:8px;margin:6px 0;font-size:.9rem}
-.ir{display:none}@media(max-width:900px){.ir{display:block;position:fixed;right:12px;bottom:12px;background:var(--mg);color:#fff;padding:11px 15px;border-radius:24px;text-decoration:none;font-weight:700;box-shadow:0 3px 10px #0005}footer{padding-bottom:80px}}
-@media print{.ir{display:none!important}#salida{display:block!important}body{background:#fff;font-size:11pt}header,footer,#form,.noimp{display:none!important}main{display:block;padding:0;max-width:none}#salida{position:static}#doc{border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}@page{margin:18mm}}
+#barra{position:fixed;right:12px;bottom:12px;z-index:6;display:flex;gap:6px}#barra button{box-shadow:0 3px 10px #0004}#b-pasos,#barra .ir,#pie-paso{display:none}#barra:not(.arriba) #b-inicio{display:none}
+@media screen and (max-width:900px){#barra{left:0;right:0;bottom:0;background:var(--papel);border-top:1px solid var(--linea);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}#barra button{flex:1;min-height:44px;padding:8px 4px;box-shadow:none}#b-pasos,#barra .ir{display:block}#barra:not(.arriba) #b-inicio{display:block}footer{padding-bottom:80px}body.guiado #pie-paso{display:flex;gap:8px}#pie-paso button{flex:1;min-height:48px}#p-sig{flex:2}#pie-paso button:disabled{display:none}body:has(textarea:focus,input:not([type=checkbox]):not([type=radio]):not([type=file]):focus) #barra{display:none}#salida,#form{scroll-margin-top:8px}}
+button:disabled{opacity:.45;cursor:default}
+@media print{#barra,#pie-paso{display:none!important}#salida{display:block!important}body{background:#fff;font-size:11pt}header,footer,#form,.noimp{display:none!important}main{display:block;padding:0;max-width:none}#salida{position:static}#doc{border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}@page{margin:18mm}}
 #guia{display:none}.rec::after{content:" ★"}#revision{margin:10px 0}#revision ul{margin:4px 0;padding-left:20px}#revision .aviso{margin:0 0 8px}.hall{margin-top:8px}.hall p{margin:0 0 4px}.hall .botones{margin:0}
-@media screen and (max-width:900px){#guia{display:block;position:sticky;top:0;z-index:5;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:8px;margin-bottom:10px}#guia-nav{display:flex;flex-wrap:wrap;gap:6px}#guia-nav select{order:-1;flex:1 0 100%;min-width:0}#guia-nav button{flex:1}#g-modo{margin-top:6px;width:100%}body:not(.guiado) #guia-nav{display:none}body.guiado [data-paso]:not(.activo){display:none!important}}
+@media screen and (max-width:900px){#guia{display:block;background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:8px;margin-bottom:10px}#guia-nav{display:flex;flex-wrap:wrap;gap:6px}#guia-nav select{order:-1;flex:1 0 100%;min-width:0}#guia-nav button{flex:1}#g-modo{margin-top:6px;width:100%}body:not(.guiado) #guia-nav{display:none}body.guiado [data-paso]:not(.activo){display:none!important}}
 .explica{margin:.4rem 0 .6rem;font-size:.9rem;line-height:1.45}.explica small{display:block;opacity:.75;margin-top:.2rem}
 .decreto{margin:.5rem 0}.decreto figcaption{font-size:.85rem;font-weight:600}.decreto blockquote{margin:.25rem 0 0;font-size:.95rem;line-height:1.5}
 ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
@@ -70,6 +72,7 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <h2 id="instr-t">Instrucciones</h2>
 <p id="como-intro">Debe usted rellenar el parte siguiendo, por orden, los pasos 1 a 5. El paso 6 es voluntario. Este recorrido es la forma de trabajo de la aplicación: el Decreto 169/2026 no impone estos pasos.</p>
 <p><strong>Si la conducta es grave o muy grave, no espere a terminar:</strong> comuníquela a la dirección el mismo día, en horario lectivo (art. 40.3). Rellenar la aplicación no la comunica, no registra el parte ni activa ningún protocolo.</p>
+<div class="botones"><button type="button" class="p" id="b-empezar">Empezar a rellenar el parte</button></div>
 <details id="como"><summary>Cómo rellenar el parte, paso a paso</summary>
 <ol>
 <li><strong>Hechos.</strong> Elija la gravedad y la conducta, y compruebe su descripción. Complete el hecho observado y explique lo que pasó. Anote las palabras textuales si las hubo. Pulse «Añadir este hecho al parte». Repítalo con cada hecho. Si usted presenció los hechos, cuente solo lo que comprobó personalmente, sin opiniones, juicios de valor ni calificaciones jurídicas en el relato (Ley 8/2026, art. 7). La gravedad y la conducta se señalan aparte, con las listas.</li>
@@ -84,6 +87,7 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <li><strong>Documentos.</strong> Use solo los apartados que correspondan: la comunicación a las familias, si va a hacerla; el expediente, solo en conductas muy graves; los plazos y días sin clase, que solo aparecen con el perfil de equipo directivo. Revise los nombres, lea el documento completo y atienda a los avisos. Después cópielo, imprímalo o descárguelo, fírmelo si procede y entréguelo por el cauce de su centro. Pulse «He terminado: comprobar».</li>
 <li><strong>Otras opciones (voluntarias).</strong> Puede guardar el caso cifrado, añadir normas del Plan de convivencia o poner un logo. No hace falta para completar el parte.</li>
 </ol>
+<div class="botones"><button type="button" id="b-cerrar-como">Cerrar la explicación y empezar</button></div>
 <p><strong>No olvide el registro.</strong> Las medidas se registran con el seguimiento de su eficacia y sus resultados (art. 40.10). En las leves, quien impone la medida la registra y la comunica a la tutoría, que hace el seguimiento e informa periódicamente a la familia si es menor (art. 44.3). La aplicación no hace ese registro.</p>
 </details>
 <label for="perfil">Su perfil (abre sus instrucciones y destaca con ★ sus documentos)</label>
@@ -289,8 +293,9 @@ ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 <div id="cierre"><button type="button" class="p" id="fin">He terminado: comprobar</button><div id="final" role="status"></div></div>
 </div>
 </div>
+<nav id="pie-paso" class="noimp" aria-label="Cambiar de paso"><button type="button" id="p-ant">Anterior</button><button type="button" id="p-sig" class="p">Siguiente</button></nav>
 </main>
-<a class="ir noimp" href="#salida">Ver documento</a>
+<nav id="barra" class="noimp" aria-label="Accesos rápidos"><button type="button" id="b-inicio">Inicio</button><button type="button" id="b-pasos">Pasos</button><button type="button" class="ir">Ver documento</button></nav>
 <footer>Hadrianus Muratellensis me fecit. Licencia CC BY-NC-SA 4.0. El texto de cada conducta se transcribe de los arts. 37.1, 38.1 y 39.1; los títulos del desplegable y los enunciados de las medidas están resumidos: ante cualquier duda prevalecen el texto del BOC y el Plan de convivencia del centro. En centros concertados no se aplica la consideración de autoridad pública de los arts. 31.b y d (disposición adicional primera del Decreto). Para los concertados, vea además la disposición adicional segunda de la Ley 8/2026. La pantalla usa la fuente Atkinson Hyperlegible, del Braille Institute (SIL Open Font License 1.1).</footer>
 <script>
 "use strict";
@@ -879,12 +884,18 @@ let pasoAct=1,guiado=true;
   marca(el,el.matches('section')&&!el.id?1:t.startsWith('Datos del parte')?2:el.id==='sec-aud'||t.startsWith('Circunstancias')?3:t.startsWith('Medidas')?4:['sec-fam','sec-exp','sec-fechas','sec-rev'].includes(el.id)?5:6)});
  marca($('#salida'),5);$('#g-paso').innerHTML=PASOS.map((t,i)=>`<option value="${i+1}">${i+1} de ${PASOS.length}: ${t}</option>`).join('')})();
 function irPaso(n,mueve){pasoAct=Math.max(1,Math.min(PASOS.length,n));$('#g-paso').value=pasoAct;$('#g-ant').disabled=pasoAct===1;$('#g-sig').disabled=pasoAct===PASOS.length;
+ $('#p-ant').disabled=pasoAct===1;$('#p-sig').disabled=pasoAct===PASOS.length;$('#p-sig').textContent=pasoAct<PASOS.length?`Siguiente: ${PASOS[pasoAct]}`:'Siguiente';
  document.querySelectorAll('[data-paso]').forEach(e=>{const on=+e.dataset.paso===pasoAct;e.classList.toggle('activo',on);if(on&&guiado&&e.tagName==='DETAILS'&&pasoAct<5)e.open=true});if(mueve)$('#guia').scrollIntoView()}
 function ponGuiado(x){guiado=x;document.body.classList.toggle('guiado',x);$('#g-modo').textContent=x?'Ver toda la página':'Usar el recorrido por pasos';try{localStorage.setItem('pc169guiado',x?'1':'0')}catch(e){}irPaso(pasoAct)}
 $('#g-ant').onclick=()=>irPaso(pasoAct-1,true);$('#g-sig').onclick=()=>irPaso(pasoAct+1,true);$('#g-paso').onchange=()=>irPaso(+$('#g-paso').value,true);$('#g-modo').onclick=()=>ponGuiado(!guiado);
 const verDoc=m=>{if(m)$(`#tabs [data-m=${m}]`).click();irPaso(5);$('#salida').scrollIntoView()};
 $('#aud-ver').onclick=()=>verDoc('audiencia');$('#fam-ver').onclick=()=>verDoc('familia');$('#exp-ver').onclick=()=>verDoc('expediente');
-$('.ir').onclick=e=>{e.preventDefault();verDoc()};
+$('.ir').onclick=()=>verDoc();
+$('#p-ant').onclick=()=>irPaso(pasoAct-1,true);$('#p-sig').onclick=()=>irPaso(pasoAct+1,true);
+const aPasos=()=>(getComputedStyle($('#guia')).display==='none'?$('main'):$('#guia')).scrollIntoView();
+$('#b-inicio').onclick=()=>window.scrollTo(0,0);$('#b-pasos').onclick=aPasos;
+$('#b-empezar').onclick=()=>{irPaso(1);aPasos()};$('#b-cerrar-como').onclick=()=>{$('#como').open=false;irPaso(1);aPasos()};
+const alDesplazar=()=>$('#barra').classList.toggle('arriba',scrollY>500);addEventListener('scroll',alDesplazar,{passive:true});alDesplazar();
 $('#exp-traer').onclick=()=>{if(!hechos.length){di('No hay hechos en el parte.');return}if(v('exp-hechos')){di('El campo de hechos ya tiene texto. Bórrelo si quiere traer los del parte.');return}$('#exp-hechos').value=hechos.map(x=>{let t=x.f?`${may(art())} ${x.f}`:'';if(x.d)t=t?`${t}: ${x.d}`:x.d;return frasePunto(t)+(x.c?` Palabras textuales: «${x.c}».`:'')}).join('\n');render()};
 /* ---- Caso cifrado: AES-GCM con clave derivada por PBKDF2 ---- */
 const ITER=600000,GRUPOS=['medidas','aten','agra','fam-colab'],FUERA=['perfil','logofile','recordar'];
