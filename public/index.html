@@ -66,9 +66,20 @@ button:disabled{opacity:.45;cursor:default}
 .decreto{margin:.5rem 0}.decreto figcaption{font-size:.85rem;font-weight:600}.decreto blockquote{margin:.25rem 0 0;font-size:.95rem;line-height:1.5}
 ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 #instr details.perf{padding:0;border:2px solid #8a6a12;overflow:hidden}#instr details.perf>summary{padding:12px;color:#0a1a3f;background:linear-gradient(180deg,#f6dc7e,#d4a72c);margin:0}#instr details.perf>ul{margin:8px 0;padding-right:12px;padding-left:32px}
+@media screen{
+body.inicio{background:#0a1a3f}
+body.inicio main,body.inicio #barra{display:none}
+body.inicio>header{text-align:center;padding-top:26px}
+body.inicio>header h1{color:#f6dc7e;font-size:1.9rem;padding-bottom:14px;border-bottom:3px solid #d4a72c;margin-bottom:12px}
+body.inicio>header p,body.inicio>footer{color:#e6ecf8}
+body.inicio #instr{border:3px solid #d4a72c;border-radius:14px;box-shadow:0 8px 28px #0007}
+body.inicio #b-empezar{width:100%;min-height:54px;font-weight:700;color:#0a1a3f;background:linear-gradient(180deg,#f6dc7e,#d4a72c);border-color:#8a6a12}
+body:not(.inicio)>#instr,body:not(.inicio)>header p{display:none}
+#barra #b-inicio{display:block!important}
+}
 </style>
 </head>
-<body>
+<body class="inicio">
 <header>
 <h1>Aplicación para gestión de la convivencia</h1>
 <p>Centros públicos de Canarias. Decreto 169/2026, de 30 de octubre (BOC n.º 223, de 9 de noviembre), en vigor desde el 29 de noviembre de 2026. Ley 8/2026, de 30 de octubre, de reconocimiento de la autoridad y apoyo al profesorado (BOC n.º 227, de 12 de noviembre), en vigor desde el 13 de noviembre. Herramienta no oficial: revise cada texto antes de firmarlo.</p>
@@ -13463,9 +13474,13 @@ $('#p-ant').onclick=()=>irPaso(pasoAct-1,true);$('#p-sig').onclick=()=>irPaso(pa
 for(const d of document.querySelectorAll('#sec-caso,#sec-leerqr,#sec-plan,#sec-logo')){d.insertAdjacentHTML('beforeend','<div class="botones nav-op noimp"><button type="button" data-ir="cerrar">Cerrar esta opción</button><button type="button" class="p" data-ir="docs">Volver a los documentos</button></div>');
  d.querySelector('.nav-op').onclick=e=>{const k=e.target.dataset.ir;if(k==='cerrar'){d.open=false;d.scrollIntoView({block:'nearest'})}else if(k==='docs')verDoc()}}
 const aPasos=()=>(getComputedStyle($('#guia')).display==='none'?$('main'):$('#guia')).scrollIntoView();
-$('#b-inicio').onclick=()=>window.scrollTo(0,0);
+let empezado=false;
+const aInicio=()=>{document.body.classList.add('inicio');if(empezado)$('#b-empezar').textContent='Volver al parte';window.scrollTo(0,0)};
+const saleInicio=()=>{empezado=true;document.body.classList.remove('inicio')};
+$('#b-inicio').onclick=aInicio;
 $('#b-pasos').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;irPaso(n);if(guiado)aPasos();else document.querySelector(`[data-paso="${n}"]`).scrollIntoView()};
-$('#b-empezar').onclick=()=>{irPaso(1);aPasos()};$('#b-cerrar-como').onclick=()=>{$('#como').open=false;irPaso(1);aPasos()};
+const entra=()=>{const n=empezado?pasoAct:1;saleInicio();irPaso(n);aPasos()};
+$('#b-empezar').onclick=entra;$('#b-cerrar-como').onclick=()=>{$('#como').open=false;entra()};
 const alDesplazar=()=>$('#barra').classList.toggle('arriba',scrollY>500);addEventListener('scroll',alDesplazar,{passive:true});alDesplazar();
 $('#exp-traer').onclick=()=>{if(!hechos.length){di('No hay hechos en el parte.');return}if(v('exp-hechos')){di('El campo de hechos ya tiene texto. Bórrelo si quiere traer los del parte.');return}$('#exp-hechos').value=hechos.map(x=>{let t=x.f?`${may(art())} ${x.f}`:'';if(x.d)t=t?`${t}: ${x.d}`:x.d;return frasePunto(t)+(x.c?` Palabras textuales: «${x.c}».`:'')}).join('\n');render()};
 /* ---- Caso cifrado: AES-GCM con clave derivada por PBKDF2 ---- */
