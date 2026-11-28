@@ -46,6 +46,7 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 @media print{.ir{display:none!important}body{background:#fff;font-size:11pt}header,footer,#form,.noimp{display:none!important}main{display:block;padding:0;max-width:none}#salida{position:static}#doc{border:0;box-shadow:none;max-height:none;overflow:visible;padding:0}@page{margin:18mm}}
 .explica{margin:.4rem 0 .6rem;font-size:.9rem;line-height:1.45}.explica small{display:block;opacity:.75;margin-top:.2rem}
 .decreto{margin:.5rem 0}.decreto figcaption{font-size:.85rem;font-weight:600}.decreto blockquote{margin:.25rem 0 0;font-size:.95rem;line-height:1.5}
+ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -136,10 +137,19 @@ button.p,button[aria-pressed=true]{background:var(--sello);color:#fff}
 <label for="obs">Duración, condiciones u otras medidas del Plan de convivencia</label><textarea id="obs"></textarea></details>
 
 <details class="bloque"><summary>Logo y ajustes</summary>
-<label for="logofile">Logo del encabezado (PNG o JPG de su dispositivo)</label><input type="file" id="logofile" accept="image/png,image/jpeg">
-<p class="nota">Se pasa a blanco y negro y aparece arriba a la derecha. La imagen no se envía a ningún servidor y se recuerda solo en este navegador. Úselo si está autorizado a usar ese logo y conforme a su manual de identidad.</p>
+<p class="nota">Dos opciones que no cambian los hechos del parte: el logo de los documentos y los días que se descuentan en un plazo. Ambas son voluntarias.</p>
+<h2 style="margin-top:12px">Logo de los documentos</h2>
+<p class="nota">La aplicación no incluye ningún logo. Para poner uno:</p>
+<ul class="nota"><li>Guarde la imagen en su dispositivo, en PNG o JPG, a ser posible el archivo oficial y sin adornos alrededor.</li><li>Selecciónela en el campo siguiente.</li><li>Compruébelo en la vista previa: sale arriba a la derecha en «Parte», «Familia», «Audiencia» y «Pasos y plazos».</li></ul>
+<label for="logofile">Elegir imagen del logo (PNG o JPG)</label><input type="file" id="logofile" accept="image/png,image/jpeg">
+<p class="nota">La aplicación pasa la imagen a escala de grises, recorta los márgenes blancos y ajusta el tamaño. No quita aros ni otros adornos. La imagen no se envía a ningún servidor.</p>
+<p class="nota">Queda recordada en este navegador, aunque pulse «Borrar parte», salvo que el navegador no permita guardarla o se borren sus datos. En otro dispositivo o navegador hay que volver a elegirla. En un equipo compartido, use «Quitar logo» al terminar.</p>
+<p class="nota">Use solo un logo para el que tenga autorización y respete su manual de identidad. Al imprimir, descargar o pegar en un correo, compruebe que aparece. Si está en «Editar texto», cambiar el logo conserva lo que haya escrito.</p>
 <div class="botones"><button type="button" id="quitalogo" hidden>Quitar logo</button></div>
-<label for="festivos">Días no lectivos próximos (AAAA-MM-DD, separados por comas)</label><input id="festivos" data-k>
+<h2 style="margin-top:12px">Días no lectivos</h2>
+<label for="festivos">Fechas sin clase, separadas por comas (año-mes-día)</label><input id="festivos" data-k placeholder="Ejemplo: 2026-12-07, 2026-12-08">
+<p class="nota">En «Pasos y plazos», con una conducta muy grave, la aplicación calcula la fecha límite de 3 días lectivos para acordar la incoación (art. 49.2). Ya descuenta sábados y domingos, pero no conoce festivos ni vacaciones: escriba cada día, uno por uno. No calcula los demás plazos. Confirme el resultado con el calendario escolar de su centro.</p>
+<p class="nota">Estas fechas solo se recuerdan si marca «Recordar centro y docente en este dispositivo», en «Datos del parte».</p>
 </details>
 </div>
 
