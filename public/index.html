@@ -73,6 +73,7 @@ button:disabled{cursor:default;border-style:dashed}
 ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 #instr details.perf{border:1px solid #000}
 a,a:visited{color:#000;text-decoration:underline}
+#sec-caso{margin:6px 0 12px}#sec-caso>summary{list-style:none;display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid #000;border-radius:4px;background:#000;color:#fff;font-weight:700}#sec-caso>summary::-webkit-details-marker{display:none}#sec-caso>summary::after{content:" ▾";white-space:pre}#sec-caso[open]>summary{margin:0}#sec-caso[open]>summary::after{content:" ▴"}#sec-caso>.caja{border:2px solid #000;border-top:0;padding:10px 14px}#caso-estado{font-style:normal;font-weight:700}
 ::placeholder{color:#000;opacity:1;font-style:italic}
 @media screen{
 body.inicio main,body.inicio #barra{display:none}
@@ -105,8 +106,9 @@ body:not(.inicio)>header h1{font-size:1.1rem}
 <li><strong>Muy grave:</strong> conlleva procedimiento disciplinario. Antes de iniciarlo, la dirección puede aplicar determinadas medidas, con audiencia y con las demás garantías (art. 46.1). La vía alternativa tiene límites y exige aceptación voluntaria (art. 49.1). El acuerdo de inicio, si procede, se adopta en un máximo de 3 días lectivos desde que se conocen los hechos (art. 49.2).</li>
 </ul></li>
 <li><strong>Documentos.</strong> Use solo los apartados que correspondan: la comunicación a las familias, si va a hacerla; el expediente, solo en conductas muy graves; los plazos y días sin clase, que solo aparecen con el perfil de equipo directivo. Revise los nombres, lea el documento completo y atienda a los avisos. Después cópielo, imprímalo o descárguelo, fírmelo si procede y entréguelo por el cauce de su centro. Para descargar todos los documentos a la vez, pulse «Finalizar y descargar toda la documentación». Sobre los datos: no envíe el ZIP completo a la familia, porque incluye documentos internos. El ZIP contiene datos del alumnado y no está cifrado: guárdelo solo donde lo autorice su centro y bórrelo de Descargas cuando ya no lo necesite. La descarga no envía ni registra nada.</li>
-<li><strong>Otras opciones (voluntarias).</strong> Puede guardar el caso cifrado, añadir normas del Plan de convivencia o poner un logo. No hace falta para completar el parte.</li>
+<li><strong>Otras opciones (voluntarias).</strong> Puede añadir normas del Plan de convivencia o poner un logo. No hace falta para completar el parte.</li>
 </ol>
+<p><strong>Guardar.</strong> Al final de cada paso tiene el botón «Guardar». Descarga lo escrito en un archivo cifrado con su contraseña; en el mismo sitio puede abrirlo después para continuar. No se guarda solo: si cierra o recarga la página sin guardar, se pierde.</p>
 <div class="botones"><button type="button" id="b-cerrar-como">Cerrar la explicación y empezar</button></div>
 <p><strong>No olvide el registro.</strong> Las medidas se registran con el seguimiento de su eficacia y sus resultados (art. 40.10). En las leves, quien impone la medida la registra y la comunica a la tutoría, que hace el seguimiento e informa periódicamente a la familia si es menor (art. 44.3). La aplicación no hace ese registro.</p>
 </details>
@@ -260,20 +262,10 @@ body:not(.inicio)>header h1{font-size:1.1rem}
 <h2 id="opciones-t">Otras opciones (voluntarias)</h2>
 <p class="nota">No necesita ninguna para completar el parte. Pulse sobre un apartado para abrirlo.</p>
 <ul class="nota">
-<li><strong>Guardar o retomar un caso:</strong> guarda en un archivo cifrado lo escrito en el formulario, para continuarlo más tarde.</li>
 <li><strong>Plan de convivencia del centro:</strong> permite añadir conductas y medidas propias de su centro, para poder elegirlas en el parte. La aplicación no las comprueba.</li>
 <li><strong>Logo de los documentos:</strong> pone una imagen en la cabecera. Es opcional porque no cambia el texto del documento y la aplicación genera los documentos igual sin ella. Si su centro exige un logo o un membrete, compruébelo antes de entregar.</li>
 </ul>
 </section>
-<details class="bloque" id="sec-caso"><summary>Guardar o retomar un caso (archivo cifrado)</summary>
-<p class="nota">Guarda en un archivo, cifrado con su contraseña, lo escrito en el formulario, los hechos añadidos y el Plan de convivencia. El caso no se guarda en el navegador ni se envía a ningún servidor. No guarda los cambios hechos con «Editar texto» ni el destinatario del correo.</p>
-<p class="nota"><strong>Si olvida la contraseña, el caso no se puede recuperar.</strong> El archivo contiene datos del alumnado: consérvelo solo donde lo autorice su centro y bórrelo cuando ya no sea necesario. No envíe la contraseña junto con el archivo.</p>
-<label for="caso-pass">Contraseña (mínimo 12 caracteres)</label><input type="password" id="caso-pass" autocomplete="off">
-<label for="caso-pass2">Repítala (solo para guardar)</label><input type="password" id="caso-pass2" autocomplete="off">
-<div class="botones"><button type="button" id="caso-guardar">Guardar caso cifrado</button></div>
-<label for="caso-abrir">Abrir un caso guardado (escriba antes la contraseña). Sustituye lo que haya en pantalla.</label><input type="file" id="caso-abrir" accept=".convcaso,application/json">
-<p class="nota" id="caso-estado" role="status"></p>
-</details>
 
 <details class="bloque" id="sec-plan"><summary>Plan de convivencia del centro</summary>
 <p class="nota">Añada las conductas y medidas propias de su centro, copiadas de su Plan de convivencia. La app no las comprueba. No escriba datos de personas. Se recuerdan en este navegador, si este lo permite.</p>
@@ -320,6 +312,18 @@ body:not(.inicio)>header h1{font-size:1.1rem}
 </div>
 </div>
 </div>
+<details class="noimp" id="sec-caso"><summary>Guardar</summary>
+<div class="caja">
+<p><strong>Guardar lo escrito o abrir un caso guardado</strong></p>
+<p class="nota">Guarda en un archivo, cifrado con su contraseña, lo escrito en el formulario, los hechos añadidos y el Plan de convivencia. El caso no se guarda en el navegador ni se envía a ningún servidor. No guarda los cambios hechos con «Editar texto» ni el destinatario del correo.</p>
+<p class="nota"><strong>Si olvida la contraseña, el caso no se puede recuperar.</strong> El archivo contiene datos del alumnado: consérvelo solo donde lo autorice su centro y bórrelo cuando ya no sea necesario. No envíe la contraseña junto con el archivo.</p>
+<label for="caso-pass">Contraseña (mínimo 12 caracteres)</label><input type="password" id="caso-pass" autocomplete="off">
+<label for="caso-pass2">Repítala (solo para guardar)</label><input type="password" id="caso-pass2" autocomplete="off">
+<div class="botones"><button type="button" id="caso-guardar">Guardar archivo cifrado</button></div>
+<label for="caso-abrir">Abrir un caso guardado (escriba antes la contraseña). Sustituye lo que haya en pantalla.</label><input type="file" id="caso-abrir" accept=".convcaso,application/json">
+<p class="nota" id="caso-estado" role="status"></p>
+</div>
+</details>
 </main>
 <nav id="barra" class="noimp" aria-label="Navegación"><div id="b-pasos" role="group" aria-label="Ir al paso"></div><div id="b-mover"><button type="button" id="b-inicio">Inicio</button><button type="button" id="p-ant">Anterior</button><button type="button" id="p-sig">Siguiente</button></div></nav>
 <footer>Hadrianus Muratellensis me fecit. Licencia CC BY-NC-SA 4.0.</footer>
@@ -955,7 +959,7 @@ $('#b-pasos').innerHTML=PASOS.map((t,i)=>`<button type="button" data-n="${i+1}" 
  [...f.children].forEach(el=>{const sm=el.querySelector(':scope>summary'),t=sm?sm.textContent:'';
   marca(el,el.matches('section')&&!el.id?1:t.startsWith('Datos del parte')?2:el.id==='sec-aud'||t.startsWith('Circunstancias')?3:t.startsWith('Medidas')?4:['sec-fam','sec-exp','sec-fechas','sec-rev'].includes(el.id)?5:6)});
  marca($('#salida'),5);})();
-function irPaso(n,mueve){pasoAct=Math.max(1,Math.min(PASOS.length,n));
+function irPaso(n,mueve){pasoAct=Math.max(1,Math.min(PASOS.length,n));$('#sec-caso').open=false;
  $('#g-cuenta').textContent=`Paso ${pasoAct} de ${PASOS.length}`;$('#g-titulo').textContent=PASOS[pasoAct-1];
  $('#p-ant').disabled=pasoAct===1;$('#p-sig').disabled=pasoAct===PASOS.length;
  document.querySelectorAll('#b-pasos button').forEach(b=>{if(+b.dataset.n===pasoAct)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
