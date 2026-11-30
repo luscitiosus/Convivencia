@@ -73,7 +73,7 @@ button:disabled{cursor:default;border-style:dashed}
 ul.nota{padding-left:20px;margin:4px 0}ul.nota li{margin:3px 0}
 #instr details.perf{border:1px solid #000}
 a,a:visited{color:#000;text-decoration:underline}
-#sec-caso{margin:6px 0 12px}#sec-caso>summary{list-style:none;display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid #000;border-radius:4px;background:#000;color:#fff;font-weight:700}#sec-caso>summary::-webkit-details-marker{display:none}#sec-caso>summary::after{content:" ▾";white-space:pre}#sec-caso[open]>summary{margin:0}#sec-caso[open]>summary::after{content:" ▴"}#sec-caso>.caja{border:2px solid #000;border-top:0;padding:10px 14px}#caso-estado{font-style:normal;font-weight:700}
+#sec-caso{margin:6px 0 12px}#sec-caso>summary{list-style:none;display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid #595959;border-radius:4px;background:#595959;color:#fff;font-weight:700}#sec-caso>summary::-webkit-details-marker{display:none}#sec-caso>summary>span{text-align:center;padding:6px 8px}#sec-caso>summary small{display:block;font-size:.85rem;font-weight:400}#sec-caso>summary::after{content:" ▾";white-space:pre}#sec-caso[open]>summary{margin:0}#sec-caso[open]>summary::after{content:" ▴"}#sec-caso>.caja{border:2px solid #000;border-top:0;padding:10px 14px}#caso-estado{font-style:normal;font-weight:700}#sec-caso>.caja{border-color:#595959}#sec-caso #caso-guardar{background:#595959;border-color:#595959;color:#fff}
 ::placeholder{color:#000;opacity:1;font-style:italic}
 @media screen{
 body.inicio main,body.inicio #barra{display:none}
@@ -312,7 +312,7 @@ body:not(.inicio)>header h1{font-size:1.1rem}
 </div>
 </div>
 </div>
-<details class="noimp" id="sec-caso"><summary>Guardar</summary>
+<details class="noimp" id="sec-caso"><summary><span>Guardar<small>(Solo si quiere un archivo cifrado con esta información)</small></span></summary>
 <div class="caja">
 <p><strong>Guardar lo escrito o abrir un caso guardado</strong></p>
 <p class="nota">Guarda en un archivo, cifrado con su contraseña, lo escrito en el formulario, los hechos añadidos y el Plan de convivencia. El caso no se guarda en el navegador ni se envía a ningún servidor. No guarda los cambios hechos con «Editar texto» ni el destinatario del correo.</p>
