@@ -524,7 +524,7 @@ function docParte(){
  let h=cab('Parte de incidencia de convivencia')+`<p><b>Informa:</b> ${esc(v('docente')||'[nombre]')} (${esc(v('cargo').toLowerCase())}).</p><h4>1. Relato de los hechos</h4>${relato()}`;
  if(v('inmediata'))h+=`<h4>Actuación inmediata</h4><p>${nl(v('inmediata'))}</p>`;
  if(v('antec'))h+=`<h4>Antecedentes documentados</h4><p>${nl(v('antec'))}</p>`;
- h+=`<h4>2. Encuadre normativo provisional</h4>${encuadre()}<h4>3. Audiencia (art. 40.9)</h4>${audEnParte()}`;
+ h+=`<h4>2. Encuadre normativo</h4>${encuadre()}<h4>3. Audiencia (art. 40.9)</h4>${audEnParte()}`;
  const at=marcados('aten'),ag=marcados('agra');
  if(at.length||ag.length)h+=`<h4>Circunstancias que se aprecian (art. 41)</h4>${at.length?'<p>Atenuantes: '+esc(at.join('; '))+'.</p>':''}${ag.length?'<p>Agravantes: '+esc(ag.join('; '))+'.</p>':''}`;
  h+=`<h4>4. ${propone?'Medidas que se proponen':'Medidas'}</h4>${listaMed()}`;
@@ -539,7 +539,7 @@ function docFamilia(){
  const titulo={info:menor?'Comunicación a la familia o representantes legales':'Comunicación al alumnado',cita:menor?'Citación a la familia o representantes legales':'Citación al alumnado',med:'Comunicación de medidas adoptadas'}[t];
  let h=cab(titulo);
  if(v('fam-dest'))h+=`<p><b>A la atención de:</b> ${esc(v('fam-dest'))}</p>`;
- h+=`<p>${menor?'Estimada familia:':ella?'Estimada alumna:':'Estimado alumno:'}</p><p>${menor?'Se les informa':'Se le informa'} de la incidencia de convivencia registrada con fecha ${fES(v('fecha'))}.</p><h4>Hechos</h4>${relatoPrivado()}<h4>Encuadre provisional</h4><p>Conducta de carácter ${NOM[g]} (${esc(hechos.map(refH).join('; '))||'pendiente'}; Decreto 169/2026).</p>`;
+ h+=`<p>${menor?'Estimada familia:':ella?'Estimada alumna:':'Estimado alumno:'}</p><p>${menor?'Se les informa':'Se le informa'} de la incidencia de convivencia registrada con fecha ${fES(v('fecha'))}.</p><h4>Hechos</h4>${relatoPrivado()}<h4>Encuadre normativo</h4><p>Conducta de carácter ${NOM[g]} (${esc(hechos.map(refH).join('; '))||'pendiente'}; Decreto 169/2026).</p>`;
  if(t==='med')h+=`<h4>Medidas adoptadas</h4>${listaMed()}<p><b>Las adopta:</b> ${esc(v('fam-adopta')||raya)}</p><p><b>Aplicación:</b> ${esc(v('fam-aplica')||raya)}</p>`;
  else h+=`<h4>${g!=='L'?'Medidas propuestas o previstas, aún no notificadas como definitivas':t==='cita'?'Medidas previstas o aplicadas':'Medidas'}</h4>${listaMed()}`;
  const oida=(v('oido')==='si'||v('oido')==='no')&&(!menor||v('aud-quien')!=='alu');
