@@ -143,7 +143,7 @@ body:not(.inicio)>header h1{font-size:1.1rem}
 
 <details class="bloque" open><summary>Datos del parte</summary>
 <div class="fila">
-<div><label for="centro">Centro</label><input id="centro" data-k></div>
+<div><label for="centro">Centro</label><input id="centro" data-k value="IES San Diego de Alcalá"></div>
 <div><label for="docente">Quien informa</label><input id="docente" data-k></div>
 <div><label for="cargo">En calidad de</label><select id="cargo"><option>Profesorado</option><option>Tutoría</option><option>Equipo directivo</option></select></div>
 </div>
@@ -156,7 +156,7 @@ body:not(.inicio)>header h1{font-size:1.1rem}
 </div>
 <div class="fila">
 <div><label for="fecha">Fecha de los hechos</label><input type="date" id="fecha"></div>
-<div><label for="hora">Hora</label><input type="time" id="hora"></div>
+<div><label for="hora">Hora</label><select id="hora"><option value="">Sin indicar</option><option value="en la 1ª hora (8:00-8:55)">1ª hora (8:00-8:55)</option><option value="en la 2ª hora (8:55-9:50)">2ª hora (8:55-9:50)</option><option value="en la 3ª hora (9:50-10:45)">3ª hora (9:50-10:45)</option><option value="durante el recreo (10:45-11:15)">Recreo (10:45-11:15)</option><option value="en la 4ª hora (11:15-12:10)">4ª hora (11:15-12:10)</option><option value="en la 5ª hora (12:10-13:05)">5ª hora (12:10-13:05)</option><option value="en la 6ª hora (13:05-14:00)">6ª hora (13:05-14:00)</option><option value="fuera del horario de clases">Fuera del horario de clases</option></select></div>
 <div><label for="conocido">Fecha en que se conocen</label><input type="date" id="conocido"></div>
 </div>
 <div class="fila">
@@ -505,7 +505,7 @@ const frasePunto=s=>/[.!?…]$/.test(s)?s:s+'.';
 function relato(privado){
  if(!hechos.length)return '<p>[Añada al menos un hecho.]</p>';
  const lug=$('#lugar').selectedOptions[0].text;
- let h=`<p>El día ${fES(v('fecha'))}${v('hora')?', a las '+v('hora')+' horas,':''} ${esc(lug)}${v('materia')?' ('+esc(v('materia'))+')':''}, ${v('fuente')==='directo'?'quien suscribe constató personalmente lo siguiente:':'se comunicó a quien suscribe, por '+(privado?'terceras personas':esc(v('quien')||'[persona informante]'))+', lo siguiente (hechos no presenciados por quien firma):'}</p><ul>`;
+ let h=`<p>El día ${fES(v('fecha'))}${v('hora')?', '+esc(v('hora'))+',':''} ${esc(lug)}${v('materia')?' ('+esc(v('materia'))+')':''}, ${v('fuente')==='directo'?'quien suscribe constató personalmente lo siguiente:':'se comunicó a quien suscribe, por '+(privado?'terceras personas':esc(v('quien')||'[persona informante]'))+', lo siguiente (hechos no presenciados por quien firma):'}</p><ul>`;
  h+=hechos.map(x=>{let t=x.f?`${art()[0].toUpperCase()+art().slice(1)} ${x.f}`:'';if(x.d)t=t?`${t}: ${x.d}`:x.d;let r=esc(frasePunto(t));if(x.c)r+=` Palabras textuales: «${esc(x.c)}».`;return `<li>${r}</li>`}).join('')+'</ul>';
  if(v('testigos')&&!privado)h+=`<p>Testigos: ${esc(v('testigos'))}.</p>`;
  return h;
@@ -867,7 +867,6 @@ function contenido(textos){
  if(f&&f>hoyI)e.push('La fecha de los hechos es posterior a hoy.');
  if(c&&c>hoyI)e.push('La fecha en que se conocen es posterior a hoy.');
  if(f&&c&&c<f)e.push('La fecha en que se conocen es anterior a la de los hechos.');
- if(v('hora')&&(v('hora')<'07:00'||v('hora')>'22:30'))e.push(`Compruebe la hora de los hechos (${v('hora')}).`);
  if(f&&$('#lugar').selectedOptions[0].text==='en el aula'&&[0,6].includes(new Date(f+'T12:00:00Z').getUTCDay()))e.push('La fecha de los hechos cae en fin de semana y el lugar es el aula.');
  const af=v('aud-fecha'),oido=v('oido');
  if(['parte','familia','audiencia','expediente'].includes(modo)){
@@ -989,7 +988,7 @@ function restaura(d){
  if(!d||typeof d.campos!=='object'||!Array.isArray(d.hechos)||!d.hechos.every(hechoOk))throw new Error('formato');
  fijaEdicion(false);fundePlan(d.plan);try{localStorage.setItem('pc169plan',JSON.stringify(plan))}catch(e){}aplicaPlan();
  const r=$(`input[name=g][value="${['L','G','M'].includes(d.grado)?d.grado:'L'}"]`);r.checked=true;pintaCond();
- for(const e of campos()){const x=d.campos[e.id];if(!cadena(x))continue;if(['cond','frase'].includes(e.id))continue;if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===x))continue;e.value=x}
+ for(const e of campos()){const x=d.campos[e.id];if(!cadena(x))continue;if(['cond','frase'].includes(e.id)||(e.id==='centro'&&!x))continue;if(e.id==='hora'){[...e.querySelectorAll('[data-antes]')].forEach(o=>o.remove());if(/^\d\d:\d\d$/.test(x)){const o=new Option(x,`a las ${x} horas`);o.dataset.antes='1';e.add(o);e.value=o.value;continue}}if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===x))continue;e.value=x}
  hechos=d.hechos.map(h=>({g:h.g,l:h.l,r:h.r,ref:h.ref||'',f:h.f,d:h.d,c:h.c}));
  const marca=i=>{const l=Array.isArray(d.grupos&&d.grupos[i])?d.grupos[i]:[];document.querySelectorAll('#'+i+' input').forEach(c=>c.checked=!c.disabled&&l.includes(c.value))};
  marca('agra');marca('aten');marca('fam-colab');document.querySelectorAll('#medidas input').forEach(c=>c.checked=false);pintaMedidas(Array.isArray(d.grupos&&d.grupos.medidas)?d.grupos.medidas:[]);marca('medidas');$('#neae').checked=d.neae===true;guarda();render()}
@@ -1000,7 +999,7 @@ $('#caso-guardar').onclick=async()=>{const pw=$('#caso-pass').value;if(pw.length
 $('#caso-abrir').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const pw=$('#caso-pass').value;if(!pw)return digo('Escriba la contraseña y vuelva a elegir el archivo.');
  try{if(f.size>3000000)throw 0;const x=JSON.parse(await f.text());if(x.tipo!=='caso-cifrado'||x.v!==1)throw 0;digo('Descifrando…');const k=await clave(pw,deb64(x.salt)),t=await crypto.subtle.decrypt({name:'AES-GCM',iv:deb64(x.iv)},k,deb64(x.datos));restaura(JSON.parse(new TextDecoder().decode(t)));$('#caso-pass').value=$('#caso-pass2').value='';digo('Caso cargado. Revíselo.');di('Caso cargado. Revíselo.')}catch(_){digo('No se pudo abrir: contraseña incorrecta o archivo no válido o dañado.')}};
 document.body.classList.add('guiado');irPaso(1);
-try{const s=JSON.parse(localStorage.getItem('pc169'));if(s){for(const k in s){const el=document.getElementById(k);if(el&&el.hasAttribute('data-k'))el.value=s[k]}$('#recordar').checked=true}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('pc169'));if(s){for(const k in s){const el=document.getElementById(k);if(el&&el.hasAttribute('data-k')&&(k!=='centro'||s[k]))el.value=s[k]}$('#recordar').checked=true}}catch(e){}
 const iso=new Date().toLocaleDateString('en-CA',{timeZone:'Atlantic/Canary'});$('#fecha').value=$('#conocido').value=iso;
 pintaCond();pintaMedidas();render();
 try{ponPerfil(localStorage.getItem('pc169perfil'),false);render()}catch(e){}
