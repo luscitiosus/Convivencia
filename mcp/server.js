@@ -69,6 +69,14 @@ function crear() {
 const app = express();
 app.use(express.json({ limit: '50kb' }));
 app.get('/', (_, r) => r.type('text').send('Conector de convivencia (Canarias). Ruta MCP: /mcp'));
+app.get('/estado', async (_, res) => {
+  const r = {};
+  for (const [k, n] of [['decreto', 37], ['ley', 7]]) {
+    try { r[k] = (articulo(await textoNorma(k), n) || 'artículo no encontrado').slice(0, 120); }
+    catch (e) { r[k] = `error: ${e.message}`; }
+  }
+  res.json(r);
+});
 app.post('/mcp', async (req, res) => {
   const s = crear();
   const t = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
